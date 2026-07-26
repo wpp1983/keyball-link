@@ -10,7 +10,7 @@ interface KeyPickerProps {
 
 // 通常キー選択パネル
 function NormalKeyPanel({ currentCode, onSelect }: KeyPickerProps) {
-  const normalGroups = KEYCODE_GROUPS.filter(g => g !== 'タップダンス');
+  const normalGroups = KEYCODE_GROUPS.filter(g => g !== 'Tap Dance');
   const [activeGroup, setActiveGroup] = useState(normalGroups[0]);
   const filtered = KEYCODES.filter(k => k.group === activeGroup);
 
@@ -46,7 +46,7 @@ function NormalKeyPanel({ currentCode, onSelect }: KeyPickerProps) {
 }
 
 const TAP_KEYS = KEYCODES.filter(k =>
-  ['文字', '数字', '基本', '矢印', 'F', '修飾', '記号', 'Shift記号', '日本語'].includes(k.group)
+  ['字母', '数字', '基础', '方向键', 'F', '修饰键', '符号', 'Shift 符号', '日语键'].includes(k.group)
 );
 
 // Mod-Tap ビルダーパネル
@@ -62,10 +62,11 @@ function ModTapPanel({ currentCode, onSelect }: KeyPickerProps) {
   return (
     <div className="mt-builder">
       <p className="mt-builder__desc">
-        タップ → 通常キー / ホールド → 修飾キー として動作します。
+
+        点按时输入普通按键，长按时作为修饰键使用。
       </p>
       <div className="mt-builder__row">
-        <label>ホールド時の修飾キー</label>
+        <label>长按时的修饰键</label>
         <select value={mod} onChange={e => setMod(Number(e.target.value))}>
           {MOD_TAP_MODS.map(m => (
             <option key={m.value} value={m.value}>{m.label}</option>
@@ -73,23 +74,24 @@ function ModTapPanel({ currentCode, onSelect }: KeyPickerProps) {
         </select>
       </div>
       <div className="mt-builder__row">
-        <label>タップ時のキー</label>
+        <label>点按时的按键</label>
         <select value={baseKc} onChange={e => setBaseKc(Number(e.target.value))}>
-          <option value={0}>（なし）</option>
+          <option value={0}>（无）</option>
           {TAP_KEYS.map(k => (
             <option key={k.code} value={k.code}>{k.short}</option>
           ))}
         </select>
       </div>
       <div className="mt-builder__preview">
-        <span>プレビュー: タップ={tapLabel} / ホールド={modLabel}</span>
+        <span>预览：点按 = {tapLabel} / 长按 = {modLabel}</span>
       </div>
       <button
         className="btn btn--primary mt-builder__set"
         disabled={baseKc === 0}
         onClick={() => onSelect(preview)}
       >
-        このMod-Tapを設定
+
+        配置此 Mod-Tap
       </button>
     </div>
   );
@@ -103,15 +105,16 @@ function LayerTapPanel({ currentCode, onSelect }: KeyPickerProps) {
 
   const preview = makeLtKeycode(layer, baseKc);
   const tapLabel   = findKeycode(baseKc).short || '—';
-  const layerLabel = LAYER_TAP_LAYERS.find(l => l.value === layer)?.label ?? `レイヤー ${layer}`;
+  const layerLabel = LAYER_TAP_LAYERS.find(l => l.value === layer)?.label ?? `第 ${layer} 层`;
 
   return (
     <div className="mt-builder">
       <p className="mt-builder__desc">
-        タップ → 通常キー / ホールド → レイヤー有効化 として動作します。
+
+        点按时输入普通按键，长按时启用指定层。
       </p>
       <div className="mt-builder__row">
-        <label>ホールド時のレイヤー</label>
+        <label>长按时启用的层</label>
         <select value={layer} onChange={e => setLayer(Number(e.target.value))}>
           {LAYER_TAP_LAYERS.map(l => (
             <option key={l.value} value={l.value}>{l.label}</option>
@@ -119,34 +122,35 @@ function LayerTapPanel({ currentCode, onSelect }: KeyPickerProps) {
         </select>
       </div>
       <div className="mt-builder__row">
-        <label>タップ時のキー</label>
+        <label>点按时的按键</label>
         <select value={baseKc} onChange={e => setBaseKc(Number(e.target.value))}>
-          <option value={0}>（なし）</option>
+          <option value={0}>（无）</option>
           {TAP_KEYS.map(k => (
             <option key={k.code} value={k.code}>{k.short}</option>
           ))}
         </select>
       </div>
       <div className="mt-builder__preview">
-        <span>プレビュー: タップ={tapLabel} / ホールド={layerLabel}</span>
+        <span>预览：点按 = {tapLabel} / 长按 = {layerLabel}</span>
       </div>
       <button
         className="btn btn--primary mt-builder__set"
         disabled={baseKc === 0}
         onClick={() => onSelect(preview)}
       >
-        このLayer-Tapを設定
+
+        应用 Layer-Tap
       </button>
     </div>
   );
 }
 
-type KeyType = '通常' | 'Mod-Tap' | 'Layer-Tap';
+type KeyType = '普通' | 'Mod-Tap' | 'Layer-Tap';
 
 function detectKeyType(code: number): KeyType {
   if (code >= 0x2000 && code <= 0x2FFF) return 'Mod-Tap';
   if (code >= 0x4000 && code <= 0x43FF) return 'Layer-Tap';
-  return '通常';
+  return '普通';
 }
 
 export function KeyPicker({ currentCode, onSelect }: KeyPickerProps) {
@@ -155,7 +159,7 @@ export function KeyPicker({ currentCode, onSelect }: KeyPickerProps) {
   return (
     <div className="keypicker-panel">
       <div className="keypicker-panel__type-tabs">
-        {(['通常', 'Mod-Tap', 'Layer-Tap'] as KeyType[]).map(t => (
+        {(['普通', 'Mod-Tap', 'Layer-Tap'] as KeyType[]).map(t => (
           <button
             key={t}
             className={`tab ${keyType === t ? 'tab--active' : ''}`}
@@ -166,7 +170,7 @@ export function KeyPicker({ currentCode, onSelect }: KeyPickerProps) {
         ))}
       </div>
 
-      {keyType === '通常' && (
+      {keyType === '普通' && (
         <NormalKeyPanel currentCode={currentCode} onSelect={onSelect} />
       )}
       {keyType === 'Mod-Tap' && (

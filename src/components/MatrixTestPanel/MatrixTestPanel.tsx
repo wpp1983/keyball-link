@@ -90,19 +90,20 @@ export function MatrixTestPanel({ layout, ballSide, onGetMatrix, splitGapPx = SP
     <div className="led-test-panel led-test-panel--embedded">
       <div className="led-test-controls">
         {!active ? (
-          <button className="btn btn--primary" onClick={startTest}>テスト開始</button>
+          <button className="btn btn--primary" onClick={startTest}>开始测试</button>
         ) : (
           <>
-            <span className="led-test-index" style={{ color: 'var(--accent)' }}>● テスト中</span>
-            <button className="btn btn--ghost" onClick={() => setTouched(new Set())}>ログクリア</button>
-            <button className="btn btn--ghost" onClick={stopTest}>終了</button>
+            <span className="led-test-index" style={{ color: 'var(--accent)' }}>● 测试中</span>
+            <button className="btn btn--ghost" onClick={() => setTouched(new Set())}>清除日志</button>
+            <button className="btn btn--ghost" onClick={stopTest}>结束</button>
           </>
         )}
       </div>
 
       {!active && (
         <p className="led-test-desc">
-          「テスト開始」を押してキーを押すと、押しているキーが緑色でハイライトされます。一度でも押したキーは薄い緑で履歴として残ります。
+
+          点击“开始测试”后按下键盘按键，当前按下的键会显示为绿色，曾经按过的键会以浅绿色保留。
         </p>
       )}
 

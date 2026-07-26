@@ -16,7 +16,7 @@ export function LEDSettings({ config, onChange, onSave }: LEDSettingsProps) {
       <span className="trackball-bar__title">LED</span>
 
       <div className="trackball-bar__item">
-        <span className="trackball-bar__label">エフェクト</span>
+        <span className="trackball-bar__label">灯效</span>
         <div className="led-effect-selector">
           {LED_EFFECTS.map(e => (
             <button
@@ -33,7 +33,7 @@ export function LEDSettings({ config, onChange, onSave }: LEDSettingsProps) {
       {showColor && (
         <>
           <div className="trackball-bar__item">
-            <span className="trackball-bar__label">色相: <strong>{config.hue}</strong></span>
+            <span className="trackball-bar__label">色调： <strong>{config.hue}</strong></span>
             <input
               type="range" min={0} max={255} value={config.hue}
               onChange={e => onChange({ ...config, hue: Number(e.target.value) })}
@@ -43,7 +43,7 @@ export function LEDSettings({ config, onChange, onSave }: LEDSettingsProps) {
           </div>
 
           <div className="trackball-bar__item">
-            <span className="trackball-bar__label">彩度: <strong>{config.sat}</strong></span>
+            <span className="trackball-bar__label">饱和度： <strong>{config.sat}</strong></span>
             <input
               type="range" min={0} max={255} value={config.sat}
               onChange={e => onChange({ ...config, sat: Number(e.target.value) })}
@@ -52,7 +52,7 @@ export function LEDSettings({ config, onChange, onSave }: LEDSettingsProps) {
           </div>
 
           <div className="trackball-bar__item">
-            <span className="trackball-bar__label">明度: <strong>{config.val}</strong></span>
+            <span className="trackball-bar__label">亮度： <strong>{config.val}</strong></span>
             <input
               type="range" min={0} max={200} value={config.val}
               onChange={e => onChange({ ...config, val: Number(e.target.value) })}
@@ -64,13 +64,13 @@ export function LEDSettings({ config, onChange, onSave }: LEDSettingsProps) {
 
       {showSpeed && (
         <div className="trackball-bar__item">
-          <span className="trackball-bar__label">速度: <strong>{config.speed}</strong></span>
+          <span className="trackball-bar__label">速度： <strong>{config.speed}</strong></span>
           <input
             type="range" min={0} max={255} value={config.speed}
             onChange={e => onChange({ ...config, speed: Number(e.target.value) })}
             className="slider"
           />
-          <span className="trackball-bar__scale">遅〜速</span>
+          <span className="trackball-bar__scale">慢到快</span>
         </div>
       )}
 

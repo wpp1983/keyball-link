@@ -22,15 +22,15 @@ export const KEYCODES: KeycodeEntry[] = [
   K(0x0001, '▽',     'TRNS',    '特殊'),
 
   // 文字
-  K(0x0004, 'A', 'A', '文字'), K(0x0005, 'B', 'B', '文字'), K(0x0006, 'C', 'C', '文字'),
-  K(0x0007, 'D', 'D', '文字'), K(0x0008, 'E', 'E', '文字'), K(0x0009, 'F', 'F', '文字'),
-  K(0x000A, 'G', 'G', '文字'), K(0x000B, 'H', 'H', '文字'), K(0x000C, 'I', 'I', '文字'),
-  K(0x000D, 'J', 'J', '文字'), K(0x000E, 'K', 'K', '文字'), K(0x000F, 'L', 'L', '文字'),
-  K(0x0010, 'M', 'M', '文字'), K(0x0011, 'N', 'N', '文字'), K(0x0012, 'O', 'O', '文字'),
-  K(0x0013, 'P', 'P', '文字'), K(0x0014, 'Q', 'Q', '文字'), K(0x0015, 'R', 'R', '文字'),
-  K(0x0016, 'S', 'S', '文字'), K(0x0017, 'T', 'T', '文字'), K(0x0018, 'U', 'U', '文字'),
-  K(0x0019, 'V', 'V', '文字'), K(0x001A, 'W', 'W', '文字'), K(0x001B, 'X', 'X', '文字'),
-  K(0x001C, 'Y', 'Y', '文字'), K(0x001D, 'Z', 'Z', '文字'),
+  K(0x0004, 'A', 'A', '字母'), K(0x0005, 'B', 'B', '字母'), K(0x0006, 'C', 'C', '字母'),
+  K(0x0007, 'D', 'D', '字母'), K(0x0008, 'E', 'E', '字母'), K(0x0009, 'F', 'F', '字母'),
+  K(0x000A, 'G', 'G', '字母'), K(0x000B, 'H', 'H', '字母'), K(0x000C, 'I', 'I', '字母'),
+  K(0x000D, 'J', 'J', '字母'), K(0x000E, 'K', 'K', '字母'), K(0x000F, 'L', 'L', '字母'),
+  K(0x0010, 'M', 'M', '字母'), K(0x0011, 'N', 'N', '字母'), K(0x0012, 'O', 'O', '字母'),
+  K(0x0013, 'P', 'P', '字母'), K(0x0014, 'Q', 'Q', '字母'), K(0x0015, 'R', 'R', '字母'),
+  K(0x0016, 'S', 'S', '字母'), K(0x0017, 'T', 'T', '字母'), K(0x0018, 'U', 'U', '字母'),
+  K(0x0019, 'V', 'V', '字母'), K(0x001A, 'W', 'W', '字母'), K(0x001B, 'X', 'X', '字母'),
+  K(0x001C, 'Y', 'Y', '字母'), K(0x001D, 'Z', 'Z', '字母'),
 
   // 数字
   K(0x001E, '1', '1', '数字'), K(0x001F, '2', '2', '数字'), K(0x0020, '3', '3', '数字'),
@@ -39,24 +39,24 @@ export const KEYCODES: KeycodeEntry[] = [
   K(0x0027, '0', '0', '数字'),
 
   // 記号・句読点
-  K(0x002C, 'Space',  'SPC',   '基本'),
-  K(0x0028, 'Enter',  'ENT',   '基本'),
-  K(0x002A, 'BS',     'BSPC',  '基本'),
-  K(0x0029, 'Esc',    'ESC',   '基本'),
-  K(0x002B, 'Tab',    'TAB',   '基本'),
-  K(0x0039, 'CapsLk', 'CAPS',  '基本'),
-  K(0x004C, 'Del',    'DEL',   '基本'),
-  K(0x0049, 'Ins',    'INS',   '基本'),
-  K(0x004A, 'Home',   'HOME',  '基本'),
-  K(0x004D, 'End',    'END',   '基本'),
-  K(0x004B, 'PgUp',   'PGUP',  '基本'),
-  K(0x004E, 'PgDn',   'PGDN',  '基本'),
+  K(0x002C, 'Space',  'SPC',   '基础'),
+  K(0x0028, 'Enter',  'ENT',   '基础'),
+  K(0x002A, 'BS',     'BSPC',  '基础'),
+  K(0x0029, 'Esc',    'ESC',   '基础'),
+  K(0x002B, 'Tab',    'TAB',   '基础'),
+  K(0x0039, 'CapsLk', 'CAPS',  '基础'),
+  K(0x004C, 'Del',    'DEL',   '基础'),
+  K(0x0049, 'Ins',    'INS',   '基础'),
+  K(0x004A, 'Home',   'HOME',  '基础'),
+  K(0x004D, 'End',    'END',   '基础'),
+  K(0x004B, 'PgUp',   'PGUP',  '基础'),
+  K(0x004E, 'PgDn',   'PGDN',  '基础'),
 
   // 矢印
-  K(0x004F, '→', 'RIGHT', '矢印'),
-  K(0x0050, '←', 'LEFT',  '矢印'),
-  K(0x0051, '↓', 'DOWN',  '矢印'),
-  K(0x0052, '↑', 'UP',    '矢印'),
+  K(0x004F, '→', 'RIGHT', '方向键'),
+  K(0x0050, '←', 'LEFT',  '方向键'),
+  K(0x0051, '↓', 'DOWN',  '方向键'),
+  K(0x0052, '↑', 'UP',    '方向键'),
 
   // ファンクション
   K(0x003A, 'F1',  'F1',  'F'),  K(0x003B, 'F2',  'F2',  'F'),
@@ -67,48 +67,48 @@ export const KEYCODES: KeycodeEntry[] = [
   K(0x0044, 'F11', 'F11', 'F'),  K(0x0045, 'F12', 'F12', 'F'),
 
   // 修飾キー
-  K(0x00E0, 'LCtrl',  'LCTL', '修飾'),
-  K(0x00E1, 'LShift', 'LSFT', '修飾'),
-  K(0x00E2, 'LAlt',   'LALT', '修飾'),
-  K(0x00E3, 'LWin(⌘)', 'LGUI', '修飾'),
-  K(0x00E4, 'RCtrl',  'RCTL', '修飾'),
-  K(0x00E5, 'RShift', 'RSFT', '修飾'),
-  K(0x00E6, 'RAlt',   'RALT', '修飾'),
-  K(0x00E7, 'RWin(⌘)', 'RGUI', '修飾'),
+  K(0x00E0, 'LCtrl',  'LCTL', '修饰键'),
+  K(0x00E1, 'LShift', 'LSFT', '修饰键'),
+  K(0x00E2, 'LAlt',   'LALT', '修饰键'),
+  K(0x00E3, 'LWin(⌘)', 'LGUI', '修饰键'),
+  K(0x00E4, 'RCtrl',  'RCTL', '修饰键'),
+  K(0x00E5, 'RShift', 'RSFT', '修饰键'),
+  K(0x00E6, 'RAlt',   'RALT', '修饰键'),
+  K(0x00E7, 'RWin(⌘)', 'RGUI', '修饰键'),
 
   // 記号
-  K(0x002D, '-',  'MINS', '記号'), K(0x002E, '=',  'EQL',  '記号'),
-  K(0x002F, '[',  'LBRC', '記号'), K(0x0030, ']',  'RBRC', '記号'),
-  K(0x0031, '\\', 'BSLS', '記号'), K(0x0033, ';',  'SCLN', '記号'),
-  K(0x0034, "'",  'QUOT', '記号'), K(0x0035, '`',  'GRV',  '記号'),
-  K(0x0036, ',',  'COMM', '記号'), K(0x0037, '.',  'DOT',  '記号'),
-  K(0x0038, '/',  'SLSH', '記号'),
+  K(0x002D, '-',  'MINS', '符号'), K(0x002E, '=',  'EQL',  '符号'),
+  K(0x002F, '[',  'LBRC', '符号'), K(0x0030, ']',  'RBRC', '符号'),
+  K(0x0031, '\\', 'BSLS', '符号'), K(0x0033, ';',  'SCLN', '符号'),
+  K(0x0034, "'",  'QUOT', '符号'), K(0x0035, '`',  'GRV',  '符号'),
+  K(0x0036, ',',  'COMM', '符号'), K(0x0037, '.',  'DOT',  '符号'),
+  K(0x0038, '/',  'SLSH', '符号'),
 
   // マウスボタン（QMK 0.30: MS_BTN1〜5）
-  K(0x00D1, 'MB1', 'MB1', 'マウス'), K(0x00D2, 'MB2', 'MB2', 'マウス'),
-  K(0x00D3, 'MB3', 'MB3', 'マウス'), K(0x00D4, 'MB4', 'MB4', 'マウス'),
-  K(0x00D5, 'MB5', 'MB5', 'マウス'),
+  K(0x00D1, 'MB1', 'MB1', '鼠标'), K(0x00D2, 'MB2', 'MB2', '鼠标'),
+  K(0x00D3, 'MB3', 'MB3', '鼠标'), K(0x00D4, 'MB4', 'MB4', '鼠标'),
+  K(0x00D5, 'MB5', 'MB5', '鼠标'),
 
   // 日本語キー
-  K(0x0087, 'ろ',          'KC_RO',       '日本語'),
-  K(0x0088, 'かな(JIS)',   'KANA(JIS)',   '日本語'),
-  K(0x0089, '¥',           'JYEN',        '日本語'),
-  K(0x008A, '変換',        'HENK',        '日本語'),
-  K(0x008B, '無変換',      'MHEN',        '日本語'),
-  K(0x0090, 'かな (Mac)', 'LANG1(かな)/Mac推奨', '日本語'),
-  K(0x0091, '英数 (Mac)', 'LANG2(英数)/Mac推奨', '日本語'),
+  K(0x0087, 'ろ',          'KC_RO',       '日语键'),
+  K(0x0088, '假名 (JIS)',   'KANA(JIS)',   '日语键'),
+  K(0x0089, '¥',           'JYEN',        '日语键'),
+  K(0x008A, '转换',        'HENK',        '日语键'),
+  K(0x008B, '不转换',      'MHEN',        '日语键'),
+  K(0x0090, '假名（Mac）', 'LANG1（假名）/ Mac 推荐', '日语键'),
+  K(0x0091, '英数（Mac）', 'LANG2（英数）/ Mac 推荐', '日语键'),
 
   // レイヤー切替
-  K(0x5221, 'MO(1)', 'MO1', 'レイヤー'),
-  K(0x5222, 'MO(2)', 'MO2', 'レイヤー'),
-  K(0x5223, 'MO(3)', 'MO3', 'レイヤー'),
-  K(0x5200, 'TO(0)', 'TO0', 'レイヤー'),
-  K(0x5201, 'TO(1)', 'TO1', 'レイヤー'),
-  K(0x5202, 'TO(2)', 'TO2', 'レイヤー'),
-  K(0x5203, 'TO(3)', 'TO3', 'レイヤー'),
-  K(0x5261, 'TG(1)', 'TG1', 'レイヤー'),
-  K(0x5262, 'TG(2)', 'TG2', 'レイヤー'),
-  K(0x5263, 'TG(3)', 'TG3', 'レイヤー'),
+  K(0x5221, 'MO(1)', 'MO1', '层'),
+  K(0x5222, 'MO(2)', 'MO2', '层'),
+  K(0x5223, 'MO(3)', 'MO3', '层'),
+  K(0x5200, 'TO(0)', 'TO0', '层'),
+  K(0x5201, 'TO(1)', 'TO1', '层'),
+  K(0x5202, 'TO(2)', 'TO2', '层'),
+  K(0x5203, 'TO(3)', 'TO3', '层'),
+  K(0x5261, 'TG(1)', 'TG1', '层'),
+  K(0x5262, 'TG(2)', 'TG2', '层'),
+  K(0x5263, 'TG(3)', 'TG3', '层'),
 
   // Keyball 独自キー
   K(0x7E00, 'KB RST',  'KBC_RST',  'Keyball'),
@@ -126,86 +126,86 @@ export const KEYCODES: KeycodeEntry[] = [
   K(0x7C00, 'BOOT', 'BOOT', '特殊'),
 
   // Shift+記号（QK_LSFT = 0x0200, 例: S(KC_2) = 0x021F = @）
-  K(0x021E, '!',  'EXLM', 'Shift記号'),
-  K(0x021F, '@',  'AT',   'Shift記号'),
-  K(0x0220, '#',  'HASH', 'Shift記号'),
-  K(0x0221, '$',  'DLR',  'Shift記号'),
-  K(0x0222, '%',  'PERC', 'Shift記号'),
-  K(0x0223, '^',  'CIRC', 'Shift記号'),
-  K(0x0224, '&',  'AMPR', 'Shift記号'),
-  K(0x0225, '*',  'ASTR', 'Shift記号'),
-  K(0x0226, '(',  'LPRN', 'Shift記号'),
-  K(0x0227, ')',  'RPRN', 'Shift記号'),
-  KL(0x0287, '_', 'S_INT1', 'Shift記号', 'JIS'),  // JIS: Shift+ろ
-  KL(0x022D, '_', 'UNDS',  'Shift記号', 'US'),   // US: Shift+-
-  K(0x022E, '+',  'PLUS', 'Shift記号'),
-  K(0x022F, '{',  'LCBR', 'Shift記号'),
-  K(0x0230, '}',  'RCBR', 'Shift記号'),
-  K(0x0231, '|',  'PIPE', 'Shift記号'),
-  K(0x0233, ':',  'COLN', 'Shift記号'),
-  K(0x0234, '"',  'DQUO', 'Shift記号'),
-  K(0x0235, '~',  'TILD', 'Shift記号'),
-  K(0x0236, '<',  'LABK', 'Shift記号'),
-  K(0x0237, '>',  'RABK', 'Shift記号'),
-  K(0x0238, '?',  'QUES', 'Shift記号'),
+  K(0x021E, '!',  'EXLM', 'Shift 符号'),
+  K(0x021F, '@',  'AT',   'Shift 符号'),
+  K(0x0220, '#',  'HASH', 'Shift 符号'),
+  K(0x0221, '$',  'DLR',  'Shift 符号'),
+  K(0x0222, '%',  'PERC', 'Shift 符号'),
+  K(0x0223, '^',  'CIRC', 'Shift 符号'),
+  K(0x0224, '&',  'AMPR', 'Shift 符号'),
+  K(0x0225, '*',  'ASTR', 'Shift 符号'),
+  K(0x0226, '(',  'LPRN', 'Shift 符号'),
+  K(0x0227, ')',  'RPRN', 'Shift 符号'),
+  KL(0x0287, '_', 'S_INT1', 'Shift 符号', 'JIS'),  // JIS: Shift+ろ
+  KL(0x022D, '_', 'UNDS',  'Shift 符号', 'US'),   // US: Shift+-
+  K(0x022E, '+',  'PLUS', 'Shift 符号'),
+  K(0x022F, '{',  'LCBR', 'Shift 符号'),
+  K(0x0230, '}',  'RCBR', 'Shift 符号'),
+  K(0x0231, '|',  'PIPE', 'Shift 符号'),
+  K(0x0233, ':',  'COLN', 'Shift 符号'),
+  K(0x0234, '"',  'DQUO', 'Shift 符号'),
+  K(0x0235, '~',  'TILD', 'Shift 符号'),
+  K(0x0236, '<',  'LABK', 'Shift 符号'),
+  K(0x0237, '>',  'RABK', 'Shift 符号'),
+  K(0x0238, '?',  'QUES', 'Shift 符号'),
 
   // タップダンス (TD(0)〜TD(7): QK_TAP_DANCE = 0x5700)
-  K(0x5700, 'TD(0)', 'TD0', 'タップダンス'),
-  K(0x5701, 'TD(1)', 'TD1', 'タップダンス'),
-  K(0x5702, 'TD(2)', 'TD2', 'タップダンス'),
-  K(0x5703, 'TD(3)', 'TD3', 'タップダンス'),
-  K(0x5704, 'TD(4)', 'TD4', 'タップダンス'),
-  K(0x5705, 'TD(5)', 'TD5', 'タップダンス'),
-  K(0x5706, 'TD(6)', 'TD6', 'タップダンス'),
-  K(0x5707, 'TD(7)', 'TD7', 'タップダンス'),
+  K(0x5700, 'TD(0)', 'TD0', 'Tap Dance'),
+  K(0x5701, 'TD(1)', 'TD1', 'Tap Dance'),
+  K(0x5702, 'TD(2)', 'TD2', 'Tap Dance'),
+  K(0x5703, 'TD(3)', 'TD3', 'Tap Dance'),
+  K(0x5704, 'TD(4)', 'TD4', 'Tap Dance'),
+  K(0x5705, 'TD(5)', 'TD5', 'Tap Dance'),
+  K(0x5706, 'TD(6)', 'TD6', 'Tap Dance'),
+  K(0x5707, 'TD(7)', 'TD7', 'Tap Dance'),
 
   // システムキー
-  K(0x0046, 'PrtSc',  'PSCR',  'システム'),
-  K(0x0047, 'ScrLk',  'SCRL',  'システム'),
-  K(0x0048, 'Pause',  'PAUS',  'システム'),
-  K(0x0053, 'NumLk',  'NUM',   'システム'),
-  K(0x0065, 'App',    'APP',   'システム'),
+  K(0x0046, 'PrtSc',  'PSCR',  '系统'),
+  K(0x0047, 'ScrLk',  'SCRL',  '系统'),
+  K(0x0048, 'Pause',  'PAUS',  '系统'),
+  K(0x0053, 'NumLk',  'NUM',   '系统'),
+  K(0x0065, 'App',    'APP',   '系统'),
 
   // テンキー
-  K(0x0054, 'KP /',   'KP_SL', 'テンキー'),
-  K(0x0055, 'KP *',   'KP_AS', 'テンキー'),
-  K(0x0056, 'KP -',   'KP_MN', 'テンキー'),
-  K(0x0057, 'KP +',   'KP_PL', 'テンキー'),
-  K(0x0058, 'KP Ent', 'KP_EN', 'テンキー'),
-  K(0x0059, 'KP 1',   'KP1',   'テンキー'),
-  K(0x005A, 'KP 2',   'KP2',   'テンキー'),
-  K(0x005B, 'KP 3',   'KP3',   'テンキー'),
-  K(0x005C, 'KP 4',   'KP4',   'テンキー'),
-  K(0x005D, 'KP 5',   'KP5',   'テンキー'),
-  K(0x005E, 'KP 6',   'KP6',   'テンキー'),
-  K(0x005F, 'KP 7',   'KP7',   'テンキー'),
-  K(0x0060, 'KP 8',   'KP8',   'テンキー'),
-  K(0x0061, 'KP 9',   'KP9',   'テンキー'),
-  K(0x0062, 'KP 0',   'KP0',   'テンキー'),
-  K(0x0063, 'KP .',   'KP_DT', 'テンキー'),
+  K(0x0054, 'KP /',   'KP_SL', '数字键盘'),
+  K(0x0055, 'KP *',   'KP_AS', '数字键盘'),
+  K(0x0056, 'KP -',   'KP_MN', '数字键盘'),
+  K(0x0057, 'KP +',   'KP_PL', '数字键盘'),
+  K(0x0058, 'KP Ent', 'KP_EN', '数字键盘'),
+  K(0x0059, 'KP 1',   'KP1',   '数字键盘'),
+  K(0x005A, 'KP 2',   'KP2',   '数字键盘'),
+  K(0x005B, 'KP 3',   'KP3',   '数字键盘'),
+  K(0x005C, 'KP 4',   'KP4',   '数字键盘'),
+  K(0x005D, 'KP 5',   'KP5',   '数字键盘'),
+  K(0x005E, 'KP 6',   'KP6',   '数字键盘'),
+  K(0x005F, 'KP 7',   'KP7',   '数字键盘'),
+  K(0x0060, 'KP 8',   'KP8',   '数字键盘'),
+  K(0x0061, 'KP 9',   'KP9',   '数字键盘'),
+  K(0x0062, 'KP 0',   'KP0',   '数字键盘'),
+  K(0x0063, 'KP .',   'KP_DT', '数字键盘'),
 
   // メディア
-  K(0x00A8, 'Mute',   'MUTE',  'メディア'),
-  K(0x00A9, 'Vol+',   'VOLU',  'メディア'),
-  K(0x00AA, 'Vol-',   'VOLD',  'メディア'),
-  K(0x00AB, 'Next',   'MNXT',  'メディア'),
-  K(0x00AC, 'Prev',   'MPRV',  'メディア'),
-  K(0x00AD, 'Stop',   'MSTP',  'メディア'),
-  K(0x00AE, 'Play',   'MPLY',  'メディア'),
-  K(0x00AF, 'Select', 'MSEL',  'メディア'),
+  K(0x00A8, 'Mute',   'MUTE',  '媒体'),
+  K(0x00A9, 'Vol+',   'VOLU',  '媒体'),
+  K(0x00AA, 'Vol-',   'VOLD',  '媒体'),
+  K(0x00AB, 'Next',   'MNXT',  '媒体'),
+  K(0x00AC, 'Prev',   'MPRV',  '媒体'),
+  K(0x00AD, 'Stop',   'MSTP',  '媒体'),
+  K(0x00AE, 'Play',   'MPLY',  '媒体'),
+  K(0x00AF, 'Select', 'MSEL',  '媒体'),
 
   // マウス移動・ホイール（既存 MB1〜MB5 に追加）
-  K(0x00CD, 'M↑',    'MS_U',  'マウス'),
-  K(0x00CE, 'M↓',    'MS_D',  'マウス'),
-  K(0x00CF, 'M←',    'MS_L',  'マウス'),
-  K(0x00D0, 'M→',    'MS_R',  'マウス'),
-  K(0x00D9, 'WH↑',   'WH_U',  'マウス'),
-  K(0x00DA, 'WH↓',   'WH_D',  'マウス'),
-  K(0x00DB, 'WH←',   'WH_L',  'マウス'),
-  K(0x00DC, 'WH→',   'WH_R',  'マウス'),
-  K(0x00DD, 'ACL0',  'ACL0',  'マウス'),
-  K(0x00DE, 'ACL1',  'ACL1',  'マウス'),
-  K(0x00DF, 'ACL2',  'ACL2',  'マウス'),
+  K(0x00CD, 'M↑',    'MS_U',  '鼠标'),
+  K(0x00CE, 'M↓',    'MS_D',  '鼠标'),
+  K(0x00CF, 'M←',    'MS_L',  '鼠标'),
+  K(0x00D0, 'M→',    'MS_R',  '鼠标'),
+  K(0x00D9, 'WH↑',   'WH_U',  '鼠标'),
+  K(0x00DA, 'WH↓',   'WH_D',  '鼠标'),
+  K(0x00DB, 'WH←',   'WH_L',  '鼠标'),
+  K(0x00DC, 'WH→',   'WH_R',  '鼠标'),
+  K(0x00DD, 'ACL0',  'ACL0',  '鼠标'),
+  K(0x00DE, 'ACL1',  'ACL1',  '鼠标'),
+  K(0x00DF, 'ACL2',  'ACL2',  '鼠标'),
 
   // RGB / LED（QK_UNDERGLOW = 0x5B00）
   K(0x5B00, 'UG Toggle',    'UG_TOG',  'RGB'),
@@ -233,37 +233,37 @@ export const KEYCODES: KeycodeEntry[] = [
   K(0x7E0A, 'Kb 10', 'KB10', 'Keyball'),
   K(0x7E0B, 'Kb 11', 'KB11', 'Keyball'),
   K(0x7E0C, 'Kb 12', 'KB12', 'Keyball'),
-  K(0x7E10, 'ジェスチャー', 'GST_HOLD', 'Keyball'),  // 押しながらトラックボールを振るとジェスチャー
+  K(0x7E10, '手势', 'GST_HOLD', 'Keyball'),  // 押しながらトラックボールを振るとジェスチャー
 
   // レイヤー拡張（DF / OSL / TT）
-  K(0x5240, 'DF(0)', 'DF0', 'レイヤー'),
-  K(0x5241, 'DF(1)', 'DF1', 'レイヤー'),
-  K(0x5242, 'DF(2)', 'DF2', 'レイヤー'),
-  K(0x5243, 'DF(3)', 'DF3', 'レイヤー'),
-  K(0x5281, 'OSL(1)', 'OSL1', 'レイヤー'),
-  K(0x5282, 'OSL(2)', 'OSL2', 'レイヤー'),
-  K(0x5283, 'OSL(3)', 'OSL3', 'レイヤー'),
-  K(0x52C1, 'TT(1)', 'TT1', 'レイヤー'),
-  K(0x52C2, 'TT(2)', 'TT2', 'レイヤー'),
-  K(0x52C3, 'TT(3)', 'TT3', 'レイヤー'),
+  K(0x5240, 'DF(0)', 'DF0', '层'),
+  K(0x5241, 'DF(1)', 'DF1', '层'),
+  K(0x5242, 'DF(2)', 'DF2', '层'),
+  K(0x5243, 'DF(3)', 'DF3', '层'),
+  K(0x5281, 'OSL(1)', 'OSL1', '层'),
+  K(0x5282, 'OSL(2)', 'OSL2', '层'),
+  K(0x5283, 'OSL(3)', 'OSL3', '层'),
+  K(0x52C1, 'TT(1)', 'TT1', '层'),
+  K(0x52C2, 'TT(2)', 'TT2', '层'),
+  K(0x52C3, 'TT(3)', 'TT3', '层'),
 
   // ワンショット修飾（OSM: QK_ONE_SHOT_MOD = 0x5500）
-  K(0x5501, 'OSM(Ctrl)',  'OSM_C', 'ワンショット'),
-  K(0x5502, 'OSM(Shift)', 'OSM_S', 'ワンショット'),
-  K(0x5504, 'OSM(Alt)',   'OSM_A', 'ワンショット'),
-  K(0x5508, 'OSM(GUI)',   'OSM_G', 'ワンショット'),
+  K(0x5501, 'OSM(Ctrl)',  'OSM_C', '一次性修饰键'),
+  K(0x5502, 'OSM(Shift)', 'OSM_S', '一次性修饰键'),
+  K(0x5504, 'OSM(Alt)',   'OSM_A', '一次性修饰键'),
+  K(0x5508, 'OSM(GUI)',   'OSM_G', '一次性修饰键'),
 
   // マクロ（QK_MACRO = 0x7700）
-  K(0x7700, 'Macro 0', 'M0', 'マクロ'),
-  K(0x7701, 'Macro 1', 'M1', 'マクロ'),
-  K(0x7702, 'Macro 2', 'M2', 'マクロ'),
-  K(0x7703, 'Macro 3', 'M3', 'マクロ'),
-  K(0x7704, 'Macro 4', 'M4', 'マクロ'),
-  K(0x7705, 'Macro 5', 'M5', 'マクロ'),
-  K(0x7706, 'Macro 6', 'M6', 'マクロ'),
-  K(0x7707, 'Macro 7', 'M7', 'マクロ'),
-  K(0x7708, 'Macro 8', 'M8', 'マクロ'),
-  K(0x7709, 'Macro 9', 'M9', 'マクロ'),
+  K(0x7700, 'Macro 0', 'M0', '宏'),
+  K(0x7701, 'Macro 1', 'M1', '宏'),
+  K(0x7702, 'Macro 2', 'M2', '宏'),
+  K(0x7703, 'Macro 3', 'M3', '宏'),
+  K(0x7704, 'Macro 4', 'M4', '宏'),
+  K(0x7705, 'Macro 5', 'M5', '宏'),
+  K(0x7706, 'Macro 6', 'M6', '宏'),
+  K(0x7707, 'Macro 7', 'M7', '宏'),
+  K(0x7708, 'Macro 8', 'M8', '宏'),
+  K(0x7709, 'Macro 9', 'M9', '宏'),
 ];
 
 const codeMap = new Map<number, KeycodeEntry>(KEYCODES.map(e => [e.code, e]));
@@ -340,7 +340,7 @@ export function findKeycode(code: number): KeycodeEntry {
     return { code, label, short: `${kcName}/L${layer}`, group: 'Layer-Tap' };
   }
 
-  return { code, label: `0x${code.toString(16).toUpperCase()}`, short: `0x${code.toString(16)}`, group: '不明' };
+  return { code, label: `0x${code.toString(16).toUpperCase()}`, short: `0x${code.toString(16)}`, group: '未知' };
 }
 
 export const KEYCODE_GROUPS = [...new Set(KEYCODES.map(e => e.group))];
@@ -394,17 +394,17 @@ export function getKeyDisplayLabel(code: number, layout: KeyLayout): string {
 // JIS配列記号: macOS日本語キーボード設定で出力される文字 → 対応する基本キーコード
 // いずれも 0xFF 以下の有効な基本キーコードなので MT/LT のタップキーに使用可能
 export const JIS_TAP_KEYS: KeycodeEntry[] = [
-  { code: 0x002E, label: '^ (JIS)', short: '^ (JIS)', group: 'JIS記号' },
-  { code: 0x002F, label: '@ (JIS)', short: '@ (JIS)', group: 'JIS記号' },
-  { code: 0x0030, label: '[ (JIS)', short: '[ (JIS)', group: 'JIS記号' },
-  { code: 0x0031, label: '] (JIS)', short: '] (JIS)', group: 'JIS記号' },
-  { code: 0x0034, label: ': (JIS)', short: ': (JIS)', group: 'JIS記号' },
+  { code: 0x002E, label: '^ (JIS)', short: '^ (JIS)', group: 'JIS 符号' },
+  { code: 0x002F, label: '@ (JIS)', short: '@ (JIS)', group: 'JIS 符号' },
+  { code: 0x0030, label: '[ (JIS)', short: '[ (JIS)', group: 'JIS 符号' },
+  { code: 0x0031, label: '] (JIS)', short: '] (JIS)', group: 'JIS 符号' },
+  { code: 0x0034, label: ': (JIS)', short: ': (JIS)', group: 'JIS 符号' },
 ];
 
 // 修飾キーの日本語名（MODS/Mod-Tap説明用）
 function modBitsToJa(mod: number): string {
   const right = (mod & 0x10) !== 0;
-  const pre = right ? '右' : '';
+  const pre = right ? '右侧' : '';
   const parts: string[] = [];
   if (mod & 0x01) parts.push(pre + 'Ctrl');
   if (mod & 0x02) parts.push(pre + 'Shift');
@@ -418,187 +418,187 @@ export function getKeyDescription(code: number, layout: KeyLayout): string {
   const disp = getKeyDisplayLabel(code, layout).replace('\n', ' / ');
   const J = layout === 'JIS';
 
-  if (code === KC_NO)   return '何も割り当てられていません';
-  if (code === KC_TRNS) return '透過：下のレイヤーのキーがそのまま使われます';
+  if (code === KC_NO)   return '没有分配任何内容';
+  if (code === KC_TRNS) return '透明键：沿用下一层同一位置的按键。';
 
   // ── 個別キーの具体的な説明 ──────────────────────────────
   // 基本操作
-  if (code === 0x002C) return 'スペースを入力します';
-  if (code === 0x0028) return '改行・確定します（Enter）';
-  if (code === 0x002A) return 'カーソルの左の文字を1つ削除します（Backspace）';
-  if (code === 0x0029) return '操作をキャンセルします（Esc）';
-  if (code === 0x002B) return 'タブを入力・次の入力欄に移動します（Tab）';
-  if (code === 0x0039) return '大文字/小文字のロックを切り替えます（CapsLock）';
-  if (code === 0x004C) return 'カーソルの右の文字を1つ削除します（Delete）';
-  if (code === 0x0049) return '上書き入力モードを切り替えます（Insert）';
-  if (code === 0x004A) return '行の先頭に移動します（Home）';
-  if (code === 0x004D) return '行の末尾に移動します（End）';
-  if (code === 0x004B) return '1画面分上にスクロールします（PageUp）';
-  if (code === 0x004E) return '1画面分下にスクロールします（PageDown）';
+  if (code === 0x002C) return '输入一个空格';
+  if (code === 0x0028) return '换行/确认 (Enter)';
+  if (code === 0x002A) return '删除光标左侧的一个字符（退格键）';
+  if (code === 0x0029) return '取消操作 (Esc)';
+  if (code === 0x002B) return '输入选项卡/移动到下一个输入字段（选项卡）';
+  if (code === 0x0039) return '切换大小写锁定 (CapsLock)';
+  if (code === 0x004C) return '删除光标右侧的一个字符（Delete）';
+  if (code === 0x0049) return '切换覆盖输入模式（Insert）';
+  if (code === 0x004A) return '移至行首（Home）';
+  if (code === 0x004D) return '移动到行尾（End）';
+  if (code === 0x004B) return '向上滚动一屏 (PageUp)';
+  if (code === 0x004E) return '向下滚动一屏 (PageDown)';
 
   // 矢印
-  if (code === 0x004F) return 'カーソルを右に1文字移動します';
-  if (code === 0x0050) return 'カーソルを左に1文字移動します';
-  if (code === 0x0051) return 'カーソルを下に1行移動します';
-  if (code === 0x0052) return 'カーソルを上に1行移動します';
+  if (code === 0x004F) return '将光标向右移动一个字符';
+  if (code === 0x0050) return '将光标向左移动一个字符';
+  if (code === 0x0051) return '将光标向下移动一行';
+  if (code === 0x0052) return '将光标向上移动一行';
 
   // ファンクション
-  if (code === 0x003A) return 'F1：ヘルプ表示など（アプリによって異なります）';
-  if (code === 0x003B) return 'F2：ファイル名変更など（アプリによって異なります）';
-  if (code === 0x003C) return 'F3：検索など（アプリによって異なります）';
-  if (code === 0x003D) return 'F4：アドレスバーなど（アプリによって異なります）';
-  if (code === 0x003E) return 'F5：ページ更新（ブラウザ）など（アプリによって異なります）';
-  if (code >= 0x003F && code <= 0x0045) return `F${code - 0x003A + 1}：ファンクションキーです（アプリによって動作が異なります）`;
+  if (code === 0x003A) return 'F1：帮助显示等（因应用程序而异）';
+  if (code === 0x003B) return 'F2：更改文件名等（因应用程序而异）';
+  if (code === 0x003C) return 'F3：搜索等（取决于应用程序）';
+  if (code === 0x003D) return 'F4：地址栏等（因应用程序而异）';
+  if (code === 0x003E) return 'F5：页面刷新（浏览器）等（因应用程序而异）';
+  if (code >= 0x003F && code <= 0x0045) return `F${code - 0x003A + 1}：功能键，具体行为取决于当前应用。`;
 
   // 修飾キー
-  if (code === 0x00E0) return '押している間 Ctrl（コントロール）として動作します（例: Ctrl+C でコピー）';
-  if (code === 0x00E1) return '押している間 Shift として動作します（大文字入力・記号入力）';
-  if (code === 0x00E2) return '押している間 Alt（macOS: Option）として動作します';
-  if (code === 0x00E3) return '押している間 ⌘ Command（Windows: Windowsキー）として動作します';
-  if (code === 0x00E4) return '押している間 右Ctrl として動作します（左Ctrlと同じ効果）';
-  if (code === 0x00E5) return '押している間 右Shift として動作します';
-  if (code === 0x00E6) return '押している間 右Alt（macOS: 右Option）として動作します';
-  if (code === 0x00E7) return '押している間 右⌘ Command として動作します';
+  if (code === 0x00E0) return '按下时，它充当 Ctrl（控件）（例如使用 Ctrl+C 进行复制）';
+  if (code === 0x00E1) return '按下时，它的作用相当于 Shift（大写字母输入/符号输入）';
+  if (code === 0x00E2) return '按下时可用作 Alt（macOS：选项）';
+  if (code === 0x00E3) return '按下 ⌘ 时充当命令（Windows：Windows 键）';
+  if (code === 0x00E4) return '按下时，它充当右 Ctrl（与左 Ctrl 效果相同）';
+  if (code === 0x00E5) return '按下时，相当于右移';
+  if (code === 0x00E6) return '按下时，用作右 Alt（macOS：右选项）';
+  if (code === 0x00E7) return '按下时，右⌘充当命令';
 
   // 記号（JIS/USで出力が異なるキー）
-  if (code === 0x002D) return J ? 'ハイフン(-)・長音符(ー)を入力します' : 'マイナス・ハイフン(-)を入力します';
-  if (code === 0x002E) return J ? 'キャレット(^)を入力します' : 'イコール(=)を入力します';
-  if (code === 0x002F) return J ? 'アットマーク(@)を入力します' : '左角括弧([)を入力します';
-  if (code === 0x0030) return J ? '左角括弧([)を入力します' : '右角括弧(])を入力します';
-  if (code === 0x0031) return J ? '右角括弧(])を入力します' : 'バックスラッシュ(\\)・円記号(¥)を入力します';
-  if (code === 0x0033) return 'セミコロン(;)を入力します';
-  if (code === 0x0034) return J ? 'コロン(:)を入力します' : "シングルクォート(')を入力します";
-  if (code === 0x0035) return J ? '半角/全角を切り替えます（日本語入力のオン/オフ）' : 'バッククォート(`)を入力します';
-  if (code === 0x0036) return 'カンマ(,)を入力します';
-  if (code === 0x0037) return 'ピリオド(.)を入力します';
-  if (code === 0x0038) return 'スラッシュ(/)を入力します';
+  if (code === 0x002D) return J ? '输入连字符 (-) 和长音符 (-)' : '输入减号连字符 (-)';
+  if (code === 0x002E) return J ? '输入插入符号 (^)' : '输入等于 (=)';
+  if (code === 0x002F) return J ? '输入 at 符号 (@)' : '输入左方括号（[）';
+  if (code === 0x0030) return J ? '输入左方括号（[）' : '输入右方括号 (])';
+  if (code === 0x0031) return J ? '输入右方括号（]）' : '输入反斜杠（\\）或日元符号（¥）';
+  if (code === 0x0033) return '输入分号 (;)';
+  if (code === 0x0034) return J ? '输入冒号 (:)' : "输入单引号 (')";
+  if (code === 0x0035) return J ? '切换半角/全角（日语输入开/关）' : '输入反引号 (`)';
+  if (code === 0x0036) return '输入逗号 (,)';
+  if (code === 0x0037) return '输入句点 (.)';
+  if (code === 0x0038) return '输入斜杠 (/)';
 
   // Shift記号（0x0200番台はMODS範囲だが個別に明示）
-  if (code === 0x021E) return '感嘆符(!)を入力します';
-  if (code === 0x021F) return J ? 'ダブルクォート(")を入力します' : 'アットマーク(@)を入力します';
-  if (code === 0x0220) return 'ハッシュ・シャープ(#)を入力します';
-  if (code === 0x0221) return 'ドル記号($)を入力します';
-  if (code === 0x0222) return 'パーセント(%)を入力します';
-  if (code === 0x0223) return J ? 'アンパサンド(&)を入力します' : 'キャレット(^)を入力します';
-  if (code === 0x0224) return J ? "シングルクォート(')を入力します" : 'アンパサンド(&)を入力します';
-  if (code === 0x0225) return J ? '左丸括弧(()を入力します' : 'アスタリスク(*)を入力します';
-  if (code === 0x0226) return J ? '右丸括弧())を入力します' : '左丸括弧(()を入力します';
-  if (code === 0x0227) return J ? 'イコール(=)を入力します' : '右丸括弧())を入力します';
-  if (code === 0x0287) return 'アンダースコア(_)を入力します（JIS: Shift+ろ）';
-  if (code === 0x022D) return J ? 'イコール(=)を入力します（JIS: Shift+-）' : 'アンダースコア(_)を入力します';
-  if (code === 0x022E) return J ? 'チルダ(~)を入力します' : 'プラス(+)を入力します';
-  if (code === 0x022F) return J ? 'バッククォート(`)を入力します' : '左波括弧({)を入力します';
-  if (code === 0x0230) return J ? '左波括弧({)を入力します' : '右波括弧(})を入力します';
-  if (code === 0x0231) return J ? '右波括弧(})を入力します' : 'パイプ(|)を入力します';
-  if (code === 0x0233) return J ? 'プラス(+)を入力します' : 'コロン(:)を入力します';
-  if (code === 0x0234) return J ? 'アスタリスク(*)を入力します' : 'ダブルクォート(")を入力します';
-  if (code === 0x0235) return J ? 'チルダ(~)はキャレット(^)のShiftです（JIS）' : 'チルダ(~)を入力します';
-  if (code === 0x0236) return '左山括弧・小なり(<)を入力します';
-  if (code === 0x0237) return '右山括弧・大なり(>)を入力します';
-  if (code === 0x0238) return '疑問符(?)を入力します';
+  if (code === 0x021E) return '输入感叹号（！）';
+  if (code === 0x021F) return J ? '输入双引号 (")' : '输入 at 符号 (@)';
+  if (code === 0x0220) return '输入哈希值 (#)';
+  if (code === 0x0221) return '输入美元符号 ($)';
+  if (code === 0x0222) return '输入百分比（%）';
+  if (code === 0x0223) return J ? '输入与号 (&)' : '输入插入符号 (^)';
+  if (code === 0x0224) return J ? "输入单引号 (')" : '输入与号 (&)';
+  if (code === 0x0225) return J ? '输入左括号 (()' : '输入星号 (*)';
+  if (code === 0x0226) return J ? '输入右括号 ())' : '输入左括号 (()';
+  if (code === 0x0227) return J ? '输入等于 (=)' : '输入右括号 ())';
+  if (code === 0x0287) return '输入下划线 (_)（JIS：Shift+ro）';
+  if (code === 0x022D) return J ? '输入等于 (=)（JIS：Shift+-）' : '输入下划线（_）';
+  if (code === 0x022E) return J ? '输入波形符 (~)' : '输入加号 (+)';
+  if (code === 0x022F) return J ? '输入反引号 (`)' : '输入左大括号 ({)';
+  if (code === 0x0230) return J ? '输入左大括号 ({)' : '输入右花括号 (})';
+  if (code === 0x0231) return J ? '输入右花括号 (})' : '输入管道 (|)';
+  if (code === 0x0233) return J ? '输入加号 (+)' : '输入冒号 (:)';
+  if (code === 0x0234) return J ? '输入星号 (*)' : '输入双引号 (")';
+  if (code === 0x0235) return J ? '波形符 (~) 是脱字符号 (^) 的移位 (JIS)' : '输入波形符 (~)';
+  if (code === 0x0236) return '输入左尖括号/小于号(<)';
+  if (code === 0x0237) return '输入右尖括号/大于号 (>)';
+  if (code === 0x0238) return '输入问号（？）';
 
   // マウスボタン
-  if (code === 0x00D1) return '左クリックします（MB1）';
-  if (code === 0x00D2) return '右クリックします（MB2）';
-  if (code === 0x00D3) return '中クリック（ホイールボタン）します（MB3）';
-  if (code === 0x00D4) return 'ブラウザの「戻る」ボタンを押します（MB4）';
-  if (code === 0x00D5) return 'ブラウザの「進む」ボタンを押します（MB5）';
-  if (code === 0x00CD) return 'マウスカーソルを上に移動します';
-  if (code === 0x00CE) return 'マウスカーソルを下に移動します';
-  if (code === 0x00CF) return 'マウスカーソルを左に移動します';
-  if (code === 0x00D0) return 'マウスカーソルを右に移動します';
-  if (code === 0x00D9) return 'ホイールを上にスクロールします';
-  if (code === 0x00DA) return 'ホイールを下にスクロールします';
-  if (code === 0x00DB) return 'ホイールを左にスクロールします（横スクロール）';
-  if (code === 0x00DC) return 'ホイールを右にスクロールします（横スクロール）';
-  if (code === 0x00DD) return 'マウス移動速度を低速（精密操作）にします（ACL0）';
-  if (code === 0x00DE) return 'マウス移動速度を中速にします（ACL1）';
-  if (code === 0x00DF) return 'マウス移動速度を高速にします（ACL2）';
+  if (code === 0x00D1) return '左键单击 (MB1)';
+  if (code === 0x00D2) return '右键单击 (MB2)';
+  if (code === 0x00D3) return '中键单击（滚轮按钮）(MB3)';
+  if (code === 0x00D4) return '按浏览器的“后退”按钮 (MB4)';
+  if (code === 0x00D5) return '按浏览器的“前进”按钮 (MB5)';
+  if (code === 0x00CD) return '向上移动鼠标光标';
+  if (code === 0x00CE) return '向下移动鼠标光标';
+  if (code === 0x00CF) return '将鼠标光标向左移动';
+  if (code === 0x00D0) return '将鼠标光标向右移动';
+  if (code === 0x00D9) return '滚轮向上';
+  if (code === 0x00DA) return '向下滚动滚轮';
+  if (code === 0x00DB) return '向左滚动滚轮（水平滚动）';
+  if (code === 0x00DC) return '向右滚动滚轮（水平滚动）';
+  if (code === 0x00DD) return '将鼠标移动速度设置为慢（精确操作）（ACL0）';
+  if (code === 0x00DE) return '将鼠标移动速度设置为中速（ACL1）';
+  if (code === 0x00DF) return '提高鼠标移动速度（ACL2）';
 
   // 日本語
-  if (code === 0x0087) return 'ろキーを入力します（JIS配列専用）';
-  if (code === 0x0088) return 'かな入力モードに切り替えます（JIS配列専用）';
-  if (code === 0x0089) return '円記号(¥)を入力します（JIS配列専用）';
-  if (code === 0x008A) return '変換キー：日本語入力を変換します（JIS配列専用）';
-  if (code === 0x008B) return '無変換キー：日本語入力をキャンセルします（JIS配列専用）';
-  if (code === 0x0090) return 'かな入力モードに切り替えます（macOS推奨: LANG1）';
-  if (code === 0x0091) return '英数入力モードに切り替えます（macOS推奨: LANG2）';
+  if (code === 0x0087) return '输入“ろ”键（仅限 JIS 布局）';
+  if (code === 0x0088) return '切换到假名输入模式（仅限 JIS 布局）';
+  if (code === 0x0089) return '输入日元符号（¥，仅限 JIS 布局）';
+  if (code === 0x008A) return '转换键：转换日语输入（仅限 JIS 布局）';
+  if (code === 0x008B) return '无转换键：取消日语输入（仅限 JIS 布局）';
+  if (code === 0x0090) return '切换到假名输入模式（macOS 推荐：LANG1）';
+  if (code === 0x0091) return '切换到英数输入模式（macOS 推荐：LANG2）';
 
   // メディア
-  if (code === 0x00A8) return '音声をミュート/解除します（Mute）';
-  if (code === 0x00A9) return '音量を上げます（Volume Up）';
-  if (code === 0x00AA) return '音量を下げます（Volume Down）';
-  if (code === 0x00AB) return '次のトラックへ進みます（Next Track）';
-  if (code === 0x00AC) return '前のトラックへ戻ります（Previous Track）';
-  if (code === 0x00AD) return '再生を停止します（Stop）';
-  if (code === 0x00AE) return '再生・一時停止を切り替えます（Play/Pause）';
-  if (code === 0x00AF) return 'メディア選択ダイアログを開きます（Select）';
+  if (code === 0x00A8) return '静音/取消静音（静音）';
+  if (code === 0x00A9) return '调高音量';
+  if (code === 0x00AA) return '调低音量';
+  if (code === 0x00AB) return '继续下一曲目（Next Track）';
+  if (code === 0x00AC) return '返回上一曲目（Previous Track）';
+  if (code === 0x00AD) return '停止播放（停止）';
+  if (code === 0x00AE) return '播放/暂停切换（播放/暂停）';
+  if (code === 0x00AF) return '打开媒体选择对话框（选择）';
 
   // システム
-  if (code === 0x0046) return 'スクリーンショット（画面キャプチャ）を撮ります（Print Screen）';
-  if (code === 0x0047) return 'スクロールロックを切り替えます（Scroll Lock）';
-  if (code === 0x0048) return '一時停止します（Pause）';
-  if (code === 0x0053) return 'テンキーのロックを切り替えます（Num Lock）';
-  if (code === 0x0065) return 'コンテキストメニューを開きます（右クリックと同じ）';
+  if (code === 0x0046) return '截取屏幕截图（屏幕截图）（打印屏幕）';
+  if (code === 0x0047) return '切换滚动锁（Scroll Lock）';
+  if (code === 0x0048) return '暂停';
+  if (code === 0x0053) return '切换数字键盘上的锁定（Num Lock）';
+  if (code === 0x0065) return '打开上下文菜单（与右键单击相同）';
 
   // テンキー
-  if (code === 0x0054) return 'テンキーの ÷（割り算）を入力します';
-  if (code === 0x0055) return 'テンキーの ×（掛け算）を入力します';
-  if (code === 0x0056) return 'テンキーの −（引き算）を入力します';
-  if (code === 0x0057) return 'テンキーの +（足し算）を入力します';
-  if (code === 0x0058) return 'テンキーの Enter を入力します';
-  if (code >= 0x0059 && code <= 0x0062) return `テンキーの ${code - 0x0059} を入力します`;
-  if (code === 0x0063) return 'テンキーの .(小数点) を入力します';
+  if (code === 0x0054) return '在数字键盘上输入 ÷（除法）';
+  if (code === 0x0055) return '在数字键盘上输入 ×（乘法）';
+  if (code === 0x0056) return '在数字键盘上输入 -（减法）';
+  if (code === 0x0057) return '在数字键盘上输入 +（加法）';
+  if (code === 0x0058) return '在数字键盘上输入 Enter';
+  if (code >= 0x0059 && code <= 0x0062) return `输入数字键盘上的 ${code - 0x0059}`;
+  if (code === 0x0063) return '进入 。数字键盘上的（小数点）';
 
   // RGB / LED
-  if (code === 0x5B00) return 'LEDのオン/オフを切り替えます';
-  if (code === 0x5B01) return 'LEDの光り方パターンを次に進めます';
-  if (code === 0x5B02) return 'LEDの光り方パターンを前に戻します';
-  if (code === 0x5B03) return 'LEDの色相（色）を変えます（Hue+）';
-  if (code === 0x5B04) return 'LEDの色相（色）を戻します（Hue-）';
-  if (code === 0x5B05) return 'LEDの彩度（色の濃さ）を上げます';
-  if (code === 0x5B06) return 'LEDの彩度（色の濃さ）を下げます';
-  if (code === 0x5B07) return 'LEDの明るさを上げます';
-  if (code === 0x5B08) return 'LEDの明るさを下げます';
-  if (code === 0x5B09) return 'LEDアニメーションの速度を上げます';
-  if (code === 0x5B0A) return 'LEDアニメーションの速度を下げます';
-  if (code === 0x5B0B) return 'LED: 常時点灯（Plain）モードにします';
-  if (code === 0x5B0C) return 'LED: 呼吸するように点滅します（Breathe）';
-  if (code === 0x5B0D) return 'LED: 虹色に流れるように光ります（Rainbow）';
-  if (code === 0x5B0E) return 'LED: 渦巻き状に光ります（Swirl）';
-  if (code === 0x5B0F) return 'LED: ヘビが動くように光ります（Snake）';
-  if (code === 0x5B10) return 'LED: 騎士のように往復して光ります（Knight）';
-  if (code === 0x5B11) return 'LED: クリスマス風に光ります（Xmas）';
-  if (code === 0x5B12) return 'LED: グラデーションで光ります（Gradient）';
-  if (code === 0x5B13) return 'LED: きらめくように光ります（Twinkle）';
+  if (code === 0x5B00) return '打开/关闭 LED';
+  if (code === 0x5B01) return '继续下一个 LED 照明模式';
+  if (code === 0x5B02) return '将 LED 照明模式返回到前一个模式';
+  if (code === 0x5B03) return '更改 LED 的色调（颜色） (Hue+)';
+  if (code === 0x5B04) return '返回 LED 色调（颜色）（Hue-）';
+  if (code === 0x5B05) return '增加 LED 的饱和度（颜色强度）';
+  if (code === 0x5B06) return '降低 LED 的饱和度（颜色强度）';
+  if (code === 0x5B07) return '增加 LED 亮度';
+  if (code === 0x5B08) return '降低 LED 亮度';
+  if (code === 0x5B09) return '提高 LED 动画的速度';
+  if (code === 0x5B0A) return '降低 LED 动画的速度';
+  if (code === 0x5B0B) return 'LED：设置为常亮（普通）模式';
+  if (code === 0x5B0C) return 'LED：像呼吸一样闪烁（呼吸）';
+  if (code === 0x5B0D) return 'LED：以彩虹色点亮（Rainbow）';
+  if (code === 0x5B0E) return 'LED：漩涡';
+  if (code === 0x5B0F) return 'LED：像移动的蛇一样发光（Snake）';
+  if (code === 0x5B10) return 'LED：像骑士一样来回发光（Knight）';
+  if (code === 0x5B11) return 'LED：像圣诞节一样亮起（Xmas）';
+  if (code === 0x5B12) return 'LED：渐变发光（渐变）';
+  if (code === 0x5B13) return 'LED：闪烁';
 
   // Keyball 独自
-  if (code === 0x7E00) return 'Keyballの全設定をリセットします（要再起動）';
-  if (code === 0x7E01) return '現在の設定をEEPROMに保存します';
-  if (code === 0x7E02) return 'トラックボールの速度(CPI)を100上げます';
-  if (code === 0x7E03) return 'トラックボールの速度(CPI)を100下げます';
-  if (code === 0x7E04) return 'トラックボールの速度(CPI)を1000上げます';
-  if (code === 0x7E05) return 'トラックボールの速度(CPI)を1000下げます';
-  if (code === 0x7E06) return 'スクロールモードをON/OFFします（トラックボールがスクロール操作になります）';
-  if (code === 0x7E07) return '押している間だけスクロールモードになります';
-  if (code === 0x7E08) return 'スクロール速度を上げます（分周値を大きく）';
-  if (code === 0x7E09) return 'スクロール速度を下げます（分周値を小さく）';
-  if (code === 0x7E10) return '押しながらトラックボールを上下左右に振るとジェスチャーが発動します（設定タブで各方向の操作を変更できます）';
+  if (code === 0x7E00) return '重置所有按键设置（需要重新启动）';
+  if (code === 0x7E01) return '将当前设置保存到 EEPROM';
+  if (code === 0x7E02) return '将轨迹球速度 (CPI) 提高 100';
+  if (code === 0x7E03) return '将轨迹球速度 (CPI) 降低 100';
+  if (code === 0x7E04) return '将轨迹球速度 (CPI) 提高 1000';
+  if (code === 0x7E05) return '将轨迹球速度 (CPI) 降低 1000';
+  if (code === 0x7E06) return '打开/关闭滚动模式（轨迹球变为滚动操作）';
+  if (code === 0x7E07) return '仅当您按住它时它才会进入滚动模式。';
+  if (code === 0x7E08) return '增加滚动速度（增加分频值）';
+  if (code === 0x7E09) return '降低滚动速度（降低分数值）';
+  if (code === 0x7E10) return '按住并上下左右摇动轨迹球来激活手势（您可以在设置选项卡上更改各个方向的操作）';
 
   // ワンショット修飾
-  if (code === 0x5501) return '次の1キーだけ Ctrl として動作します（ワンショット）';
-  if (code === 0x5502) return '次の1キーだけ Shift として動作します（ワンショット）';
-  if (code === 0x5504) return '次の1キーだけ Alt として動作します（ワンショット）';
-  if (code === 0x5508) return '次の1キーだけ ⌘ Command として動作します（ワンショット）';
+  if (code === 0x5501) return '只有以下一个键可以作为 Ctrl（一键）';
+  if (code === 0x5502) return '只有下面的1个键可以作为Shift键（一键）';
+  if (code === 0x5504) return '只有以下1个键可以作为Alt（一键）';
+  if (code === 0x5508) return '仅以下 1 个键可用作 ⌘ Command（一键）';
 
   // ブートローダー
-  if (code === 0x7C00) return 'ファームウェア書き込みモード（ブートローダー）に移行します。長押し推奨。';
+  if (code === 0x7C00) return '进入固件写入模式（引导加载程序）。推荐长按。';
 
   // タップダンス
-  if (code >= 0x5700 && code <= 0x5707) return `タップダンス ${code - 0x5700}：連打回数や長押しで動作が変わります（タップダンスタブで設定）`;
+  if (code >= 0x5700 && code <= 0x5707) return `Tap Dance ${code - 0x5700}：根据点按次数或长按触发不同动作，可在 Tap Dance 设置中配置。`;
 
   // マクロ
-  if (code >= 0x7700 && code <= 0x770F) return `マクロ ${code - 0x7700} を実行します（マクロタブで内容を設定・確認できます）`;
+  if (code >= 0x7700 && code <= 0x770F) return `执行宏 ${code - 0x7700}，可在“宏”页面中编辑和检查内容。`;
 
   // ── 組み合わせキーコードの範囲 ──────────────────────────
   // MODS（修飾＋キー同時送信）
@@ -606,30 +606,30 @@ export function getKeyDescription(code: number, layout: KeyLayout): string {
     const mod = (code >> 8) & 0x1F;
     const kc  = code & 0xFF;
     const kcCh = (J && JIS_CHAR_MAP[kc] !== undefined) ? JIS_CHAR_MAP[kc] : (codeMap.get(kc)?.label ?? '');
-    return `${modBitsToJa(mod)} を押しながら ${kcCh} を入力します`;
+    return `按住 ${modBitsToJa(mod)} 的同时输入 ${kcCh}`;
   }
   // Mod-Tap
   if (code >= 0x2000 && code <= 0x3FFF) {
     const mod = (code >> 8) & 0x1F;
     const kc  = code & 0xFF;
     const kcCh = (J && JIS_CHAR_MAP[kc] !== undefined) ? JIS_CHAR_MAP[kc] : (codeMap.get(kc)?.label ?? '');
-    return `タップ：${kcCh} を入力 ／ 長押し：${modBitsToJa(mod)} として動作します`;
+    return `点按：输入 ${kcCh} ／ 长按：作为 ${modBitsToJa(mod)} 使用`;
   }
   // Layer-Tap
   if (code >= 0x4000 && code <= 0x4FFF) {
     const layer = (code >> 8) & 0xF;
     const kc    = code & 0xFF;
     const kcCh = (J && JIS_CHAR_MAP[kc] !== undefined) ? JIS_CHAR_MAP[kc] : (codeMap.get(kc)?.label ?? '');
-    return `タップ：${kcCh} を入力 ／ 長押し：レイヤー${layer} に切り替えます`;
+    return `点按：输入 ${kcCh} ／ 长按：切换到第 ${layer} 层`;
   }
   // レイヤー操作（MO/TO/TG/DF/OSL/TT）
-  if (code >= 0x5220 && code <= 0x523F) return `押している間だけレイヤー${code & 0x1F}に切り替えます（MO）`;
-  if (code >= 0x5200 && code <= 0x521F) return `レイヤー${code & 0x1F}のみ有効にします（他のレイヤーを解除・TO）`;
-  if (code >= 0x5260 && code <= 0x527F) return `レイヤー${code & 0x1F}のオン/オフを切り替えます（TG）`;
-  if (code >= 0x5240 && code <= 0x525F) return `標準（ベース）レイヤーをレイヤー${code & 0x1F}に変更します（DF）`;
-  if (code >= 0x5280 && code <= 0x529F) return `次の1キーだけレイヤー${code & 0x1F}を使います（OSL）`;
-  if (code >= 0x52A0 && code <= 0x52BF) return `次の1キーだけ効く修飾キーです（ワンショット）`;
-  if (code >= 0x52C0 && code <= 0x52DF) return `タップでレイヤー切替、${code & 0x1F}回連打で固定します（TT）`;
+  if (code >= 0x5220 && code <= 0x523F) return `按住时切换到第 ${code & 0x1F} 层（MO）`;
+  if (code >= 0x5200 && code <= 0x521F) return `仅启用第 ${code & 0x1F} 层，同时关闭其他层（TO）`;
+  if (code >= 0x5260 && code <= 0x527F) return `切换第 ${code & 0x1F} 层的开启状态（TG）`;
+  if (code >= 0x5240 && code <= 0x525F) return `将默认基础层设为第 ${code & 0x1F} 层（DF）`;
+  if (code >= 0x5280 && code <= 0x529F) return `仅让下一个按键使用第 ${code & 0x1F} 层（OSL）`;
+  if (code >= 0x52A0 && code <= 0x52BF) return '仅让下一个按键使用指定修饰键（One Shot）';
+  if (code >= 0x52C0 && code <= 0x52DF) return `点按切换层，连续点按 ${code & 0x1F} 次后锁定（TT）`;
 
   return disp;
 }
@@ -648,7 +648,7 @@ export function isKeycodeUnavailable(
   entry: { group: string; short: string },
   avail: FirmwareAvail,
 ): boolean {
-  if (entry.group === 'メディア' && !avail.media)   return true;
+  if (entry.group === '媒体' && !avail.media)   return true;
   if (entry.group === 'RGB'      && !avail.rgb)     return true;
   if (entry.short === 'GST_HOLD' && !avail.gesture) return true;
   return false;

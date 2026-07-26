@@ -27,7 +27,7 @@ export class KeyballHID {
     const devices = await navigator.hid.requestDevice({
       filters: [{ vendorId: KEYBALL_VID, usagePage: KEYBALL_USAGE_PAGE, usage: KEYBALL_USAGE_ID }],
     });
-    if (devices.length === 0) throw new Error('デバイスが選択されませんでした');
+    if (devices.length === 0) throw new Error('未选择设备');
     this.device = devices[0];
     if (!this.device.opened) await this.device.open();
     navigator.hid.addEventListener('disconnect', this.handleDeviceDisconnect);
@@ -40,12 +40,12 @@ export class KeyballHID {
   }
 
   private sendCommand(packet: Uint8Array): Promise<Uint8Array> {
-    if (!this.device?.opened) return Promise.reject(new Error('未接続'));
+    if (!this.device?.opened) return Promise.reject(new Error('未连接'));
 
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.device?.removeEventListener('inputreport', handler);
-        reject(new Error('タイムアウト'));
+        reject(new Error('连接超时'));
       }, 3000);
 
       const handler = (e: HIDInputReportEvent) => {
@@ -76,11 +76,11 @@ export class KeyballHID {
   async setKeycode(layer: number, row: number, col: number, keycode: number): Promise<void> {
     const r = await this.sendCommand(makePacket(CMD.SET_KEYCODE, layer, row, col, (keycode >> 8) & 0xFF, keycode & 0xFF));
     if (r[0] !== CMD.SET_KEYCODE) {
-      throw new Error(`SET_KEYCODE 応答異常 (cmd=0x${r[0].toString(16).padStart(2,'0')}) — ファームウェアがコマンドを認識していない可能性があります`);
+      throw new Error(`SET_KEYCODE 响应异常（cmd=0x${r[0].toString(16).padStart(2,'0')}），固件可能无法识别该命令。`);
     }
     const readback = await this.getKeycode(layer, row, col);
     if (readback !== keycode) {
-      throw new Error(`書き込み検証失敗 — 書き込み値: 0x${keycode.toString(16).toUpperCase()}, 読み取り値: 0x${readback.toString(16).toUpperCase()} (ファームウェアがSET_KEYCODEをサポートしていない可能性があります)`);
+      throw new Error(`写入验证失败，写入值：0x${keycode.toString(16).toUpperCase()}，读回值：0x${readback.toString(16).toUpperCase()}。固件可能不支持 SET_KEYCODE。`);
     }
   }
 
@@ -118,7 +118,7 @@ export class KeyballHID {
   async save(): Promise<void> {
     const r = await this.sendCommand(makePacket(CMD.SAVE));
     if (r[0] !== CMD.SAVE) {
-      throw new Error(`SAVE 応答異常 (cmd=0x${r[0].toString(16).padStart(2,'0')})`);
+      throw new Error(`SAVE 响应异常（cmd=0x${r[0].toString(16).padStart(2,'0')}）`);
     }
   }
 
@@ -129,7 +129,7 @@ export class KeyballHID {
   async getLed(): Promise<LedConfig> {
     const r = await this.sendCommand(makePacket(CMD.GET_LED));
     // LED非対応版（RGBLIGHT無効）は未対応コマンドとして 0xFF を返す → 例外にしてstate.led=nullにする
-    if (r[0] !== CMD.GET_LED) throw new Error('LED非対応のファームです');
+    if (r[0] !== CMD.GET_LED) throw new Error('当前固件不支持 LED。');
     return { effectId: r[1], hue: r[2], sat: r[3], val: r[4], speed: r[5] };
   }
 
@@ -204,7 +204,7 @@ export class KeyballHID {
   // ジェスチャー設定取得（GESTURE_ENABLE非対応FWでは応答コードが異なるため例外）
   async getGesture(): Promise<GestureConfig> {
     const r = await this.sendCommand(makePacket(CMD.GET_GESTURE));
-    if (r[0] !== CMD.GET_GESTURE) throw new Error('ジェスチャー非対応のファームです');
+    if (r[0] !== CMD.GET_GESTURE) throw new Error('当前固件不支持手势功能。');
     return {
       up:    (r[1] << 8) | r[2],
       down:  (r[3] << 8) | r[4],
@@ -235,7 +235,7 @@ export class KeyballHID {
   // ファームウェアのバージョン取得（GET_VERSION非対応の旧ファームでは例外）
   async getVersion(): Promise<FirmwareVersion> {
     const r = await this.sendCommand(makePacket(CMD.GET_VERSION));
-    if (r[0] !== CMD.GET_VERSION) throw new Error('バージョン情報非対応のファームです');
+    if (r[0] !== CMD.GET_VERSION) throw new Error('该固件不支持版本信息。');
     return { major: r[1], minor: r[2], patch: r[3] };
   }
 

@@ -23,7 +23,7 @@ function StepRow({ step, index, keyLayout, onDelete, onToggleDelay, onChangeDela
   onChangeDelay: (ms: number) => void; onChangeKey: (kc: number) => void;
   onToggleHold: () => void;
 }) {
-  const label = step.keycode ? getKeyDisplayLabel(step.keycode, keyLayout) : '（キーなし）';
+  const label = step.keycode ? getKeyDisplayLabel(step.keycode, keyLayout) : '（无按键）';
   return (
     <div className="mstep">
       {index > 0 && (
@@ -34,10 +34,10 @@ function StepRow({ step, index, keyLayout, onDelete, onToggleDelay, onChangeDela
               <input type="number" className="mstep-delay-input"
                 value={step.delayMs} min={0} max={9999} step={50}
                 onChange={e => onChangeDelay(Math.max(0, Math.min(9999, Number(e.target.value))))} />
-              <button className="mstep-delay-rm" onClick={onToggleDelay} title="遅延を削除">×</button>
+              <button className="mstep-delay-rm" onClick={onToggleDelay} title="消除延迟">×</button>
             </span>
           ) : (
-            <button className="mstep-delay-add" onClick={onToggleDelay} title="遅延を追加">＋ 遅延</button>
+            <button className="mstep-delay-add" onClick={onToggleDelay} title="添加延迟">+ 延迟</button>
           )}
         </div>
       )}
@@ -45,7 +45,7 @@ function StepRow({ step, index, keyLayout, onDelete, onToggleDelay, onChangeDela
         <span className="mstep-num">{index + 1}</span>
         <select className="mstep-key-select" value={step.keycode}
           onChange={e => onChangeKey(Number(e.target.value))}>
-          <option value={0}>（キーなし）</option>
+          <option value={0}>（无按键）</option>
           {KEYCODES.filter(k => k.code <= 0x00FF || (k.code >= 0x0200 && k.code <= 0x02FF)).map(k => (
             <option key={k.code} value={k.code}>
               {getKeyDisplayLabel(k.code, keyLayout)} — {k.short}
@@ -56,11 +56,11 @@ function StepRow({ step, index, keyLayout, onDelete, onToggleDelay, onChangeDela
         <button
           className={`mstep-hold-btn ${step.hold ? 'mstep-hold-btn--on' : ''}`}
           onClick={onToggleHold}
-          title={step.hold ? 'マクロキーを押している間ずっと押し続けます' : '押して離します'}
+          title={step.hold ? '按住宏键任意长时间' : '按下并释放'}
         >
-          {step.hold ? '🔒 ホールド' : 'タップ'}
+          {step.hold ? '🔒 按住' : '点按'}
         </button>
-        <button className="mstep-delete" onClick={onDelete} title="削除">✕</button>
+        <button className="mstep-delete" onClick={onDelete} title="删除">✕</button>
       </div>
     </div>
   );
@@ -153,7 +153,7 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
       setEditorState('idle');
       setDraft(null);
     } catch (e) {
-      alert(`マクロの保存に失敗しました: ${e instanceof Error ? e.message : String(e)}`);
+      alert(`宏保存失败：${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setSaving(false);
     }
@@ -168,16 +168,16 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
   return (
     <div className="macro-editor">
       {!isConnected && (
-        <div className="settings-notice">キーボードに接続するとマクロを編集できます。</div>
+        <div className="settings-notice">您可以通过连接键盘来编辑宏。</div>
       )}
 
       {/* バッファ使用量 */}
       <div className="macro-buffer-bar">
-        <span className="macro-buffer-label">バッファ使用量</span>
+        <span className="macro-buffer-label">缓冲区使用情况</span>
         <div className="macro-buffer-track">
           <div className="macro-buffer-fill" style={{ width: `${bufferPct}%`, background: bufferPct > 90 ? 'var(--red)' : 'var(--accent)' }} />
         </div>
-        <span className="macro-buffer-pct">{bufferUsed} / {MACRO_BUFFER_SIZE} byte ({bufferPct}%)</span>
+        <span className="macro-buffer-pct">{bufferUsed} / {MACRO_BUFFER_SIZE} 字节（{bufferPct}%）</span>
       </div>
 
       <div className="macro-layout">
@@ -194,7 +194,7 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
                 <span className="macro-slot-id">M{i}</span>
                 <span className="macro-slot-preview">
                   {hasContent
-                    ? `${s.steps.length}ステップ: ` + s.steps.slice(0, 4).map(st => getKeyDisplayLabel(st.keycode, keyLayout)).join(' → ') + (s.steps.length > 4 ? '…' : '')
+                    ? `${s.steps.length} 个步骤：` + s.steps.slice(0, 4).map(st => getKeyDisplayLabel(st.keycode, keyLayout)).join(' → ') + (s.steps.length > 4 ? '…' : '')
                     : '（空）'}
                 </span>
               </button>
@@ -205,22 +205,22 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
         {/* 編集パネル */}
         <div className="macro-edit-panel">
           <div className="macro-edit-header">
-            <div className="macro-edit-title">Macro {selected}</div>
+            <div className="macro-edit-title">宏 {selected}</div>
             <div className="macro-edit-toolbar">
               {editorState === 'idle' && (
                 <>
-                  <button className="btn btn--primary" onClick={startRecording} disabled={!isConnected}>● 記録開始</button>
-                  <button className="btn btn--ghost" onClick={() => selectSlot(selected)} disabled={!isConnected}>✎ 手動編集</button>
+                  <button className="btn btn--primary" onClick={startRecording} disabled={!isConnected}>● 开始录制</button>
+                  <button className="btn btn--ghost" onClick={() => selectSlot(selected)} disabled={!isConnected}>✎ 手动编辑</button>
                 </>
               )}
               {editorState === 'recording' && (
-                <button className="btn btn--record-stop" onClick={stopRecording}>■ 記録停止</button>
+                <button className="btn btn--record-stop" onClick={stopRecording}>■ 停止录制</button>
               )}
               {editorState === 'editing' && (
                 <>
-                  <button className="btn btn--ghost btn--small" onClick={addStep}>＋ キー追加</button>
-                  <button className="btn btn--ghost btn--small" onClick={removeAllDelays} disabled={!draft}>遅延を全削除</button>
-                  <button className="btn btn--ghost btn--small" onClick={() => setDraft({ steps: [] })}>全クリア</button>
+                  <button className="btn btn--ghost btn--small" onClick={addStep}>+ 添加按键</button>
+                  <button className="btn btn--ghost btn--small" onClick={removeAllDelays} disabled={!draft}>清除全部延迟</button>
+                  <button className="btn btn--ghost btn--small" onClick={() => setDraft({ steps: [] })}>全部清除</button>
                 </>
               )}
             </div>
@@ -229,9 +229,10 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
           {editorState === 'recording' && (
             <div className="macro-recording-indicator">
               <span className="macro-rec-dot">●</span>
-              記録中… キーを押してください
+
+              正在录制，请按下按键
               {draft && draft.steps.length > 0 && (
-                <span className="macro-rec-count">{draft.steps.length}ステップ記録済み（上限 {MAX_RECORD_STEPS}）</span>
+                <span className="macro-rec-count">已记录 {draft.steps.length} 步，最多 {MAX_RECORD_STEPS} 步</span>
               )}
             </div>
           )}
@@ -239,7 +240,7 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
           {(editorState === 'recording' || editorState === 'editing') && draft && (
             <div className="macro-steps">
               {draft.steps.length === 0 && editorState === 'editing' && (
-                <p className="macro-empty-hint">キーがありません。「記録開始」または「＋ キー追加」で登録できます。</p>
+                <p className="macro-empty-hint">当前没有按键步骤，可使用“开始录制”或“添加按键”创建。</p>
               )}
               {draft.steps.map((step, i) =>
                 editorState === 'recording' ? (
@@ -264,22 +265,24 @@ export function MacroEditor({ slots, keyLayout, isConnected, onSave }: MacroEdit
             <div className="macro-edit-actions">
               {overCapacity && (
                 <p className="macro-edit-desc" style={{ color: 'var(--red)' }}>
-                  バッファ容量を超えています。ステップを減らすか、他のスロットのマクロを削除してください。
+
+                  超出缓冲容量。请减少步骤或删除其他插槽中的宏。
                 </p>
               )}
               <button className="btn btn--primary" onClick={handleSave} disabled={saving || !draft || overCapacity}>
-                {saving ? '保存中...' : 'キーボードに保存'}
+                {saving ? '保存...' : '保存到键盘'}
               </button>
-              <button className="btn btn--ghost" onClick={cancelEdit}>キャンセル</button>
+              <button className="btn btn--ghost" onClick={cancelEdit}>取消</button>
             </div>
           )}
 
           {editorState === 'idle' && (
             <p className="macro-edit-desc">
-              スロットを選択して「記録開始」を押し、入力したいキーを順番に押してください。<br />
-              記録後に遅延の調整・キーの追加・削除ができます。<br />
-              保存後、キーマップで「Macro 0〜9」に割り当てると実行できます。<br />
-              ※ バッファ（{MACRO_BUFFER_SIZE}バイト）を全スロットで共有しています。
+
+              选择一个宏插槽并点击“开始录制”，然后按顺序输入需要记录的按键。<br />
+              录制完成后，可以调整延迟或增删按键步骤。<br />
+              保存后，在键位映射中分配“宏 0”至“宏 9”即可执行。<br />
+              所有插槽共用 {MACRO_BUFFER_SIZE} 字节缓冲区。
             </p>
           )}
         </div>

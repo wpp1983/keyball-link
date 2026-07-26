@@ -46,7 +46,7 @@ function TrackballSlider({
 
   return (
     <div className="trackball-bar__item" style={dimmed ? { opacity: 0.4, pointerEvents: 'none' } : undefined}
-      title={dimmed ? 'このファーム版（LED版）では加速度は使用できません' : undefined}>
+      title={dimmed ? '该固件版本（LED 版）无法使用加速' : undefined}>
       <span className="trackball-bar__label">{label}: <strong>{dimmed ? '—' : renderLabel(local)}</strong></span>
       <input
         type="range"
@@ -59,7 +59,7 @@ function TrackballSlider({
         onKeyUp={e => onCommit(Number((e.target as HTMLInputElement).value))}
         className="slider"
       />
-      <span className="trackball-bar__scale">{dimmed ? 'この版では無効' : scale}</span>
+      <span className="trackball-bar__scale">{dimmed ? '在此版本中无效' : scale}</span>
     </div>
   );
 }
@@ -67,7 +67,7 @@ function TrackballSlider({
 export function TrackballSettings({ config, onChange, onSave, scrollInvertV, scrollInvertH, onScrollInvertChange, accelAvailable = true }: TrackballSettingsProps) {
   return (
     <div className="trackball-bar">
-      <span className="trackball-bar__title">トラックボール</span>
+      <span className="trackball-bar__title">轨迹球</span>
 
       <TrackballSlider
         label="CPI"
@@ -80,12 +80,12 @@ export function TrackballSettings({ config, onChange, onSave, scrollInvertV, scr
       />
 
       <TrackballSlider
-        label="スクロール速度"
+        label="滚动速度"
         value={config.scrollDiv}
         min={0}
         max={MAX_SCROLL_DIV}
         renderLabel={v => String(v)}
-        scale="速〜遅"
+        scale="快到慢"
         onCommit={v => onChange({ ...config, scrollDiv: v })}
       />
 
@@ -94,40 +94,42 @@ export function TrackballSettings({ config, onChange, onSave, scrollInvertV, scr
         value={config.accel}
         min={0}
         max={MAX_ACCEL}
-        renderLabel={v => v === 0 ? 'オフ' : String(v)}
-        scale="オフ〜強"
+        renderLabel={v => v === 0 ? '关闭' : String(v)}
+        scale="关闭至强"
         onCommit={v => onChange({ ...config, accel: v })}
         dimmed={!accelAvailable}
       />
 
       <div className="trackball-bar__item">
-        <span className="trackball-bar__label">スクロール方向</span>
+        <span className="trackball-bar__label">滚动方向</span>
         <select
           className="trackball-bar__select"
           value={config.scrollMode}
           onChange={e => onChange({ ...config, scrollMode: Number(e.target.value) })}
         >
-          <option value={SCROLL_MODE.VERTICAL}>縦のみ</option>
-          <option value={SCROLL_MODE.HORIZONTAL}>横のみ</option>
-          <option value={SCROLL_MODE.FREE}>自由（縦横）</option>
+          <option value={SCROLL_MODE.VERTICAL}>仅垂直</option>
+          <option value={SCROLL_MODE.HORIZONTAL}>仅水平</option>
+          <option value={SCROLL_MODE.FREE}>自由（垂直与水平）</option>
         </select>
       </div>
 
       <div className="trackball-bar__item trackball-bar__item--invert">
-        <span className="trackball-bar__label">反転</span>
+        <span className="trackball-bar__label">反转</span>
         <button
           className={`btn btn--small btn--layer ${scrollInvertV ? 'btn--layer-active' : ''}`}
           onClick={() => onScrollInvertChange(!scrollInvertV, scrollInvertH)}
-          title="縦スクロールの向きを逆にする"
+          title="反转垂直滚动方向"
         >
-          縦 {scrollInvertV ? 'ON' : 'OFF'}
+
+          垂直 {scrollInvertV ? 'ON' : 'OFF'}
         </button>
         <button
           className={`btn btn--small btn--layer ${scrollInvertH ? 'btn--layer-active' : ''}`}
           onClick={() => onScrollInvertChange(scrollInvertV, !scrollInvertH)}
-          title="横スクロールの向きを逆にする"
+          title="反转水平滚动方向"
         >
-          横 {scrollInvertH ? 'ON' : 'OFF'}
+
+          水平 {scrollInvertH ? 'ON' : 'OFF'}
         </button>
       </div>
 

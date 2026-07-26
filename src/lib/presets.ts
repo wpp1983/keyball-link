@@ -202,8 +202,8 @@ const layer3: LayerMap = {
 export const PRESETS: Preset[] = [
   {
     id: 'keyball39-default',
-    name: 'Keyball39 デフォルト',
-    description: '公式チートシート準拠の4レイヤーキーマップ（JIS配列向け）',
+    name: 'Keyball39 默认',
+    description: '按照官方速查表配置的 4 层键位映射，适用于 JIS 布局',
     layers: [layer0, layer1, layer2, layer3],
   },
 ];

@@ -140,9 +140,9 @@ export function LedTestPanel({ layout, ballSide, onTestLed }: LedTestPanelProps)
   const exportData = () => {
     const lines = Array.from({ length: LED_COUNT }, (_, i) => {
       const m = mapping[i];
-      if (!m) return `LED ${String(i).padStart(2)}: 未記録`;
-      if (m.type === 'skip')       return `LED ${String(i).padStart(2)}: スキップ`;
-      if (m.type === 'underglow')  return `LED ${String(i).padStart(2)}: アンダーグロウ (x=${m.x}, y=${m.y})`;
+      if (!m) return `LED ${String(i).padStart(2)}：未记录`;
+      if (m.type === 'skip')       return `LED ${String(i).padStart(2)}：已跳过`;
+      if (m.type === 'underglow')  return `LED ${String(i).padStart(2)}：底灯（x=${m.x}, y=${m.y}）`;
       const k = layout[m.keyIndex];
       return `LED ${String(i).padStart(2)}: ${k.id}  row=${k.row} col=${k.col}`;
     });
@@ -162,12 +162,13 @@ export function LedTestPanel({ layout, ballSide, onTestLed }: LedTestPanelProps)
   if (done) {
     return (
       <div className="led-test-panel">
-        <h2 className="settings-card-title">LED診断 — 完了</h2>
+        <h2 className="settings-card-title">LED 诊断 — 完整</h2>
         <p className="led-test-desc">
-          記録が完了しました。「クリップボードにコピー」を押して、チャットにそのまま貼り付けてください。
+
+          录制完成。按“复制到剪贴板”并将其直接粘贴到聊天中。
         </p>
         <button className="btn btn--primary" onClick={exportData}>
-          {copied ? 'コピーしました！' : 'クリップボードにコピー'}
+          {copied ? '我复制了！' : '复制到剪贴板'}
         </button>
         <div className="led-mapping-table">
           {Array.from({ length: LED_COUNT }, (_, i) => {
@@ -178,11 +179,11 @@ export function LedTestPanel({ layout, ballSide, onTestLed }: LedTestPanelProps)
               : m.type === 'underglow' ? 'led-map-row--underglow'
               :                          'led-map-row--skip';
             const label = !m
-              ? '未記録'
+              ? '未记录'
               : m.type === 'skip'
-              ? 'スキップ'
+              ? '跳过'
               : m.type === 'underglow'
-              ? `アンダーグロウ (x=${m.x}, y=${m.y})`
+              ? `底灯（x=${m.x}, y=${m.y}）`
               : (() => { const k = layout[m.keyIndex]; return `${k.id} (row=${k.row}, col=${k.col})`; })();
             return (
               <div key={i} className={`led-map-row ${cls}`}>
@@ -211,37 +212,40 @@ export function LedTestPanel({ layout, ballSide, onTestLed }: LedTestPanelProps)
       {active === null ? (
         <>
           <p className="led-test-desc">
-            「テスト開始」を押すと LED 0 がオレンジ色で点灯します。
-            キーLEDはレイアウト図のキーをクリック、アンダーグロウは「アンダーグロウ位置を指定」を押してからキーとキーの間など実際の位置をクリックしてください。
+
+            当您按下“开始测试”时，LED 0 呈橙色亮起。
+            对于按键 LED，单击布局图中的按键。对于下发光，请按“指定下发光位置”，然后单击实际位置，例如按键之间。
           </p>
           <button className="btn btn--primary" onClick={() => sendLed(0)} disabled={busy}>
-            テスト開始
+
+            开始测试
           </button>
         </>
       ) : (
         <>
           <div className="led-test-controls">
             <span className="led-test-index">LED {active} / {LED_COUNT - 1}</span>
-            <span className="led-test-progress">{recordedCount} / {LED_COUNT} 記録済み</span>
-            <button className="btn btn--ghost" onClick={goBack} disabled={busy || active === 0}>← 戻る</button>
+            <span className="led-test-progress">{recordedCount} / {LED_COUNT}  记录的</span>
+            <button className="btn btn--ghost" onClick={goBack} disabled={busy || active === 0}>← 返回</button>
             <button
               className={`btn ${pickingUnderglow ? 'btn--primary' : 'btn--ghost'}`}
               onClick={() => setPickingUnderglow(p => !p)}
               disabled={busy}
             >
-              {pickingUnderglow ? '▶ 位置をクリック中…' : 'アンダーグロウ位置を指定'}
+              {pickingUnderglow ? '▶ 单击位置...' : '指定下照位置'}
             </button>
-            <button className="btn btn--ghost" onClick={skipLed} disabled={busy}>スキップ</button>
-            <button className="btn btn--ghost" onClick={() => sendLed(null)} disabled={busy}>終了</button>
+            <button className="btn btn--ghost" onClick={skipLed} disabled={busy}>跳过</button>
+            <button className="btn btn--ghost" onClick={() => sendLed(null)} disabled={busy}>结束</button>
           </div>
 
           {pickingUnderglow && (
             <p className="led-test-hint">
-              光っているアンダーグロウLEDの位置をキーとキーの間などクリックして指定してください
+
+              请通过在按键等之间单击来指定发光底光 LED 的位置。
             </p>
           )}
           {!pickingUnderglow && (
-            <p className="led-test-hint">点灯したキーをクリック、アンダーグロウの場合は上のボタンを押してください</p>
+            <p className="led-test-hint">单击亮起的按键，如果未发光则按上面的按钮。</p>
           )}
 
           <div className="led-test-layout-wrap">
@@ -288,7 +292,7 @@ export function LedTestPanel({ layout, ballSide, onTestLed }: LedTestPanelProps)
                   key={led}
                   className="underglow-dot--recorded"
                   style={{ left: pixX - 7, top: pixY - 7 }}
-                  title={`LED ${led}: アンダーグロウ (x=${x}, y=${y})`}
+                  title={`LED ${led}：底灯（x=${x}, y=${y}）`}
                 />
               ))}
 

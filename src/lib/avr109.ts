@@ -100,11 +100,11 @@ export class AVR109 {
     }
 
     throw new Error(
-      'ブートローダーと同期できませんでした。\n\n' +
-      '【確認事項】\n' +
-      '・ポート選択ダイアログで「ProMicro 5V」を選びましたか？\n' +
-      '・ダイアログを開いてからリセットを2回押しましたか？\n\n' +
-      '繰り返し失敗する場合は QMK Toolbox をお試しください。\n' +
+      '无法与引导加载程序同步。\n\n' +
+      '请确认：\n' +
+      '- 是否在端口选择对话框中选择了“ProMicro 5V”？\n' +
+      '- 打开对话框后是否快速按了两次重置键？\n\n' +
+      '如果仍然失败，请尝试使用 QMK Toolbox。\n' +
       'https://github.com/qmk/qmk_toolbox/releases'
     );
   }
@@ -118,19 +118,19 @@ export class AVR109 {
   async enterProgramMode(): Promise<void> {
     await this.send([0x50]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error(`プログラムモード開始失敗 (0x${b[0].toString(16)})`);
+    if (b[0] !== 0x0D) throw new Error(`无法进入编程模式（0x${b[0].toString(16)}）`);
   }
 
   async chipErase(): Promise<void> {
     await this.send([0x65]);
     const b = await this.readBytes(1, 10000);
-    if (b[0] !== 0x0D) throw new Error(`チップ消去失敗 (0x${b[0].toString(16)})`);
+    if (b[0] !== 0x0D) throw new Error(`芯片擦除失败（0x${b[0].toString(16)}）`);
   }
 
   async setAddress(wordAddr: number): Promise<void> {
     await this.send([0x41, (wordAddr >> 8) & 0xFF, wordAddr & 0xFF]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error('アドレス設定失敗');
+    if (b[0] !== 0x0D) throw new Error('地址设置失败');
   }
 
   async writeBlock(data: Uint8Array): Promise<void> {
@@ -138,13 +138,13 @@ export class AVR109 {
     await this.send(new Uint8Array([0x42, (len >> 8) & 0xFF, len & 0xFF, 0x46]));
     await this.send(data);
     const b = await this.readBytes(1, 3000);
-    if (b[0] !== 0x0D) throw new Error(`ブロック書き込み失敗 (0x${b[0].toString(16)})`);
+    if (b[0] !== 0x0D) throw new Error(`数据块写入失败（0x${b[0].toString(16)}）`);
   }
 
   async leaveProgramMode(): Promise<void> {
     await this.send([0x4C]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error('プログラムモード終了失敗');
+    if (b[0] !== 0x0D) throw new Error('程序模式退出失败');
   }
 
   async exitBootloader(): Promise<void> {
@@ -152,10 +152,10 @@ export class AVR109 {
   }
 
   async flash(firmware: Uint8Array, onProgress: (pct: number, msg: string) => void): Promise<void> {
-    onProgress(0, 'ブートローダー確認中…');
+    onProgress(0, '正在检查引导加载程序...');
     await this.sync(10);
 
-    onProgress(0, 'プログラムモードへ…');
+    onProgress(0, '进入程序模式...');
     await this.enterProgramMode();
 
     const pages = Math.ceil(firmware.length / PAGE_SIZE);
@@ -169,7 +169,7 @@ export class AVR109 {
       await this.writeBlock(padded);
 
       const pct = Math.round(((page + 1) / pages) * 100);
-      onProgress(pct, `書き込み中… ${pct}%`);
+      onProgress(pct, `正在写入… ${pct}%`);
     }
 
     await this.leaveProgramMode();

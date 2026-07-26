@@ -96,7 +96,7 @@ function buildMacOSCommand(pid: number, kbType: 40 | 42): string {
     `${assignments};` +
     `p.write_bytes(plistlib.dumps(d,fmt=plistlib.FMT_BINARY))" && ` +
     `sudo killall cfprefsd && ` +
-    `echo "完了。キーボードを一度抜き差ししてください。"`
+    `echo "完成。请拔下并重新插入键盘。"`
   );
 }
 
@@ -117,46 +117,52 @@ function MacOSKeyboardSetup({ defaultLayout, model }: { defaultLayout: KeyLayout
   return (
     <div>
       <p className="settings-desc">
-        macOSはKeyballの配列（JIS/US）を自動判定できない場合があります。<br />
-        以下のコマンドを一度実行することで、@キーなどの記号が正しく入力できるようになります。
+
+        macOS 有时无法正确识别键盘布局（JIS / US）。<br />
+
+        运行一次以下命令，您将能够正确输入@键等符号。
       </p>
 
       <div className="macos-layout-toggle">
-        <span className="macos-layout-label">使用する配列：</span>
+        <span className="macos-layout-label">使用的布局：</span>
         <button
           className={`layout-toggle-btn macos-toggle-btn ${layout === 'JIS' ? 'layout-toggle-btn--active' : ''}`}
           onClick={() => setLayout('JIS')}
         >
-          JIS配列
-          <span className="layout-toggle-example">@ は独立キー</span>
+
+          JIS 布局
+          <span className="layout-toggle-example">@是一个独立的键</span>
         </button>
         <button
           className={`layout-toggle-btn macos-toggle-btn ${layout === 'US' ? 'layout-toggle-btn--active' : ''}`}
           onClick={() => setLayout('US')}
         >
-          US配列
-          <span className="layout-toggle-example">@ は Shift+2</span>
+
+          US 布局
+          <span className="layout-toggle-example">@ 是 Shift+2</span>
         </button>
       </div>
 
       {!model ? (
         <p className="settings-desc" style={{ marginTop: 8 }}>
-          キーボードを接続すると、そのモデル専用のコマンドが表示されます。
+
+          连接键盘时，您将看到特定于该型号的命令。
         </p>
       ) : (
         <>
           <p className="settings-desc" style={{ marginTop: 4, marginBottom: 4 }}>
-            対象モデル: <strong>{model}</strong>
+
+            适用机型： <strong>{model}</strong>
           </p>
 
           <div className="macos-steps">
             <div className="macos-step">
               <span className="macos-step__num">①</span>
-              <span>ターミナルを開く（Finder → アプリケーション → ユーティリティ → ターミナル）</span>
+              <span>打开终端（Finder → 应用程序 → 实用程序 → 终端）</span>
             </div>
             <div className="macos-step">
               <span className="macos-step__num">②</span>
-              <span>以下のコマンドをコピーして貼り付け、Enterを押す</span>
+              <span>复制并粘贴以下命令，然后按 Enter</span>
             </div>
           </div>
 
@@ -166,17 +172,18 @@ function MacOSKeyboardSetup({ defaultLayout, model }: { defaultLayout: KeyLayout
               className={`macos-copy-btn ${copied ? 'macos-copy-btn--done' : ''}`}
               onClick={handleCopy}
             >
-              {copied ? '✅ コピー済み' : '📋 コピー'}
+              {copied ? '✅ 已复制' : '📋复制'}
             </button>
           </div>
 
           <div className="macos-step" style={{ marginTop: 8 }}>
             <span className="macos-step__num">③</span>
-            <span>コマンド実行後、キーボードを一度抜き差しする（再起動は不要）</span>
+            <span>执行命令后，断开并重新连接键盘（无需重启）</span>
           </div>
 
           <p className="macos-setup-note">
-            ※ 一度設定すれば次回以降は不要です。JIS/USを切り替えたい場合は配列を選び直してコマンドを再実行してください。
+
+            设置一次后无需重复执行。如果需要在 JIS / US 之间切换，请重新选择布局并再次运行命令。
           </p>
         </>
       )}
@@ -210,11 +217,11 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
     if (val === LAYER_NONE) return null;  // 「なし」は重複しない
     const others: [string, number][] = [];
     if (target !== 'aml' && settings.autoMouseEnable)
-      others.push(['自動マウスレイヤー', settings.autoMouseLayer]);
+      others.push(['自动鼠标层', settings.autoMouseLayer]);
     if (target !== 'scroll' && settings.scrollLayer !== LAYER_NONE)
-      others.push(['スクロールレイヤー', settings.scrollLayer]);
+      others.push(['滚动层', settings.scrollLayer]);
     if (target !== 'gesture' && gesture && gesture.layer !== LAYER_NONE)
-      others.push(['ジェスチャーレイヤー', gesture.layer]);
+      others.push(['手势层', gesture.layer]);
     const hit = others.find(([, l]) => l === val);
     return hit ? hit[0] : null;
   };
@@ -223,7 +230,7 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
   const changeLayer = (target: 'aml' | 'scroll' | 'gesture', val: number, save: () => void) => {
     const c = conflictName(target, val);
     if (c) {
-      setLayerWarn({ target, msg: `${c}と同じレイヤーのため保存できません。別のレイヤーを選んでください。` });
+      setLayerWarn({ target, msg: `不能与${c}使用同一层，请选择其他层。` });
     } else {
       setLayerWarn(null);
       save();
@@ -235,18 +242,20 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
     <div className="settings-tab">
       {!isConnected && (
         <div className="settings-notice">
-          キーボードに接続すると設定を変更できます。
+
+          您可以通过连接键盘来更改设置。
         </div>
       )}
 
-      <CollapsibleCard title={<>Tapping Term <span className="settings-unit">長押し判定時間</span></>}>
+      <CollapsibleCard title={<>Tapping Term <span className="settings-unit">长按判断时间</span></>}>
         {tappingUnavail && (
-          <p className="settings-desc" style={{ color: 'var(--red)' }}>⚠ この版（LED版）では使用できません（固定200msで動作します）。通常版で設定できます。</p>
+          <p className="settings-desc" style={{ color: 'var(--red)' }}>⚠ 该版本（LED 版本）无法使用（以固定 200ms 运行）。这个可以在标准版本中设置。</p>
         )}
         <div style={tappingUnavail ? { opacity: 0.4, pointerEvents: 'none' } : undefined}>
           <p className="settings-desc">
-            タップとホールドを区別する時間です。短くするとホールドが素早く反応し、長くするとタップが誤判定されにくくなります。
-            Mod-Tap{FIRMWARE_FEATURES.tapDance ? '・タップダンス' : ''}{FIRMWARE_FEATURES.autoShift ? '・Auto Shift' : ''} の判定に影響します。
+
+            是时候区分点击和按住了。较短的值将使保持响应更快，而较长的值将使轻击误判的可能性较小。
+            Mod-Tap{FIRMWARE_FEATURES.tapDance ? '・Tap Dance' : ''}{FIRMWARE_FEATURES.autoShift ? '・Auto Shift' : ''} 会受到此设置影响。
           </p>
           <SliderControl
             value={settings.tappingTerm} min={50} max={500} step={10}
@@ -254,55 +263,56 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
             onCommit={v => apply({ tappingTerm: v })}
           />
           <div className="tapping-term-hints">
-            <span>50ms（素早く）</span>
-            <span>デフォルト: 200ms</span>
-            <span>500ms（ゆっくり）</span>
+            <span>50ms（快速）</span>
+            <span>默认值：200 毫秒</span>
+            <span>500毫秒（缓慢）</span>
           </div>
         </div>
       </CollapsibleCard>
 
-      <CollapsibleCard title="キー動作オプション">
+      <CollapsibleCard title="按键行为选项">
         {tappingUnavail && (
-          <p className="settings-desc" style={{ color: 'var(--red)' }}>⚠ この版（LED版）では使用できません。通常版で設定できます。</p>
+          <p className="settings-desc" style={{ color: 'var(--red)' }}>⚠ 该版本（LED 版本）无法使用。这个可以在标准版本中设置。</p>
         )}
         <div style={tappingUnavail ? { opacity: 0.4, pointerEvents: 'none' } : undefined}>
           <div className="setting-rows">
             {FIRMWARE_FEATURES.autoShift && (
               <ToggleRow
                 label="Auto Shift"
-                desc="対応キーを長押しすると自動でShiftが効いた文字を入力します（例: aを長押し→A）。Tapping Term より長く押すと発動します。"
+                desc="如果按住相应的键，将自动输入带 Shift 的字符（例如按住 a → A）。当按下时间超过 Term 时，将激活点击 Term。"
                 checked={settings.autoShift} disabled={disabled || tappingUnavail}
                 onChange={v => apply({ autoShift: v })}
               />
             )}
             <ToggleRow
               label="Permissive Hold"
-              desc="Mod-Tap のホールド判定を厳密にします。Tapping Term 内でも別キーを押した場合にホールドと判定します。"
+              desc="使 Mod-Tap 的保持判断更加严格。即使在点击期间内按下另一个键，也会被判定为保持。"
               checked={settings.permissiveHold} disabled={disabled || tappingUnavail}
               onChange={v => apply({ permissiveHold: v })}
             />
           </div>
-          {saving && <p className="td-saving" style={{ marginTop: 8 }}>保存中…</p>}
+          {saving && <p className="td-saving" style={{ marginTop: 8 }}>保存...</p>}
         </div>
       </CollapsibleCard>
 
-      <CollapsibleCard title={<>自動マウスレイヤー <span className="settings-unit">トラックボール操作で自動レイヤー切替</span></>}>
+      <CollapsibleCard title={<>自动鼠标层 <span className="settings-unit">移动轨迹球时自动切换层</span></>}>
         <p className="settings-desc">
-          トラックボールを動かすと自動で指定レイヤーに切り替わり、操作をやめて一定時間たつと元に戻ります。
-          マウス操作用のキー（クリックなど）を別レイヤーに置いている場合に便利です。
+
+          当您移动轨迹球时，它会自动切换到指定的图层，并在您停止操作轨迹球后一定时间后返回到原来的图层。
+          当鼠标操作键（单击等）放置在单独的图层上时，这非常有用。
         </p>
         <div className="setting-rows">
           <ToggleRow
-            label="自動マウスレイヤーを使う"
-            desc="トラックボールを動かしたとき、自動的に下記のレイヤーへ切り替えます。"
+            label="使用自动鼠标图层"
+            desc="当您移动轨迹球时，它会自动切换到下面的图层。"
             checked={settings.autoMouseEnable}
             disabled={disabled}
             onChange={v => apply({ autoMouseEnable: v })}
           />
           <div className={`setting-row ${disabled || !settings.autoMouseEnable ? 'setting-row--disabled' : ''}`}>
             <div className="setting-row__text">
-              <span className="setting-row__label">切り替わるレイヤー</span>
-              <span className="setting-row__desc">トラックボール操作中に有効になるレイヤーです。</span>
+              <span className="setting-row__label">要切换的层</span>
+              <span className="setting-row__desc">该层在轨迹球操作期间被激活。</span>
             </div>
             <select
               className="trackball-bar__select"
@@ -327,13 +337,13 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
           />
         </div>
         <div className="tapping-term-hints">
-          <span>100ms（すぐ戻る）</span>
-          <span>デフォルト: 650ms</span>
-          <span>2000ms（長く維持）</span>
+          <span>100ms（立即返回）</span>
+          <span>默认值：650 毫秒</span>
+          <span>2000ms（维持长）</span>
         </div>
 
         <p className="settings-desc" style={{ marginTop: 16 }}>
-          <strong>切り替わり感度</strong>：トラックボールをどれくらい動かしたらレイヤーが切り替わるかです。小さいほど少しの動きで切り替わり（敏感）、大きいほど大きく動かさないと切り替わりません（鈍感）。
+          <strong>开关灵敏度</strong>：您需要移动轨迹球多少才能切换图层。越小，轻微移动就会切换（敏感），越大，除非大幅度移动（不敏感），否则不会切换。
         </p>
         <div style={{ opacity: disabled || !settings.autoMouseEnable ? 0.5 : 1 }}>
           <SliderControl
@@ -343,17 +353,17 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
           />
         </div>
         <div className="tapping-term-hints">
-          <span>1（とても敏感）</span>
-          <span>デフォルト: 10</span>
-          <span>40（鈍感）</span>
+          <span>1（非常敏感）</span>
+          <span>默认值：10</span>
+          <span>40（不敏感）</span>
         </div>
       </CollapsibleCard>
 
-      <CollapsibleCard title={<>スクロールレイヤー <span className="settings-unit">このレイヤーでトラックボール＝スクロール</span></>}>
+      <CollapsibleCard title={<>滚动层 <span className="settings-unit">在指定层中将轨迹球用作滚轮</span></>}>
         <div className="setting-row">
           <div className="setting-row__text">
-            <span className="setting-row__label">スクロールになるレイヤー</span>
-            <span className="setting-row__desc">選んだレイヤーにいる間、トラックボールがスクロールになります。「なし」でスクロール無効。</span>
+            <span className="setting-row__label">滚动的层</span>
+            <span className="setting-row__desc">轨迹球将在所选图层中滚动。 “无”禁用滚动。</span>
           </div>
           <select
             className="trackball-bar__select"
@@ -361,7 +371,7 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
             disabled={disabled}
             onChange={e => { const v = Number(e.target.value); changeLayer('scroll', v, () => apply({ scrollLayer: v })); }}
           >
-            <option value={LAYER_NONE}>なし</option>
+            <option value={LAYER_NONE}>无</option>
             <option value={1}>Layer 1</option>
             <option value={2}>Layer 2</option>
             <option value={3}>Layer 3</option>
@@ -371,52 +381,58 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
           <p className="settings-desc" style={{ color: 'var(--red)', marginTop: 4 }}>⚠ {layerWarn.msg}</p>
         )}
         <p className="settings-desc" style={{ marginTop: 8 }}>
-          ※ どのレイヤーでスクロールにするかを変えるだけです。各レイヤーのキーの中身は移動しないので、必要ならキーマップ側で並べ替えてください。
+
+          这里只会更改用于滚动的层，不会移动各层中的按键内容。如有需要，请回到键位映射中调整。
         </p>
       </CollapsibleCard>
 
-      <CollapsibleCard title={<>ジェスチャー <span className="settings-unit">トラックボールを振って操作</span></>}>
+      <CollapsibleCard title={<>手势 <span className="settings-unit">通过摇动轨迹球进行操作</span></>}>
         {gesture === null ? (
           <p className="settings-desc">
-            このファーム（機種・バージョン）は<strong>ジェスチャー非対応</strong>です。対応版を書き込むと設定できます。
+
+            当前固件型号或版本<strong>不支持手势</strong>。刷写兼容版本后即可设置。
           </p>
         ) : (
           <>
             <p className="settings-desc">
-              パレットの「Keyball」にある<strong>「ジェスチャー」キー</strong>をキーマップに置き、<strong>押しながらトラックボールを上下左右に振る</strong>と、各方向に割り当てた操作が実行されます（押している間は何度でも反応）。
+
+              它位于调色板的“Keyball”中。<strong>“手势”键</strong>放入键位映射表中，<strong>按住时向上/下/左/右摇动轨迹球</strong>，将执行分配给每个方向的操作（按下它时，它会响应任意次数）。
             </p>
             <div className="gesture-grid">
-              {([['up', '上 ↑'], ['down', '下 ↓'], ['left', '左 ←'], ['right', '右 →']] as const).map(([dir, label]) => (
+              {([['up', '顶部↑'], ['down', '下↓'], ['left', '左←'], ['right', '右→']] as const).map(([dir, label]) => (
                 <div key={dir} className="gesture-row">
                   <span className="gesture-dir">{label}</span>
                   <button className="gesture-key-btn" disabled={disabled} onClick={() => setEditDir(dir)}>
-                    {getKeyDisplayLabel(gesture[dir], keyLayout) || '未設定'}
+                    {getKeyDisplayLabel(gesture[dir], keyLayout) || '未设置'}
                   </button>
                 </div>
               ))}
             </div>
             <p className="settings-desc" style={{ marginTop: 8 }}>
-              初期設定: 左=戻る / 右=進む / 上=前のタブ / 下=次のタブ（macブラウザ標準）
+
+              默认设置：左 = 后退 / 右 = 前进 / 顶部 = 上一个选项卡 / 底部 = 下一个选项卡（Mac 浏览器标准）
             </p>
 
             <div style={{ marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
               <div className="gesture-row">
-                <span className="gesture-dir">タップ</span>
+                <span className="gesture-dir">点按</span>
                 <button className="gesture-key-btn" disabled={disabled} onClick={() => setEditTap(true)}>
-                  {gesture.tap ? getKeyDisplayLabel(gesture.tap, keyLayout) : 'なし（長押し専用）'}
+                  {gesture.tap ? getKeyDisplayLabel(gesture.tap, keyLayout) : '无（仅长按）'}
                 </button>
               </div>
               <p className="settings-desc" style={{ marginTop: 8 }}>
-                ジェスチャーキーを<strong>サッと押して離す</strong>とこのキーを入力します（タップ／長押し兼用）。<br />
-                「なし」にすると<strong>長押し専用</strong>（従来どおり）です。Space・Enter など単独で押すキーのみ設定できます。
+
+                手势键<strong>快速按下并释放</strong>输入此键（点击/长按）。<br />
+
+                当设置为“无”时<strong>仅长按</strong>（和以前一样）。只能设置单独按下的键，例如 Space 和 Enter。
               </p>
             </div>
 
             <div style={{ marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
               <div className="setting-row">
                 <div className="setting-row__text">
-                  <span className="setting-row__label">ジェスチャーレイヤー</span>
-                  <span className="setting-row__desc">選んだレイヤーにいる間、トラックボールを振るとジェスチャー発動（キーを押さなくてOK）。「なし」で無効。</span>
+                  <span className="setting-row__label">手势层</span>
+                  <span className="setting-row__desc">在选定的图层中，摇动轨迹球即可激活手势（无需按任何键）。 “无”无效。</span>
                 </div>
                 <select
                   className="trackball-bar__select"
@@ -424,7 +440,7 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
                   disabled={disabled}
                   onChange={e => { const v = Number(e.target.value); changeLayer('gesture', v, () => onGestureChange({ ...gesture, layer: v })); }}
                 >
-                  <option value={LAYER_NONE}>なし</option>
+                  <option value={LAYER_NONE}>无</option>
                   <option value={1}>Layer 1</option>
                   <option value={2}>Layer 2</option>
                   <option value={3}>Layer 3</option>
@@ -434,13 +450,14 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
                 <p className="settings-desc" style={{ color: 'var(--red)', marginTop: 4 }}>⚠ {layerWarn.msg}</p>
               )}
               <p className="settings-desc" style={{ marginTop: 8 }}>
-                ※ スクロール／自動マウスと同じレイヤーは選べません。
+
+                *无法选择与滚动/自动鼠标相同的图层。
               </p>
             </div>
 
             <div style={{ marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
               <p className="settings-desc">
-                <strong>感度</strong>：トラックボールをどれくらい動かしたら発動するかです。小さいほど少しの動きで反応し（敏感）、大きいほどしっかり振らないと反応しません（鈍感）。上下と左右は別々に調整できます（左右の方が反応しやすい・上下が反応しにくいと感じたら、上下だけ数値を下げてみてください）。
+                <strong>灵敏度</strong>：您需要移动轨迹球多少距离才能激活它。越小，对最轻微的移动就会有反应（敏感），越大，除非用力摇动，否则不会有反应（不敏感）。您可以分别调整顶部和底部以及左侧和右侧（如果您感觉左侧和右侧响应更快或顶部和底部响应较慢，请尝试仅降低顶部和底部的值）。
               </p>
               <p className="settings-desc" style={{ marginTop: 8, fontWeight: 600 }}>左右方向</p>
               <SliderControl
@@ -448,7 +465,7 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
                 disabled={disabled} unit=""
                 onCommit={v => onGestureChange({ ...gesture, thresholdH: v })}
               />
-              <p className="settings-desc" style={{ marginTop: 8, fontWeight: 600 }}>上下方向</p>
+              <p className="settings-desc" style={{ marginTop: 8, fontWeight: 600 }}>垂直方向</p>
               <SliderControl
                 value={gesture.thresholdV} min={10} max={200} step={5}
                 disabled={disabled} unit=""
@@ -456,41 +473,46 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
               />
               <div className="tapping-term-hints">
                 <span>10（敏感）</span>
-                <span>デフォルト: 50</span>
-                <span>200（鈍感）</span>
+                <span>默认值：50</span>
+                <span>200（不敏感）</span>
               </div>
             </div>
           </>
         )}
       </CollapsibleCard>
 
-      <CollapsibleCard title={<>キー表示の配列設定 <span className="settings-unit">表示のみ・入力文字は変わりません</span></>}>
+      <CollapsibleCard title={<>键帽显示布局 <span className="settings-unit">仅改变显示，不改变实际输入</span></>}>
         <p className="settings-desc">
-          キーマップ画面のキーに表示される文字を切り替えます。<br />
-          実際にキーボードから入力される文字は変わりません。入力文字を変えるには下の「macOS キーボードタイプ設定」をご利用ください。
+
+          切换键映射屏幕上按键上显示的字符。<br />
+
+          键盘上实际输入的字符保持不变。要更改输入字符，请使用下面的“macOS 键盘类型设置”。
         </p>
         <div className="layout-toggle-row">
           <button
             className={`layout-toggle-btn ${keyLayout === 'JIS' ? 'layout-toggle-btn--active' : ''}`}
             onClick={() => onKeyLayoutChange('JIS')}
           >
-            JIS配列<span className="layout-toggle-example">Shift+2 = "</span>
+
+            JIS 布局<span className="layout-toggle-example">Shift+2 = "</span>
           </button>
           <button
             className={`layout-toggle-btn ${keyLayout === 'US' ? 'layout-toggle-btn--active' : ''}`}
             onClick={() => onKeyLayoutChange('US')}
           >
-            US配列<span className="layout-toggle-example">Shift+2 = @</span>
+
+            US 布局<span className="layout-toggle-example">Shift+2 = @</span>
           </button>
         </div>
         <p className="layout-toggle-note">
-          現在: <strong>{keyLayout === 'JIS' ? 'JIS配列（日本語キーボード）' : 'US配列（英語キーボード）'}</strong>
-          {'　'}→ キーマップ画面の表示に反映されます
+
+          当前： <strong>{keyLayout === 'JIS' ? 'JIS 布局（日语键盘）' : '美式布局（英文键盘）'}</strong>
+          {'　'}→ 此选择会反映在键位映射的键帽显示中。
         </p>
       </CollapsibleCard>
 
       {isMacOS && (
-        <CollapsibleCard title={<>macOS キーボードタイプ設定 <span className="settings-unit">初回のみ必要</span></>}>
+        <CollapsibleCard title={<>macOS 键盘类型设置 <span className="settings-unit">仅第一次需要</span></>}>
           <MacOSKeyboardSetup defaultLayout={keyLayout} model={model} />
         </CollapsibleCard>
       )}
@@ -502,7 +524,7 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
           keyIndex={-1}
           currentCode={gesture[editDir]}
           keyLayout={keyLayout}
-          defaultPanel="カスタム"
+          defaultPanel="自定义"
           hideHold
           onSelect={async (kc) => { await onGestureChange({ ...gesture, [editDir]: kc }); setEditDir(null); }}
           onClose={() => setEditDir(null)}
@@ -513,12 +535,13 @@ export function SettingsTab({ settings, isConnected, model, onChange, gesture, o
         <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) setEditTap(false); }}>
           <div className="modal-dialog">
             <div className="modal-header">
-              <span className="modal-title">ジェスチャーキーをタップした時のキー</span>
+              <span className="modal-title">点按手势键时触发的按键</span>
               <button className="modal-close" onClick={() => setEditTap(false)}>✕</button>
             </div>
             <div className="modal-body">
               <p className="settings-desc" style={{ marginBottom: 8 }}>
-                Space・Enter・英字など、単独で押すキーのみ選べます。「なし」を選ぶと長押し専用になります。
+
+                您只能选择单独按下的键，例如空格、Enter 和字母字符。如果选择“无”，则仅在长按时使用。
               </p>
               <TapKeyPicker
                 value={gesture.tap}

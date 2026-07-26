@@ -22,52 +22,52 @@ interface StepDef {
 
 const STEP_DEFS: Partial<Record<GuideStep, StepDef>> = {
   flash: {
-    title: 'ファームウェアを書き込む',
-    desc: 'この「ファームウェア」タブから専用ファームウェアを書き込みます（初回のみ）。書き込みが済んだら「次へ」を押してください。',
+    title: '写入固件',
+    desc: '首次使用时，请在“固件”页面刷写专用固件。完成后点击“下一步”。',
     targets: ['[data-guide="firmware-tab"]'],
     manual: true,
   },
   connect: {
-    title: 'キーボードに接続',
-    desc: 'このボタンを押して、一覧から Keyball を選んでください。',
+    title: '连接键盘',
+    desc: '点击此按钮，然后从设备列表中选择 Keyball。',
     targets: ['[data-guide="connect-btn"]'],
   },
   click: {
-    title: 'キーをクリック',
-    desc: '変更したいキーをクリックしてください。設定画面が開きます。',
+    title: '点击按键',
+    desc: '点击需要修改的按键，按键设置面板会自动打开。',
     targets: ['[data-guide="keyboard"]'],
   },
   assign: {
-    title: '新しいキーを選ぶ',
-    desc: 'この一覧から割り当てたいキーをクリックすると、選んだキーに設定されます。',
+    title: '选择新按键',
+    desc: '从列表中点击需要分配的按键，即可应用到当前键位。',
     targets: ['[data-guide="key-picker"]', '[data-guide="keyboard"]'],
   },
   mods: {
-    title: '修飾キーとホールド',
-    desc: 'キー設定画面の「ホールド」タブでは、タップ＝通常キー／長押し＝Shift・Ctrl やレイヤー切替、という1キー2役の設定ができます。',
+    title: '设置点按与长按',
+    desc: '在按键设置的“长按”页中，可以让一个按键承担两种功能：点按输入普通按键，长按触发 Shift、Ctrl 或切换层。',
     targets: ['[data-guide="hold-tab"]', '[data-guide="keyboard"]'],
     manual: true,
   },
   layers: {
-    title: 'レイヤー',
-    desc: 'レイヤーはキーマップの切り替えページです。MO(1) などの切替キーを押している間だけ別の配列になります。このタブで各レイヤーを編集できます。',
+    title: '层',
+    desc: '层是可以切换的键位映射。按住 MO(1) 等切换键时会启用对应层，你可以在这里编辑每一层。',
     targets: ['[data-guide="layer-tabs"]'],
     manual: true,
   },
   save: {
-    title: '保存する',
-    desc: 'このボタンを押して、設定をキーボード本体に保存しましょう。',
+    title: '保存',
+    desc: '点击此按钮，将当前设置保存到键盘。',
     targets: ['[data-guide="save-btn"]'],
   },
   trackball: {
-    title: 'トラックボール設定',
-    desc: 'ここでカーソル速度（CPI）・スクロール・自動マウスレイヤーなどを調整できます。以上で基本の使い方は終わりです！',
+    title: '轨迹球设置',
+    desc: '在这里可以调整轨迹球速度（CPI）、滚动和自动鼠标层等参数。完成这一步后，基本设置就结束了。',
     targets: ['[data-guide="trackball-card"]'],
     manual: true,
   },
   backToKeymap: {
-    title: 'キーマップに戻る',
-    desc: '「キーマップ」タブをクリックして、続きの設定に進みましょう。',
+    title: '返回键位映射',
+    desc: '单击“键位映射”选项卡继续进行下一步设置。',
     targets: ['[data-guide="keymap-tab"]'],
   },
 };
@@ -121,7 +121,7 @@ export function WelcomeGuide({ step, onDismiss, onNext }: WelcomeGuideProps) {
   }, [step, onDismiss]);
 
   if (step === 'done') {
-    return <div className="guide-done">設定完了！お疲れ様でした</div>;
+    return <div className="guide-done">基本设置已完成</div>;
   }
   if (!def) return null;
 
@@ -157,16 +157,16 @@ export function WelcomeGuide({ step, onDismiss, onNext }: WelcomeGuideProps) {
       <div className={`guide-tooltip ${arrow ? '' : 'guide-tooltip--floating'}`} style={bubbleStyle}>
         <div className="guide-tooltip__head">
           <span className="guide-tooltip__step">
-            {idx >= 0 ? `ステップ ${idx + 1} / ${STEP_ORDER.length - 1}` : 'チュートリアル'}
+            {idx >= 0 ? `步骤 ${idx + 1} / ${STEP_ORDER.length - 1}` : '教程'}
           </span>
-          <button className="guide-tooltip__close" onClick={onDismiss}>✕ 閉じる</button>
+          <button className="guide-tooltip__close" onClick={onDismiss}>✕ 关闭</button>
         </div>
         <div className="guide-tooltip__title">{def.title}</div>
         <div className="guide-tooltip__desc">{def.desc}</div>
         {onNext && (
           <div className="guide-tooltip__actions">
             <button className="btn btn--primary btn--small" onClick={onNext}>
-              {step === 'trackball' ? '完了' : '次へ'}
+              {step === 'trackball' ? '完成' : '下一步'}
             </button>
           </div>
         )}

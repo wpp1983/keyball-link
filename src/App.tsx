@@ -138,9 +138,9 @@ export default function App() {
       setUndoStack([]);   // 並べ替え後はキー単位の取り消し履歴が合わなくなるためクリア
       setRedoStack([]);
       setCurrentLayer(0);
-      showToast('レイヤーの並べ替えを保存しました', 'success');
+      showToast('保存的图层排序', 'success');
     } catch (e) {
-      showToast(`保存に失敗しました: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`保存失败：${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setSavingReorder(false);
     }
@@ -159,7 +159,7 @@ export default function App() {
     : [];
 
   const handleKeyClick = (index: number) => {
-    if (pendingOrder) { showToast('並べ替え中はキー編集できません。保存または取り消してください。'); return; }
+    if (pendingOrder) { showToast('排序时无法进行键编辑。请保存或取消。'); return; }
     setSelectedKeyIndex(index);
     setGuideStep(prev => prev === 'click' ? 'assign' : prev);
   };
@@ -179,7 +179,7 @@ export default function App() {
         setGuideStep(prev => prev === 'assign' ? 'mods' : prev);
       }
     } catch (e) {
-      showToast(`キーコード書き込み失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`键码写入失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -193,7 +193,7 @@ export default function App() {
       setHasUnsaved(true);
       if (op.layer !== state.currentLayer) setCurrentLayer(op.layer);
     } catch (e) {
-      showToast(`元に戻す操作に失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`撤销失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -207,7 +207,7 @@ export default function App() {
       setHasUnsaved(true);
       if (op.layer !== state.currentLayer) setCurrentLayer(op.layer);
     } catch (e) {
-      showToast(`やり直し操作に失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`重做失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -239,31 +239,31 @@ export default function App() {
   const handleTrackballChange = async (cfg: typeof state.trackball) => {
     if (!cfg) return;
     try { await setTrackball(cfg); }
-    catch (e) { showToast(`トラックボール設定失敗: ${e instanceof Error ? e.message : String(e)}`); }
+    catch (e) { showToast(`轨迹球设置失败：${e instanceof Error ? e.message : String(e)}`); }
   };
 
   const handleLedChange = async (cfg: typeof state.led) => {
     if (!cfg) return;
     try { await setLed(cfg); }
-    catch (e) { showToast(`LED設定失敗: ${e instanceof Error ? e.message : String(e)}`); }
+    catch (e) { showToast(`LED 设置失败：${e instanceof Error ? e.message : String(e)}`); }
   };
 
   const handleKbSettingsChange = async (s: KbSettings) => {
     try { await setKbSettings(s); }
-    catch (e) { showToast(`詳細設定の保存失敗: ${e instanceof Error ? e.message : String(e)}`); }
+    catch (e) { showToast(`高级设置保存失败：${e instanceof Error ? e.message : String(e)}`); }
   };
 
   const handleGestureChange = async (g: GestureConfig) => {
     try { await setGesture(g); }
-    catch (e) { showToast(`ジェスチャー設定の保存失敗: ${e instanceof Error ? e.message : String(e)}`); }
+    catch (e) { showToast(`手势设置保存失败：${e instanceof Error ? e.message : String(e)}`); }
   };
 
   const handleMacroSave = async (idx: number, slot: MacroSlot) => {
     try {
       await setMacroSlot(idx, slot, state.macroSlots);
-      showToast(`Macro ${idx} を保存しました`, 'success');
+      showToast(`宏 ${idx} 已保存`, 'success');
     } catch (e) {
-      showToast(`マクロ保存失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`宏保存失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -281,7 +281,7 @@ export default function App() {
     a.download = `keyball_${state.model ?? 'keymap'}_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('JSONをエクスポートしました', 'success');
+    showToast('导出的 JSON', 'success');
   };
 
   const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -291,11 +291,11 @@ export default function App() {
     reader.onload = async ev => {
       try {
         const data = JSON.parse(ev.target?.result as string);
-        if (!data.keymap || !Array.isArray(data.keymap)) throw new Error('keymap が見つかりません');
+        if (!data.keymap || !Array.isArray(data.keymap)) throw new Error('未找到键位映射');
         if (data.model && state.model && data.model !== state.model) {
-          if (!confirm(`このファイルは ${data.model} 用です。接続中の ${state.model} に読み込むとキー配置が崩れる可能性があります。続行しますか？`)) return;
+          if (!confirm(`该文件适用于 ${data.model}。导入到当前连接的 ${state.model} 可能导致键位错乱，是否继续？`)) return;
         }
-        if (!confirm('キーマップ（とマクロ）をインポートします。現在の設定は上書きされます。よろしいですか？')) return;
+        if (!confirm('导入键位映射（和宏）。您当前的设置将被覆盖。你确定吗？')) return;
         const { info } = state;
         if (!info || !layout) return;
         let count = 0;
@@ -320,9 +320,9 @@ export default function App() {
         }
         setHasUnsaved(false);
         await save();
-        showToast(`インポート完了（${count}キー書き込み）`, 'success');
+        showToast(`导入完成，已写入 ${count} 个按键`, 'success');
       } catch (err) {
-        showToast(`インポート失敗: ${err instanceof Error ? err.message : String(err)}`);
+        showToast(`导入失败：${err instanceof Error ? err.message : String(err)}`);
       }
     };
     reader.readAsText(file);
@@ -330,12 +330,12 @@ export default function App() {
   };
 
   const handleResetKeymap = async () => {
-    if (!confirm('キーマップをファームウェアのデフォルトに戻します。よろしいですか？')) return;
+    if (!confirm('将键位映射恢复为固件默认值。你确定吗？')) return;
     try {
       await resetKeymap();
-      showToast('キーマップをリセットしました', 'success');
+      showToast('重置键位映射', 'success');
     } catch (e) {
-      showToast(`リセット失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`重置失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -344,9 +344,9 @@ export default function App() {
       await save();
       setHasUnsaved(false);
       setGuideStep(prev => prev === 'save' ? 'trackball' : prev);
-      showToast('EEPROMに保存しました', 'success');
+      showToast('保存到EEPROM', 'success');
     } catch (e) {
-      showToast(`保存失敗: ${e instanceof Error ? e.message : String(e)}`);
+      showToast(`保存失败：${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -378,49 +378,52 @@ export default function App() {
             src={theme === 'dark' ? '/keyball_link_logo_white.svg' : '/keyball_link_logo_black.svg'}
             alt="Keyball Link"
           />
-        <button className="btn btn--ghost theme-toggle" onClick={toggleTheme} title="テーマ切替">
-          {theme === 'dark' ? '☀ ライト' : '☾ ダーク'}
+        <button className="btn btn--ghost theme-toggle" onClick={toggleTheme} title="切换主题">
+          {theme === 'dark' ? '☀ 浅色' : '☾ 深色'}
         </button>
         <div className="connection-bar">
           {isConnected ? (
             <>
               <span className="status status--connected">● {state.deviceName}</span>
-              <button className="btn btn--ghost" onClick={disconnect}>切断</button>
-              <button className="btn btn--ghost" onClick={handleResetKeymap}>初期化</button>
+              <button className="btn btn--ghost" onClick={disconnect}>断开连接</button>
+              <button className="btn btn--ghost" onClick={handleResetKeymap}>恢复默认</button>
               <button
                 className="btn btn--ghost"
                 onClick={handleUndo}
                 disabled={undoStack.length === 0 || pendingOrder !== null}
-                title={undoStack.length === 0 ? '元に戻す操作がありません' : '直前のキー変更を元に戻す (Cmd/Ctrl+Z)'}
+                title={undoStack.length === 0 ? '没有可撤销的操作' : '撤销上一次按键修改（Cmd/Ctrl+Z）'}
               >
-                ↩ 元に戻す
+
+                ↩ 撤销
               </button>
               <button
                 className="btn btn--ghost"
                 onClick={handleRedo}
                 disabled={redoStack.length === 0 || pendingOrder !== null}
-                title={redoStack.length === 0 ? 'やり直す操作がありません' : '元に戻した変更をやり直す (Cmd/Ctrl+Shift+Z)'}
+                title={redoStack.length === 0 ? '没有可重做的操作' : '重做已撤销的修改（Cmd/Ctrl+Shift+Z）'}
               >
-                ↪ やり直し
+
+                ↪ 重做
               </button>
-              <button className="btn btn--ghost" onClick={handleExportJSON} title="キーマップとマクロをJSONファイルに保存">エクスポート</button>
-              <label className="btn btn--ghost" title="JSONファイルからキーマップとマクロを読み込む" style={{ cursor: 'pointer' }}>
-                インポート
+              <button className="btn btn--ghost" onClick={handleExportJSON} title="将键位映射和宏保存到 JSON 文件">导出</button>
+              <label className="btn btn--ghost" title="从 JSON 文件加载键位映射和宏" style={{ cursor: 'pointer' }}>
+
+                导入
                 <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
               </label>
               <button
                 className={`btn btn--primary ${hasUnsaved ? 'btn--unsaved' : ''}`}
                 data-guide="save-btn"
                 onClick={handleSave}
-                title={hasUnsaved ? '未保存の変更があります' : '設定をキーボードに保存'}
+                title={hasUnsaved ? '有未保存的更改' : '将设置保存到键盘'}
               >
-                {hasUnsaved ? '● 保存する' : '保存'}
+                {hasUnsaved ? '● 保存' : '保存'}
               </button>
             </>
           ) : (
             <>
               {!state.isWebHIDSupported && (
-                <span className="status status--error">WebHID非対応ブラウザです (Chrome推奨)</span>
+                <span className="status status--error">当前浏览器不支持 WebHID，建议使用 Chrome。</span>
               )}
               {state.connectionState === 'error' && (
                 <span className="status status--error">{state.errorMessage}</span>
@@ -431,7 +434,7 @@ export default function App() {
                 onClick={connect}
                 disabled={!state.isWebHIDSupported || state.connectionState === 'connecting'}
               >
-                {state.connectionState === 'connecting' ? '接続中...' : 'キーボードに接続'}
+                {state.connectionState === 'connecting' ? '正在连接...' : '连接键盘'}
               </button>
             </>
           )}
@@ -454,30 +457,31 @@ export default function App() {
       <main className="app-main">
         {state.isLoading ? (
           <div className="placeholder">
-            <p className="placeholder-text">キーマップを読み込んでいます…</p>
-            <p className="placeholder-note">しばらくお待ちください（数秒かかる場合があります）</p>
+            <p className="placeholder-text">正在读取键位映射…</p>
+            <p className="placeholder-note">请稍候，读取可能需要几秒钟。</p>
           </div>
         ) : (
           <>
             <div className="tabs">
-              <button className={`tab ${activeTab === 'keymap' ? 'tab--active' : ''}`} data-guide="keymap-tab" onClick={() => setActiveTab('keymap')}>キーマップ</button>
-              <button className={`tab ${activeTab === 'macro' ? 'tab--active' : ''}`} onClick={() => setActiveTab('macro')}>マクロ</button>
-              <button className={`tab ${activeTab === 'settings' ? 'tab--active' : ''}`} onClick={() => setActiveTab('settings')}>詳細設定</button>
-              <button className={`tab ${activeTab === 'firmware' ? 'tab--active' : ''}`} data-guide="firmware-tab" onClick={() => setActiveTab('firmware')}>ファームウェア</button>
-              <button className={`tab ${activeTab === 'feedback' ? 'tab--active' : ''}`} onClick={() => setActiveTab('feedback')}>ご意見・要望</button>
+              <button className={`tab ${activeTab === 'keymap' ? 'tab--active' : ''}`} data-guide="keymap-tab" onClick={() => setActiveTab('keymap')}>键位映射</button>
+              <button className={`tab ${activeTab === 'macro' ? 'tab--active' : ''}`} onClick={() => setActiveTab('macro')}>宏</button>
+              <button className={`tab ${activeTab === 'settings' ? 'tab--active' : ''}`} onClick={() => setActiveTab('settings')}>高级设置</button>
+              <button className={`tab ${activeTab === 'firmware' ? 'tab--active' : ''}`} data-guide="firmware-tab" onClick={() => setActiveTab('firmware')}>固件</button>
+              <button className={`tab ${activeTab === 'feedback' ? 'tab--active' : ''}`} onClick={() => setActiveTab('feedback')}>反馈与建议</button>
             </div>
 
             {activeTab === 'keymap' && !isConnected && (
               <>
                 <div className="placeholder">
-                  <p className="placeholder-text">キーボードを USB で接続して「キーボードに接続」を押してください。</p>
-                  <p className="placeholder-note">※ Chrome / Edge などの WebHID 対応ブラウザが必要です。</p>
+                  <p className="placeholder-text">请通过 USB 连接键盘，然后点击“连接键盘”。</p>
+                  <p className="placeholder-note">需要使用支持 WebHID 的浏览器，例如 Chrome 或 Edge。</p>
                   {!showGuide && (
                     <button
                       className="btn btn--primary"
                       onClick={() => { setShowGuide(true); setGuideStep('flash'); }}
                     >
-                      初めての方はこちら
+
+                      首次使用指南
                     </button>
                   )}
                 </div>
@@ -486,8 +490,8 @@ export default function App() {
 
             {activeTab === 'keymap' && isConnected && !layout && (
               <div className="placeholder">
-                <p className="placeholder-text">モデルID {state.info?.model} は未対応です</p>
-                <p className="placeholder-note">keyball39 / 44 / 61 のみサポートしています</p>
+                <p className="placeholder-text">暂不支持型号 ID {state.info?.model}</p>
+                <p className="placeholder-note">目前仅支持 Keyball39、Keyball44 和 Keyball61。</p>
               </div>
             )}
 
@@ -506,7 +510,7 @@ export default function App() {
                         onDrop={() => { if (dragLayer !== null) reorderTabs(dragLayer, i); setDragLayer(null); }}
                         onDragEnd={() => setDragLayer(null)}
                         onClick={() => { setShowAllLayers(false); setCurrentLayer(i); setSelectedKeyIndex(null); }}
-                        title={pendingOrder && src !== i ? `元レイヤー${src}（ドラッグで並べ替え）` : 'ドラッグで並べ替えできます'}
+                        title={pendingOrder && src !== i ? `原第 ${src} 层，可拖动排序` : '可拖动重新排序'}
                       >
                         Layer {i}{pendingOrder && src !== i ? ` ←${src}` : ''}
                       </button>
@@ -515,25 +519,28 @@ export default function App() {
                   <button
                     className={`btn btn--layer ${showAllLayers ? 'btn--layer-active' : ''}`}
                     onClick={() => { setShowAllLayers(true); setSelectedKeyIndex(null); }}
-                    title="すべてのレイヤーを並べて表示します（同じ位置のキーを見比べられます）"
+                    title="并排显示所有层，方便比较同一位置的按键"
                   >
-                    全レイヤー
+
+                    所有层
                   </button>
                   <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-dim)' }}>
-                    ボール位置:
-                    <button className={`btn btn--small btn--layer ${ballSide === 'left' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('left')}>左</button>
-                    <button className={`btn btn--small btn--layer ${ballSide === 'right' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('right')}>右</button>
+
+                    球位：
+                    <button className={`btn btn--small btn--layer ${ballSide === 'left' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('left')}>左侧</button>
+                    <button className={`btn btn--small btn--layer ${ballSide === 'right' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('right')}>右侧</button>
                   </span>
                 </div>
 
                 {pendingOrder && (
                   <div className="reorder-bar">
-                    <span>🔀 並べ替えをプレビュー中です。「保存」で確定します（レイヤー切替キーの番号も自動で調整されます）。</span>
+                    <span>🔀 正在预览层排序。点击“保存”确认，切换层按键的编号也会自动调整。</span>
                     <button className="btn btn--primary btn--small" disabled={savingReorder} onClick={handleSaveReorder} style={{ marginLeft: 'auto' }}>
-                      {savingReorder ? '保存中…' : '保存'}
+                      {savingReorder ? '保存...' : '保存'}
                     </button>
                     <button className="btn btn--ghost btn--small" disabled={savingReorder} onClick={() => { setPendingOrder(null); setSelectedKeyIndex(null); }}>
-                      取り消し
+
+                      取消
                     </button>
                   </div>
                 )}
@@ -562,7 +569,8 @@ export default function App() {
                       );
                     })}
                     <p style={{ fontSize: 12, color: 'var(--text-dim)', textAlign: 'center', marginTop: 6 }}>
-                      キーをクリックすると、そのレイヤーに移動して編集できます
+
+                      点击按键即可进入对应层并进行编辑
                     </p>
                   </div>
                 ) : (
@@ -585,7 +593,7 @@ export default function App() {
 
                 {state.trackball && (
                   <div data-guide="trackball-card">
-                  <CollapsibleCard title="トラックボール設定">
+                  <CollapsibleCard title="轨迹球设置">
                     <TrackballSettings
                       config={state.trackball}
                       onChange={handleTrackballChange}
@@ -600,12 +608,13 @@ export default function App() {
                 )}
                 {/* LED設定。LED対応版（state.led あり）は操作可、通常版は表示はするがグレーアウト。 */}
                 {isConnected && (
-                  <CollapsibleCard title="LED設定">
+                  <CollapsibleCard title="LED 设置">
                     {state.led ? (
                       <LEDSettings config={state.led} onChange={handleLedChange} onSave={handleSave} />
                     ) : (
                       <p className="settings-desc" style={{ color: 'var(--red)' }}>
-                        ⚠ この版（通常版）ではLEDは使用できません。LED版のファームを書き込むと設定できます。
+
+                        ⚠ 标准版固件不支持 LED。刷写 LED 版固件后即可设置。
                       </p>
                     )}
                   </CollapsibleCard>
@@ -645,7 +654,7 @@ export default function App() {
                 }}
               >
                 {isConnected && layout && (
-                  <CollapsibleCard title={<>テストマトリクス <span className="settings-unit">キーが正しく反応するか確認</span></>}>
+                  <CollapsibleCard title={<>测试矩阵 <span className="settings-unit">检查按键是否正确响应</span></>}>
                     <MatrixTestPanel layout={layout} ballSide={ballSide} onGetMatrix={getMatrixState} splitGapPx={matrixSplitGap} />
                   </CollapsibleCard>
                 )}
@@ -659,18 +668,19 @@ export default function App() {
         <span>Keyball Link v{__APP_VERSION__}</span>
         {isConnected && (
           <span>
-            {' '}・ ファームウェア:{' '}
+            {' '}·固件：{' '}
             {state.firmwareVersion ? (
               <>
                 {formatVersion(state.firmwareVersion)}
                 {isOlderVersion(state.firmwareVersion, LATEST_FW_VERSION) && (
                   <span className="app-footer__warn">
-                    （最新版 {formatVersion(LATEST_FW_VERSION)} があります。「ファームウェア」タブから更新できます）
+
+                    （有新版本 {formatVersion(LATEST_FW_VERSION)}，可在“固件”页面更新）
                   </span>
                 )}
               </>
             ) : (
-              <span className="app-footer__warn">バージョン情報なし（古い版の可能性があります。更新をおすすめします）</span>
+              <span className="app-footer__warn">无版本信息（可能是旧版本，建议更新）</span>
             )}
           </span>
         )}

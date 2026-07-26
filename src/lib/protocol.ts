@@ -73,7 +73,7 @@ export function encodeMacroBuffer(slots: MacroSlot[]): Uint8Array {
   }
   // 超過分を黙って切り捨てるとEEPROM上のデータが壊れるためエラーにする
   if (bytes.length > MACRO_BUFFER_SIZE) {
-    throw new Error(`マクロの合計サイズ（${bytes.length}バイト）がバッファ容量（${MACRO_BUFFER_SIZE}バイト）を超えています。ステップを減らしてください。`);
+    throw new Error(`宏的总大小（${bytes.length} 字节）超过缓冲区容量（${MACRO_BUFFER_SIZE} 字节），请减少步骤。`);
   }
   // バッファ末尾をゼロパディング
   while (bytes.length < MACRO_BUFFER_SIZE) bytes.push(0);
@@ -136,10 +136,10 @@ export interface LedConfig {
 }
 
 export const LED_EFFECTS = [
-  { id: 0, label: 'オフ' },
-  { id: 1, label: '単色' },
+  { id: 0, label: '关闭' },
+  { id: 1, label: '单色' },
   { id: 2, label: '呼吸' },
-  { id: 3, label: 'レインボー' },
+  { id: 3, label: '彩虹' },
 ] as const;
 
 export interface TrackballConfig {
@@ -205,10 +205,10 @@ export function makeLtKeycode(layer: number, kc: number): number {
 }
 
 export const LAYER_TAP_LAYERS = [
-  { value: 0, label: 'レイヤー 0' },
-  { value: 1, label: 'レイヤー 1' },
-  { value: 2, label: 'レイヤー 2' },
-  { value: 3, label: 'レイヤー 3' },
+  { value: 0, label: '第 0 层' },
+  { value: 1, label: '第 1 层' },
+  { value: 2, label: '第 2 层' },
+  { value: 3, label: '第 3 层' },
 ] as const;
 
 // Mod-Tap キーコード: 0x2000 | (mod << 8) | kc
@@ -218,14 +218,14 @@ export function makeModTapKeycode(mod: number, kc: number): number {
 
 // 利用可能な Mod-Tap 修飾キー一覧
 export const MOD_TAP_MODS = [
-  { value: 0x02, label: 'Shift (左)' },
-  { value: 0x01, label: 'Ctrl (左)' },
-  { value: 0x04, label: 'Alt (左)' },
-  { value: 0x08, label: 'GUI (左)' },
-  { value: 0x12, label: 'Shift (右)' },
-  { value: 0x11, label: 'Ctrl (右)' },
-  { value: 0x14, label: 'Alt (右)' },
-  { value: 0x18, label: 'GUI (右)' },
+  { value: 0x02, label: 'Shift（左）' },
+  { value: 0x01, label: 'Ctrl（左）' },
+  { value: 0x04, label: 'Alt（左）' },
+  { value: 0x08, label: 'GUI / Command（左）' },
+  { value: 0x12, label: 'Shift（右）' },
+  { value: 0x11, label: 'Ctrl（右）' },
+  { value: 0x14, label: 'Alt（右）' },
+  { value: 0x18, label: 'GUI / Command（右）' },
 ] as const;
 
 // MODS（修飾＋キー同時送信）キーコード: 0x0100 | (mod5 << 8) | kc

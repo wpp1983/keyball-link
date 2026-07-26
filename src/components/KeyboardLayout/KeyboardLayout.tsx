@@ -55,7 +55,7 @@ export function KeyboardLayout({ layout, keycodes, selectedIndex, ballSide, keyL
       </div>
       {showDescBar && (
         <div className="key-desc-bar">
-          {hoverDesc ?? 'キーをクリックで設定 ／ マウスを乗せると説明が表示されます'}
+          {hoverDesc ?? '点击按键设置/鼠标悬停显示说明'}
         </div>
       )}
     </div>

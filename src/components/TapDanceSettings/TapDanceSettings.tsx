@@ -10,10 +10,10 @@ interface TapDanceSettingsProps {
 }
 
 const BASIC_KEYS = KEYCODES.filter(k =>
-  ['文字', '数字', '基本', '矢印', 'F', '修飾', '記号', 'Shift記号', '日本語'].includes(k.group)
+  ['字母', '数字', '基础', '方向键', 'F', '修饰键', '符号', 'Shift 符号', '日语键'].includes(k.group)
 );
 
-const LAYER_KEYS = KEYCODES.filter(k => k.group === 'レイヤー');
+const LAYER_KEYS = KEYCODES.filter(k => k.group === '层');
 
 function KeycodeSelect({ value, onChange, includeLayer }: { value: number; onChange: (v: number) => void; includeLayer?: boolean }) {
   return (
@@ -22,13 +22,13 @@ function KeycodeSelect({ value, onChange, includeLayer }: { value: number; onCha
       onChange={e => onChange(Number(e.target.value))}
       className="td-keycode-select"
     >
-      <option value={0}>（なし）</option>
+      <option value={0}>（无）</option>
       {BASIC_KEYS.map(k => (
         <option key={k.code} value={k.code}>{k.label} ({k.short})</option>
       ))}
       {includeLayer && (
         <>
-          <option disabled>── レイヤー ──</option>
+          <option disabled>── 层 ──</option>
           {LAYER_KEYS.map(k => (
             <option key={k.code} value={k.code}>{k.label} ({k.short})</option>
           ))}
@@ -54,10 +54,11 @@ export function TapDanceSettings({ slots, onChangeSlot, onAssignToKey }: TapDanc
 
   return (
     <section className="settings-card">
-      <h2>タップダンス設定</h2>
+      <h2>Tap Dance 设置</h2>
       <p className="settings-desc">
-        各スロットにタップ・ホールド・ダブルタップの動作を設定します。<br />
-        キーマップでキーに <strong>TD(n)</strong> を割り当てると、そのスロットの設定が使われます。
+
+        为每个插槽设置点按、长按和双击动作。<br />
+        在键位映射中分配 <strong>TD(n)</strong> 后，就会使用对应插槽的设置。
       </p>
 
       <div className="td-slots">
@@ -71,29 +72,31 @@ export function TapDanceSettings({ slots, onChangeSlot, onAssignToKey }: TapDanc
               <div className="td-slot__header">
                 <span className="td-slot__label">TD({idx})</span>
                 <span className="td-slot__summary">
-                  タップ:{tapLabel} / ホールド:{holdLabel}
+
+                  点按：{tapLabel} / 长按：{holdLabel}
                 </span>
                 {onAssignToKey && (
                   <button
                     className="btn btn--sm"
                     onClick={() => onAssignToKey(makeTdKeycode(idx))}
-                    title="選択中のキーにこのスロットを割り当てる"
+                    title="将此插槽分配给选定的键"
                   >
-                    選択キーに割り当て
+
+                    分配给当前按键
                   </button>
                 )}
               </div>
 
               <div className="td-slot__body">
                 <label className="td-row">
-                  <span>タップ（1回押し）</span>
+                  <span>点击（按一次）</span>
                   <KeycodeSelect
                     value={slot.tap}
                     onChange={v => handleChange(idx, { tap: v })}
                   />
                 </label>
                 <label className="td-row">
-                  <span>ホールド（長押し）</span>
+                  <span>按住（长按）</span>
                   <KeycodeSelect
                     value={slot.hold}
                     onChange={v => handleChange(idx, { hold: v })}
@@ -101,13 +104,13 @@ export function TapDanceSettings({ slots, onChangeSlot, onAssignToKey }: TapDanc
                   />
                 </label>
                 <label className="td-row">
-                  <span>ダブルタップ（2回押し）</span>
+                  <span>双击（按两次）</span>
                   <KeycodeSelect
                     value={slot.dtap}
                     onChange={v => handleChange(idx, { dtap: v })}
                   />
                 </label>
-                {saving === idx && <span className="td-saving">保存中…</span>}
+                {saving === idx && <span className="td-saving">保存...</span>}
               </div>
             </div>
           );

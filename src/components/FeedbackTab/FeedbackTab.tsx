@@ -6,20 +6,23 @@ export function FeedbackTab() {
   return (
     <div className="feedback-tab">
       <p className="feedback-intro">
-        このツール・Keyball へのご意見をお寄せください。皆さんの声が今後の改善につながります。
+
+        欢迎反馈这套工具和 Keyball 的使用体验，你的意见会帮助我们继续改进。
       </p>
 
       {/* 不具合・エラー報告 */}
       <section className="feedback-card">
         <div className="feedback-card__icon">🐛</div>
         <div className="feedback-card__body">
-          <h2 className="feedback-card__title">不具合・エラーの報告</h2>
+          <h2 className="feedback-card__title">报告问题</h2>
           <p className="feedback-card__desc">
-            アプリが動かない・設定が保存できない・表示がおかしいなどの不具合は、
-            GitHub の Issues からご報告ください。できるだけ「何をしたか」「何が起きたか」を書いていただけると助かります。
+
+            如果应用无法运行、设置无法保存或页面显示异常，请通过 GitHub Issues 报告。
+            请尽量写明操作步骤、预期结果和实际现象。
           </p>
           <a className="btn btn--primary feedback-card__btn" href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
-            GitHub Issues で報告する ↗
+
+            新建 GitHub Issue ↗
           </a>
         </div>
       </section>
@@ -28,25 +31,28 @@ export function FeedbackTab() {
       <section className="feedback-card">
         <div className="feedback-card__icon">💡</div>
         <div className="feedback-card__body">
-          <h2 className="feedback-card__title">要望・アイデアの投稿</h2>
+          <h2 className="feedback-card__title">功能建议</h2>
           <p className="feedback-card__desc">
-            「こんな機能が欲しい」「Keyball がこうなったら嬉しい」というアイデアは
-            GitHub の Discussions へ。他の人の投稿も見られて、👍 で応援（投票）もできます。
+
+            如果你有新功能或硬件改进想法，可以发布到 GitHub Discussions。
+            也可以浏览其他人的提议，并用 👍 表示支持。
           </p>
           <ul className="feedback-examples">
-            <li>無線化してほしい</li>
-            <li>ロープロファイル版が欲しい</li>
-            <li>本体ケースを販売してほしい</li>
-            <li>アプリにこんな機能を追加してほしい</li>
+            <li>希望增加无线连接方案</li>
+            <li>希望提供更精简的版本</li>
+            <li>希望提供外壳或相关配件</li>
+            <li>希望在配置器中增加某项功能</li>
           </ul>
           <a className="btn btn--primary feedback-card__btn" href={DISCUSSIONS_URL} target="_blank" rel="noopener noreferrer">
-            GitHub Discussions で投稿・閲覧する ↗
+
+            打开 GitHub Discussions ↗
           </a>
         </div>
       </section>
 
       <p className="feedback-note">
-        ※ 投稿には無料の GitHub アカウントが必要です（お持ちでない方はアカウント作成画面が表示されます）。
+
+        发布内容需要免费的 GitHub 账号。
       </p>
     </div>
   );

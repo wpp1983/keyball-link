@@ -34,7 +34,7 @@ export function parseIntelHex(hexText: string): Uint8Array {
 
   // データが1バイトもない＝HEX形式でないファイルの可能性が高い
   if (maxAddr === 0) {
-    throw new Error('有効なデータが見つかりません。Intel HEX形式のファームウェアファイルか確認してください。');
+    throw new Error('未找到有效数据。请检查固件文件是否为 Intel HEX 格式。');
   }
 
   // ページサイズ（128B）単位に切り上げ

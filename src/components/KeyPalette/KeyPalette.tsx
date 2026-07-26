@@ -10,28 +10,28 @@ interface KeyPaletteProps {
 
 // カテゴリ定義（KeyConfigModalと同じ分類）
 const CATEGORIES: { label: string; groups: string[] }[] = [
-  { label: '文字/数字',  groups: ['文字', '数字'] },
-  { label: '記号',       groups: ['記号', 'Shift記号', 'JIS記号'] },
-  { label: '操作',       groups: ['基本', '修飾', '矢印', 'システム'] },
-  { label: 'F/テンキー', groups: ['F', 'テンキー'] },
-  { label: '日本語',     groups: ['日本語'] },
-  { label: 'レイヤー',   groups: FIRMWARE_FEATURES.tapDance ? ['レイヤー', 'ワンショット', 'タップダンス'] : ['レイヤー', 'ワンショット'] },
-  { label: 'マウス',     groups: ['マウス'] },
-  { label: 'メディア',   groups: ['メディア'] },
+  { label: '字母/数字',  groups: ['字母', '数字'] },
+  { label: '符号',       groups: ['符号', 'Shift 符号', 'JIS 符号'] },
+  { label: '操作',       groups: ['基础', '修饰键', '方向键', '系统'] },
+  { label: 'F/数字键盘', groups: ['F', '数字键盘'] },
+  { label: '日语键',     groups: ['日语键'] },
+  { label: '层',   groups: FIRMWARE_FEATURES.tapDance ? ['层', '一次性修饰键', 'Tap Dance'] : ['层', '一次性修饰键'] },
+  { label: '鼠标',     groups: ['鼠标'] },
+  { label: '媒体',   groups: ['媒体'] },
   { label: 'RGB',        groups: ['RGB'] },
   { label: 'Keyball',    groups: ['Keyball'] },
-  { label: 'マクロ',     groups: ['マクロ'] },
+  { label: '宏',     groups: ['宏'] },
   { label: '特殊',       groups: ['特殊'] },
 ];
 
 export function KeyPalette({ keyLayout, avail = FW_ALL_AVAILABLE }: KeyPaletteProps) {
   const [open, setOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('文字/数字');
+  const [activeCategory, setActiveCategory] = useState('字母/数字');
   const [search, setSearch] = useState('');
 
   const cat = CATEGORIES.find(c => c.label === activeCategory);
   const filtered = KEYCODES.filter((k: KeycodeEntry) => {
-    if (k.group === 'タップダンス' && !FIRMWARE_FEATURES.tapDance) return false;
+    if (k.group === 'Tap Dance' && !FIRMWARE_FEATURES.tapDance) return false;
     if (k.layout && k.layout !== keyLayout) return false;
     if (search) {
       const q = search.toLowerCase();
@@ -45,8 +45,9 @@ export function KeyPalette({ keyLayout, avail = FW_ALL_AVAILABLE }: KeyPalettePr
     <div className={`key-palette ${open ? 'key-palette--open' : ''}`}>
       <button className="key-palette__header" onClick={() => setOpen(o => !o)}>
         <span className="key-palette__title">
-          キーをドラッグして配置
-          <span className="settings-unit">下のキーを上の配列にドラッグ&ドロップで設定できます</span>
+
+          拖放按键
+          <span className="settings-unit">把下方按键拖到上方键位即可配置</span>
         </span>
         <span className="collapsible-card__chevron">{open ? '▲' : '▼'}</span>
       </button>
@@ -55,7 +56,7 @@ export function KeyPalette({ keyLayout, avail = FW_ALL_AVAILABLE }: KeyPalettePr
         <div className="key-palette__body">
           <div className="modal-search">
             <input
-              className="modal-search__input" type="text" placeholder="キーを検索…"
+              className="modal-search__input" type="text" placeholder="搜索按键..."
               value={search} onChange={e => setSearch(e.target.value)}
             />
             {search && <button className="modal-search__clear" onClick={() => setSearch('')}>✕</button>}
@@ -85,15 +86,15 @@ export function KeyPalette({ keyLayout, avail = FW_ALL_AVAILABLE }: KeyPalettePr
                   draggable={!unavail}
                   onDragStart={ev => { if (unavail) { ev.preventDefault(); return; } ev.dataTransfer.setData('text/plain', String(k.code)); }}
                   title={unavail
-                    ? `${k.short} — このファーム版では使用できません`
-                    : `${k.short} (0x${k.code.toString(16).toUpperCase()}) — ドラッグして配置`}
+                    ? `${k.short}，当前固件版本不支持`
+                    : `${k.short} (0x${k.code.toString(16).toUpperCase()})，拖动到键位上进行配置`}
                 >
                   <span className="picker-key__char">{getKeyDisplayLabel(k.code, keyLayout)}</span>
                   <span className="picker-key__name">{k.short}</span>
                 </button>
               );
             })}
-            {filtered.length === 0 && <p className="picker-empty">一致するキーが見つかりません</p>}
+            {filtered.length === 0 && <p className="picker-empty">没有找到匹配的按键</p>}
           </div>
         </div>
       )}
