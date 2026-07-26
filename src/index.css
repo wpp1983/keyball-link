@@ -549,6 +549,208 @@ body { background: var(--bg); }
   gap: 16px;
 }
 
+/* ===== 预设布局 ===== */
+.preset-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preset-panel--empty {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.preset-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.preset-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 280px;
+}
+
+.preset-field__label {
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.preset-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 34px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg3);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.preset-select:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.preset-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.preset-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg3);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.preset-badge--accent {
+  background: color-mix(in srgb, var(--accent) 15%, var(--bg3));
+  color: var(--accent);
+}
+
+.preset-badge--warning {
+  background: color-mix(in srgb, var(--red) 13%, var(--bg3));
+  color: var(--red);
+}
+
+.preset-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.preset-summary h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.preset-summary p {
+  max-width: 68ch;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.preset-summary a {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.preset-summary a:hover {
+  color: var(--accent-h);
+  text-decoration: underline;
+}
+
+.preset-summary a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.preset-layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg3);
+}
+
+.preset-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+}
+
+.preset-layer:last-child {
+  border-right: none;
+}
+
+.preset-layer span {
+  color: var(--text-dim);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-layer strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.preset-notice {
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg3));
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.preset-notice--warning {
+  background: color-mix(in srgb, var(--red) 10%, var(--bg3));
+  color: var(--red);
+}
+
+.preset-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-progress progress {
+  flex: 1;
+  height: 7px;
+  overflow: hidden;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg3);
+  accent-color: var(--accent);
+}
+
+.preset-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* ===== ファームウェア書き込み ===== */
 .firmware-flasher {
   max-width: 560px;

@@ -217,30 +217,68 @@ export function useKeyball() {
     onProgress?: (done: number, total: number) => void,
   ) => {
     const info = await hid.current.getInfo();
+    const model = MODEL_MAP[info.model] ?? null;
+    if (preset.model !== model) {
+      throw new Error(`预设适用于 ${preset.model}，当前连接的是 ${model ?? `型号 ${info.model}`}`);
+    }
+    if (info.layers < preset.layers.length) {
+      throw new Error(`当前固件只有 ${info.layers} 层，预设需要 ${preset.layers.length} 层`);
+    }
+
     const entries: Array<{ layer: number; row: number; col: number; kc: number }> = [];
 
-    for (let layer = 0; layer < Math.min(preset.layers.length, info.layers); layer++) {
+    for (let layer = 0; layer < preset.layers.length; layer++) {
       const layerMap = preset.layers[layer];
       for (const rowStr of Object.keys(layerMap)) {
         const row = Number(rowStr);
-        if (row >= info.rows) continue;
+        if (!Number.isInteger(row) || row < 0 || row >= info.rows) {
+          throw new Error(`预设包含超出当前固件矩阵的行：${rowStr}`);
+        }
         for (const colStr of Object.keys(layerMap[row])) {
           const col = Number(colStr);
-          if (col >= info.cols) continue;
-          entries.push({ layer, row, col, kc: layerMap[row][col] });
+          if (!Number.isInteger(col) || col < 0 || col >= info.cols) {
+            throw new Error(`预设包含超出当前固件矩阵的列：${colStr}`);
+          }
+          const kc = layerMap[row][col];
+          if (state.keymap[layer]?.[row]?.[col] !== kc) {
+            entries.push({ layer, row, col, kc });
+          }
         }
       }
     }
 
-    for (let i = 0; i < entries.length; i++) {
-      const { layer, row, col, kc } = entries[i];
-      await hid.current.setKeycode(layer, row, col, kc);
-      onProgress?.(i + 1, entries.length);
+    onProgress?.(0, entries.length);
+    const written: typeof entries = [];
+    const applyWrittenToState = (applied: typeof entries) => {
+      setState(prev => {
+        const keymap = prev.keymap.map(layer => layer.map(row => [...row]));
+        for (const { layer, row, col, kc } of applied) {
+          if (keymap[layer]?.[row]) keymap[layer][row][col] = kc;
+        }
+        return { ...prev, keymap };
+      });
+    };
+
+    try {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        await hid.current.setKeycode(entry.layer, entry.row, entry.col, entry.kc);
+        written.push(entry);
+        onProgress?.(i + 1, entries.length);
+      }
+    } catch (error) {
+      try {
+        const keymap = await hid.current.getFullKeymap(info.layers, info.rows, info.cols);
+        setPartial({ keymap });
+      } catch {
+        // 设备已断开时无法重新读取，至少同步已确认写入成功的按键。
+        applyWrittenToState(written);
+      }
+      throw error;
     }
 
-    const keymap = await hid.current.getFullKeymap(info.layers, info.rows, info.cols);
-    setPartial({ keymap });
-  }, []);
+    applyWrittenToState(written);
+  }, [state.keymap]);
 
   // 指定キーマップをデバイスに書き込む（現在値と違うセルだけ書く）。レイヤー並べ替えの保存に使う。
   const writeFullKeymap = useCallback(async (

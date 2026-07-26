@@ -1,14 +1,24 @@
+import type { ModelKey } from '../layouts';
+import { keyball61Layout } from '../layouts/keyball61';
+import type { KeyLayout } from './keycodes';
+
 // Keyball39 プリセットキーマップ定義
 // 画像チートシート（Layer 0〜3）をもとに作成
 // row/col はファームウェアの物理マトリクス座標に対応
 //   右半分: row 0〜3, 左半分: row 4〜7
 
-type LayerMap = Record<number, Record<number, number>>;
+export type LayerMap = Record<number, Record<number, number>>;
 
 export interface Preset {
   id: string;
   name: string;
   description: string;
+  model: ModelKey;
+  keyLayout: KeyLayout;
+  ballSide: 'left' | 'right' | 'either';
+  layerSummaries: string[];
+  sourceLabel?: string;
+  sourceUrl?: string;
   layers: LayerMap[];
 }
 
@@ -26,33 +36,42 @@ const KC_1=0x1E, KC_2=0x1F, KC_3=0x20, KC_4=0x21, KC_5=0x22;
 const KC_6=0x23, KC_7=0x24, KC_8=0x25, KC_9=0x26, KC_0=0x27;
 
 const KC_ENT=0x28, KC_ESC=0x29, KC_BSPC=0x2A, KC_TAB=0x2B, KC_SPC=0x2C;
-const KC_MINS=0x2D, KC_EQL=0x2E, KC_LBRC=0x2F, KC_RBRC=0x30;
+const KC_MINS=0x2D, KC_EQL=0x2E, KC_LBRC=0x2F, KC_RBRC=0x30, KC_BSLS=0x31;
 const KC_SCLN=0x33, KC_QUOT=0x34;
-const KC_COMM=0x36, KC_DOT=0x37, KC_SLSH=0x38;
+const KC_GRV=0x35, KC_COMM=0x36, KC_DOT=0x37, KC_SLSH=0x38;
 
 const KC_F1=0x3A,  KC_F2=0x3B,  KC_F3=0x3C,  KC_F4=0x3D,  KC_F5=0x3E;
 const KC_F6=0x3F,  KC_F7=0x40,  KC_F8=0x41,  KC_F9=0x42,  KC_F10=0x43;
-const KC_PSCR=0x46;
-const KC_DEL=0x4C, KC_RIGHT=0x4F, KC_LEFT=0x50, KC_DOWN=0x51, KC_UP=0x52;
+const KC_F11=0x44, KC_F12=0x45, KC_PSCR=0x46;
+const KC_HOME=0x4A, KC_PGUP=0x4B, KC_DEL=0x4C, KC_END=0x4D, KC_PGDN=0x4E;
+const KC_RIGHT=0x4F, KC_LEFT=0x50, KC_DOWN=0x51, KC_UP=0x52;
 
-const KC_LSFT=0x00E1, KC_RSFT=0x00E5, KC_LALT=0x00E2, KC_LGUI=0x00E3;
+const KC_LCTL=0x00E0, KC_LSFT=0x00E1, KC_LALT=0x00E2, KC_LGUI=0x00E3;
+const KC_RSFT=0x00E5, KC_RALT=0x00E6, KC_RGUI=0x00E7;
 const KC_LANG1=0x90, KC_LANG2=0x91;
 const KC_JYEN=0x89;
-const KC_MUTE=0x00A8;
+const KC_MUTE=0x00A8, KC_VOLU=0x00A9, KC_VOLD=0x00AA;
 
 const MB1=0x00D1, MB2=0x00D2, MB3=0x00D3;
 const WH_U=0x00D9, WH_D=0x00DA;
 
-const UG_TOG=0x5B00;
+const UG_TOG=0x5B00, RGB_MOD=0x5B01, RGB_RMOD=0x5B02;
+const RGB_HUI=0x5B03, RGB_HUD=0x5B04, RGB_SAI=0x5B05, RGB_SAD=0x5B06;
+const RGB_VAI=0x5B07, RGB_VAD=0x5B08;
 const RGB_M_P=0x5B0B, RGB_M_B=0x5B0C, RGB_M_R=0x5B0D;
-const RGB_M_SW=0x5B0E, RGB_M_K=0x5B10;
+const RGB_M_SW=0x5B0E, RGB_M_SN=0x5B0F, RGB_M_K=0x5B10;
+const RGB_M_X=0x5B11, RGB_M_G=0x5B12, RGB_M_T=0x5B13;
 
-const MO3=0x5223;
+const MO1=0x5221, MO3=0x5223;
 const TG1=0x5261, TG2=0x5262, TG3=0x5263;
 
+const KBC_RST=0x7E00, KBC_SAVE=0x7E01;
+const CPI_I100=0x7E02, CPI_D100=0x7E03, CPI_I1K=0x7E04, CPI_D1K=0x7E05;
+const SCRL_TO=0x7E06, SCRL_MO=0x7E07;
 const KB5=0x7E05, KB8=0x7E08, KB9=0x7E09;
 const KB10=0x7E0A, KB11=0x7E0B, KB12=0x7E0C;
 const M0=0x7700;
+const BOOT=0x7C00;
 
 // Layer-Tap / Mod+Key ヘルパー
 const LT         = (layer: number, kc: number) => 0x4000 | ((layer & 0xF) << 8) | (kc & 0xFF);
@@ -198,12 +217,93 @@ const layer3: LayerMap = {
   },
 };
 
+// 物理顺序直接复用网页布局，避免显示位置与固件写入坐标分叉。
+const KEYBALL61_ROW_LENGTHS = [12, 12, 12, 14, 14] as const;
+
+function keyball61Layer(rows: number[][]): LayerMap {
+  if (rows.length !== KEYBALL61_ROW_LENGTHS.length) {
+    throw new Error('Keyball61 预设必须包含 5 个物理行');
+  }
+
+  const layer: LayerMap = {};
+  let layoutOffset = 0;
+  rows.forEach((codes, rowIndex) => {
+    const expectedLength = KEYBALL61_ROW_LENGTHS[rowIndex];
+    if (codes.length !== expectedLength) {
+      throw new Error(`Keyball61 预设第 ${rowIndex + 1} 行应包含 ${expectedLength} 个键`);
+    }
+    const physicalKeys = keyball61Layout.slice(layoutOffset, layoutOffset + expectedLength);
+    if (physicalKeys.length !== expectedLength) {
+      throw new Error('Keyball61 网页布局与预设行定义不一致');
+    }
+    physicalKeys.forEach((key, index) => {
+      layer[key.row] ??= {};
+      layer[key.row][key.col] = codes[index];
+    });
+    layoutOffset += expectedLength;
+  });
+  if (layoutOffset !== keyball61Layout.length) {
+    throw new Error('Keyball61 网页布局包含未映射的物理按键');
+  }
+  return layer;
+}
+
+// Keyball61 US 标准布局，面向右球版本。
+// Layer 0 保留标准 US 标点位置，其他层提供符号、导航、鼠标与 Keyball 控制。
+const keyball61UsLayer0 = keyball61Layer([
+  [KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,     KC_6,       KC_7,       KC_8,    KC_9,    KC_0,    KC_MINS],
+  [KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,       KC_U,       KC_I,    KC_O,    KC_P,    KC_BSLS],
+  [KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,     KC_H,       KC_J,       KC_K,    KC_L,    KC_SCLN, KC_QUOT],
+  [KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,     KC_LBRC,    KC_RBRC,    KC_N,    KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_RSFT],
+  [KC_ESC,  KC_LCTL, KC_LALT, KC_LGUI, MO1,     LT(2,KC_SPC), LT(3,KC_DEL), KC_BSPC, LT(2,KC_ENT), TRNS, TRNS, TRNS, KC_RGUI, KC_RALT],
+]);
+
+const keyball61UsLayer1 = keyball61Layer([
+  [LSFT_K(KC_GRV), LSFT_K(KC_1), LSFT_K(KC_2), LSFT_K(KC_3), LSFT_K(KC_4), LSFT_K(KC_5), LSFT_K(KC_6), LSFT_K(KC_7), LSFT_K(KC_8), LSFT_K(KC_9), LSFT_K(KC_0), LSFT_K(KC_MINS)],
+  [KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12],
+  [TRNS, KC_MINS, KC_EQL, KC_LBRC, KC_RBRC, KC_BSLS, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_SCLN, KC_QUOT],
+  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, LSFT_K(KC_LBRC), LSFT_K(KC_RBRC), TRNS, TRNS, TRNS, TRNS, TRNS, TRNS],
+  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS],
+]);
+
+const keyball61UsLayer2 = keyball61Layer([
+  [KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12],
+  [KC_MUTE, KC_VOLD, KC_VOLU, TRNS, TRNS, TRNS, KC_HOME, KC_PGDN, KC_PGUP, KC_END, TRNS, KC_DEL],
+  [TRNS, TRNS, TRNS, TRNS, MB1, MB2, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, MB3, TRNS],
+  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, SCRL_MO, TRNS, TRNS, MB1, SCRL_MO, MB2, TRNS, TRNS],
+  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, WH_U, WH_D],
+]);
+
+const keyball61UsLayer3 = keyball61Layer([
+  [UG_TOG, KB10, KB11, KB12, TRNS, TRNS, RGB_M_P, RGB_M_B, RGB_M_R, RGB_M_SW, RGB_M_SN, RGB_M_K],
+  [RGB_MOD, RGB_HUI, RGB_SAI, RGB_VAI, TRNS, TRNS, RGB_M_X, RGB_M_G, RGB_M_T, TRNS, TRNS, TRNS],
+  [RGB_RMOD, RGB_HUD, RGB_SAD, RGB_VAD, TRNS, TRNS, CPI_D1K, CPI_D100, CPI_I100, CPI_I1K, KBC_SAVE, KBC_RST],
+  [TRNS, TRNS, KB9, KB8, SCRL_MO, SCRL_TO, KBC_RST, KBC_RST, KC_HOME, KC_PGDN, KC_PGUP, KC_END, TRNS, TRNS],
+  [BOOT, TRNS, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, TRNS, TRNS, KC_BSPC, TRNS, TRNS, TRNS, TRNS, BOOT],
+]);
+
 // ── エクスポート ───────────────────────────────────────────
 export const PRESETS: Preset[] = [
   {
     id: 'keyball39-default',
     name: 'Keyball39 默认',
     description: '按照官方速查表配置的 4 层键位映射，适用于 JIS 布局',
+    model: 'keyball39',
+    keyLayout: 'JIS',
+    ballSide: 'right',
+    layerSummaries: ['日文基础输入', '数字与符号', '鼠标与导航', 'Keyball 控制'],
     layers: [layer0, layer1, layer2, layer3],
+  },
+  {
+    id: 'keyball61-us-standard-right',
+    name: 'Keyball61 US 标准',
+    description: '标准 US QWERTY 与标点位置，搭配符号、导航、鼠标和 Keyball 控制层。',
+    model: 'keyball61',
+    keyLayout: 'US',
+    ballSide: 'right',
+    layerSummaries: ['US QWERTY', '符号与 F 键', '导航与鼠标', 'Keyball 控制'],
+    sourceLabel: '参考社区 Keyball61 US 使用习惯',
+    sourceUrl: 'https://github.com/cyrusn/keyball61_custom_keymap',
+    layers: [keyball61UsLayer0, keyball61UsLayer1, keyball61UsLayer2, keyball61UsLayer3],
   },
 ];

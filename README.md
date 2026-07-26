@@ -16,6 +16,7 @@ Safari 和 Firefox 暂不支持相关浏览器接口。
 ## 主要功能
 
 - 编辑全部键位层，支持拖放、撤销和重做
+- 一键应用与备份完整键位预设，内置 Keyball61 US 标准布局
 - 配置 Mod-Tap、Layer-Tap 和 Tap Dance
 - 录制、编辑和分配宏
 - 调整轨迹球 CPI、滚动、加速和自动鼠标层
@@ -65,5 +66,9 @@ git merge upstream/main
 - 网页应用源码使用 [MIT License](LICENSE)
 - `public/firmware/*.hex` 基于 QMK Firmware，使用 GPL-2.0
 - 固件源码位于 [Yowkees/keyball-link-firmware](https://github.com/Yowkees/keyball-link-firmware)
+
+Keyball61 US 标准预设参考了社区公开的
+[cyrusn/keyball61_custom_keymap](https://github.com/cyrusn/keyball61_custom_keymap)
+以及 Keyball 官方物理矩阵定义，并针对本项目的四层 Web 配置固件重新整理。
 
 使用固件刷写功能前，请先备份现有键位配置。刷写和硬件修改风险由使用者自行承担。

@@ -13,10 +13,13 @@ import { WelcomeGuide } from './components/WelcomeGuide/WelcomeGuide';
 import { CollapsibleCard } from './components/Collapsible/CollapsibleCard';
 import { FeedbackTab } from './components/FeedbackTab/FeedbackTab';
 import { KeyPalette } from './components/KeyPalette/KeyPalette';
+import { PresetPanel } from './components/PresetPanel/PresetPanel';
 import type { KbSettings, MacroSlot, GestureConfig } from './lib/protocol';
 import { MACRO_SLOT_COUNT, emptyMacroSlot, formatVersion, isOlderVersion } from './lib/protocol';
 import { LATEST_FW_VERSION } from './lib/firmwareFeatures';
 import type { KeyLayout } from './lib/keycodes';
+import { PRESETS } from './lib/presets';
+import type { Preset } from './lib/presets';
 import { reorderKeymap, isIdentityOrder } from './lib/layerReorder';
 import './index.css';
 
@@ -32,7 +35,7 @@ interface Toast {
 }
 
 export default function App() {
-  const { state, connect, disconnect, setKeycode, setTrackball, setLed, setMacroSlot, setAllMacroSlots, setKbSettings, setGesture, save, reboot, resetKeymap, setCurrentLayer, getMatrixState, writeFullKeymap } = useKeyball();
+  const { state, connect, disconnect, setKeycode, setTrackball, setLed, setMacroSlot, setAllMacroSlots, setKbSettings, setGesture, save, reboot, resetKeymap, setCurrentLayer, getMatrixState, loadPreset, writeFullKeymap } = useKeyball();
   const [selectedKeyIndex, setSelectedKeyIndex] = useState<number | null>(null);
   const [showAllLayers, setShowAllLayers] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('keymap');
@@ -55,6 +58,8 @@ export default function App() {
   const [dragLayer, setDragLayer] = useState<number | null>(null);
   const [savingReorder, setSavingReorder] = useState(false);
   const [hasUnsaved, setHasUnsaved] = useState(false);
+  const [applyingPresetId, setApplyingPresetId] = useState<string | null>(null);
+  const [presetProgress, setPresetProgress] = useState<{ done: number; total: number } | null>(null);
   // ガイドの進捗（接続後に初回のみ表示）
   const [guideStep, setGuideStep] = useState<'flash' | 'connect' | 'click' | 'assign' | 'save' | 'mods' | 'layers' | 'trackball' | 'done'>('flash');
   const [showGuide, setShowGuide] = useState(false);
@@ -79,6 +84,8 @@ export default function App() {
       setUndoStack([]);
       setRedoStack([]);
       setPendingOrder(null);
+      setApplyingPresetId(null);
+      setPresetProgress(null);
     }
   }
 
@@ -160,12 +167,14 @@ export default function App() {
 
   const handleKeyClick = (index: number) => {
     if (pendingOrder) { showToast('排序时无法进行键编辑。请保存或取消。'); return; }
+    if (applyingPresetId) { showToast('正在应用预设，请等待写入完成。'); return; }
     setSelectedKeyIndex(index);
     setGuideStep(prev => prev === 'click' ? 'assign' : prev);
   };
 
   const assignKey = async (index: number, keycode: number) => {
     if (!layout) return;
+    if (applyingPresetId) { showToast('正在应用预设，请等待写入完成。'); return; }
     const k = layout[index];
     const prev = state.keymap[state.currentLayer]?.[k.row]?.[k.col] ?? 0;
     if (prev === keycode) return;  // 変化なしなら何もしない
@@ -267,10 +276,11 @@ export default function App() {
     }
   };
 
-  const handleExportJSON = () => {
+  const downloadKeymapJSON = (suffix = '') => {
     const data = {
       version: 1,
       model: state.model,
+      keyLayout,
       keymap: state.keymap,
       macros: state.macroSlots,
     };
@@ -278,10 +288,60 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `keyball_${state.model ?? 'keymap'}_${new Date().toISOString().slice(0, 10)}.json`;
+    const timestamp = new Date().toISOString().slice(0, 19).replaceAll(':', '-');
+    a.download = `keyball_${state.model ?? 'keymap'}_${timestamp}${suffix ? `_${suffix}` : ''}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleExportJSON = () => {
+    downloadKeymapJSON();
     showToast('导出的 JSON', 'success');
+  };
+
+  const handleApplyPreset = async (preset: Preset) => {
+    if (!state.model || preset.model !== state.model) {
+      showToast(`该预设不适用于当前连接的 ${state.deviceName || state.model || '键盘'}`);
+      return;
+    }
+    if (preset.ballSide !== 'either' && preset.ballSide !== ballSide) {
+      showToast(`该预设面向${preset.ballSide === 'right' ? '右' : '左'}球版本，请先切换球位。`);
+      return;
+    }
+    if (pendingOrder) {
+      showToast('请先保存或取消正在预览的层排序。');
+      return;
+    }
+    if (!confirm(
+      `将应用“${preset.name}”并覆盖当前四层键位。\n\n` +
+      '应用前会自动下载当前配置备份。宏、轨迹球参数和高级设置不会被修改。\n\n' +
+      '是否继续？'
+    )) return;
+
+    downloadKeymapJSON(`before_${preset.id}`);
+    setApplyingPresetId(preset.id);
+    setPresetProgress({ done: 0, total: 0 });
+    setSelectedKeyIndex(null);
+
+    try {
+      await loadPreset(preset, (done, total) => setPresetProgress({ done, total }));
+      await save();
+      setKeyLayout(preset.keyLayout);
+      localStorage.setItem('keyLayout', preset.keyLayout);
+      setCurrentLayer(0);
+      setShowAllLayers(false);
+      setUndoStack([]);
+      setRedoStack([]);
+      setHasUnsaved(false);
+      showToast(`已应用“${preset.name}”，原配置已下载备份`, 'success');
+    } catch (error) {
+      showToast(
+        `预设应用未完成：${error instanceof Error ? error.message : String(error)}。请保留刚下载的备份。`
+      );
+    } finally {
+      setApplyingPresetId(null);
+      setPresetProgress(null);
+    }
   };
 
   const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -317,6 +377,10 @@ export default function App() {
             (_, i) => (data.macros[i] as MacroSlot) ?? emptyMacroSlot(),
           );
           await setAllMacroSlots(imported);
+        }
+        if (data.keyLayout === 'US' || data.keyLayout === 'JIS') {
+          setKeyLayout(data.keyLayout);
+          localStorage.setItem('keyLayout', data.keyLayout);
         }
         setHasUnsaved(false);
         await save();
@@ -363,6 +427,8 @@ export default function App() {
   // 加速度: LED版（ジェスチャー非対応）の keyball44/61 のみ無効。39はLED版でも有効。
   const accelAvailable = !isConnected || state.gesture !== null
     || state.model === 'keyball39';
+  const compatiblePresets = PRESETS.filter(preset => preset.model === state.model);
+  const isApplyingPreset = applyingPresetId !== null;
 
   return (
     <div className="app">
@@ -385,12 +451,12 @@ export default function App() {
           {isConnected ? (
             <>
               <span className="status status--connected">● {state.deviceName}</span>
-              <button className="btn btn--ghost" onClick={disconnect}>断开连接</button>
-              <button className="btn btn--ghost" onClick={handleResetKeymap}>恢复默认</button>
+              <button className="btn btn--ghost" disabled={isApplyingPreset} onClick={disconnect}>断开连接</button>
+              <button className="btn btn--ghost" disabled={isApplyingPreset} onClick={handleResetKeymap}>恢复默认</button>
               <button
                 className="btn btn--ghost"
                 onClick={handleUndo}
-                disabled={undoStack.length === 0 || pendingOrder !== null}
+                disabled={undoStack.length === 0 || pendingOrder !== null || isApplyingPreset}
                 title={undoStack.length === 0 ? '没有可撤销的操作' : '撤销上一次按键修改（Cmd/Ctrl+Z）'}
               >
 
@@ -399,7 +465,7 @@ export default function App() {
               <button
                 className="btn btn--ghost"
                 onClick={handleRedo}
-                disabled={redoStack.length === 0 || pendingOrder !== null}
+                disabled={redoStack.length === 0 || pendingOrder !== null || isApplyingPreset}
                 title={redoStack.length === 0 ? '没有可重做的操作' : '重做已撤销的修改（Cmd/Ctrl+Shift+Z）'}
               >
 
@@ -415,6 +481,7 @@ export default function App() {
                 className={`btn btn--primary ${hasUnsaved ? 'btn--unsaved' : ''}`}
                 data-guide="save-btn"
                 onClick={handleSave}
+                disabled={isApplyingPreset}
                 title={hasUnsaved ? '有未保存的更改' : '将设置保存到键盘'}
               >
                 {hasUnsaved ? '● 保存' : '保存'}
@@ -497,6 +564,20 @@ export default function App() {
 
             {activeTab === 'keymap' && isConnected && layout && (
               <div className="keymap-view">
+                <CollapsibleCard
+                  defaultOpen
+                  title={<>预设布局 <span className="settings-unit">选择、备份并应用完整四层键位</span></>}
+                >
+                  <PresetPanel
+                    presets={compatiblePresets}
+                    ballSide={ballSide}
+                    applyingId={applyingPresetId}
+                    progress={presetProgress}
+                    onExport={handleExportJSON}
+                    onApply={handleApplyPreset}
+                  />
+                </CollapsibleCard>
+
                 <div className="layer-selector" data-guide="layer-tabs">
                   {Array.from({ length: state.info?.layers ?? 4 }, (_, i) => {
                     const src = pendingOrder ? pendingOrder[i] : i;
@@ -504,6 +585,7 @@ export default function App() {
                       <button
                         key={i}
                         className={`btn btn--layer ${!showAllLayers && state.currentLayer === i ? 'btn--layer-active' : ''} ${dragLayer === i ? 'btn--layer-dragging' : ''}`}
+                        disabled={isApplyingPreset}
                         draggable
                         onDragStart={() => setDragLayer(i)}
                         onDragOver={e => e.preventDefault()}
@@ -518,6 +600,7 @@ export default function App() {
                   })}
                   <button
                     className={`btn btn--layer ${showAllLayers ? 'btn--layer-active' : ''}`}
+                    disabled={isApplyingPreset}
                     onClick={() => { setShowAllLayers(true); setSelectedKeyIndex(null); }}
                     title="并排显示所有层，方便比较同一位置的按键"
                   >
@@ -527,8 +610,8 @@ export default function App() {
                   <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-dim)' }}>
 
                     球位：
-                    <button className={`btn btn--small btn--layer ${ballSide === 'left' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('left')}>左侧</button>
-                    <button className={`btn btn--small btn--layer ${ballSide === 'right' ? 'btn--layer-active' : ''}`} onClick={() => handleBallSide('right')}>右侧</button>
+                    <button className={`btn btn--small btn--layer ${ballSide === 'left' ? 'btn--layer-active' : ''}`} disabled={isApplyingPreset} onClick={() => handleBallSide('left')}>左侧</button>
+                    <button className={`btn btn--small btn--layer ${ballSide === 'right' ? 'btn--layer-active' : ''}`} disabled={isApplyingPreset} onClick={() => handleBallSide('right')}>右侧</button>
                   </span>
                 </div>
 
