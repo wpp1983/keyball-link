@@ -62,7 +62,7 @@ const RGB_M_P=0x5B0B, RGB_M_B=0x5B0C, RGB_M_R=0x5B0D;
 const RGB_M_SW=0x5B0E, RGB_M_SN=0x5B0F, RGB_M_K=0x5B10;
 const RGB_M_X=0x5B11, RGB_M_G=0x5B12, RGB_M_T=0x5B13;
 
-const MO1=0x5221, MO3=0x5223;
+const MO1=0x5221, MO2=0x5222, MO3=0x5223;
 const TG1=0x5261, TG2=0x5262, TG3=0x5263;
 
 const KBC_RST=0x7E00, KBC_SAVE=0x7E01;
@@ -248,33 +248,36 @@ function keyball61Layer(rows: number[][]): LayerMap {
   return layer;
 }
 
-// Keyball61 US 标准布局，面向右球版本。
-// Layer 0 保留标准 US 标点位置，其他层提供符号、导航、鼠标与 Keyball 控制。
-const keyball61UsLayer0 = keyball61Layer([
+// Keyball61 Windows HHKB 布局，面向右球版本。
+// 基础层保留 HHKB 的 Esc、A 左侧 Control 和 P 右侧 Backspace；
+// Windows 修饰键放在拇指区，Fn、鼠标和维护层分别使用独立按键，避免 Space/Enter 的点按-长按冲突。
+const keyball61WindowsHhkbLayer0 = keyball61Layer([
   [KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,     KC_6,       KC_7,       KC_8,    KC_9,    KC_0,    KC_MINS],
-  [KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,       KC_U,       KC_I,    KC_O,    KC_P,    KC_BSLS],
+  [KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,       KC_U,       KC_I,    KC_O,    KC_P,    KC_BSPC],
   [KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,     KC_H,       KC_J,       KC_K,    KC_L,    KC_SCLN, KC_QUOT],
   [KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,     KC_LBRC,    KC_RBRC,    KC_N,    KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_RSFT],
-  [KC_ESC,  KC_LCTL, KC_LALT, KC_LGUI, MO1,     LT(2,KC_SPC), LT(3,KC_DEL), KC_BSPC, LT(2,KC_ENT), TRNS, TRNS, TRNS, KC_RGUI, KC_RALT],
+  [MB2,     MO3,      KC_LALT, KC_LGUI, MO2,     MO1,       KC_SPC,     KC_ENT,     MB1,     TRNS,    TRNS,    TRNS,    KC_RGUI, KC_RALT],
 ]);
 
-const keyball61UsLayer1 = keyball61Layer([
-  [LSFT_K(KC_GRV), LSFT_K(KC_1), LSFT_K(KC_2), LSFT_K(KC_3), LSFT_K(KC_4), LSFT_K(KC_5), LSFT_K(KC_6), LSFT_K(KC_7), LSFT_K(KC_8), LSFT_K(KC_9), LSFT_K(KC_0), LSFT_K(KC_MINS)],
-  [KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12],
-  [TRNS, KC_MINS, KC_EQL, KC_LBRC, KC_RBRC, KC_BSLS, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_SCLN, KC_QUOT],
-  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, LSFT_K(KC_LBRC), LSFT_K(KC_RBRC), TRNS, TRNS, TRNS, TRNS, TRNS, TRNS],
-  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS],
+// Fn 层：方向键采用直观的 HJKL，常用 US 标点和 F 键放在可预测的位置。
+const keyball61WindowsHhkbLayer1 = keyball61Layer([
+  [KC_GRV,  LSFT_K(KC_1), LSFT_K(KC_2), LSFT_K(KC_3), LSFT_K(KC_4), LSFT_K(KC_5), LSFT_K(KC_6), LSFT_K(KC_7), LSFT_K(KC_8), LSFT_K(KC_9), LSFT_K(KC_0), KC_EQL],
+  [KC_F1,   KC_F2,         KC_F3,         KC_F4,         KC_F5,         KC_F6,         KC_F7,         KC_F8,         KC_F9,         KC_F10,        KC_F11,        KC_DEL],
+  [TRNS,    KC_MINS,       KC_EQL,        KC_LBRC,       KC_RBRC,       KC_BSLS,       KC_LEFT,      KC_DOWN,       KC_UP,         KC_RIGHT,      KC_SCLN,       KC_QUOT],
+  [TRNS,    TRNS,          TRNS,          TRNS,          TRNS,          TRNS,          LSFT_K(KC_LBRC), LSFT_K(KC_RBRC), TRNS,       TRNS,          TRNS,          TRNS,          TRNS,          TRNS],
+  [TRNS,    TRNS,          TRNS,          TRNS,          TRNS,          TRNS,          TRNS,          KC_F12,        TRNS,          TRNS,          TRNS,          TRNS,          TRNS,          TRNS],
 ]);
 
-const keyball61UsLayer2 = keyball61Layer([
-  [KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12],
-  [KC_MUTE, KC_VOLD, KC_VOLU, TRNS, TRNS, TRNS, KC_HOME, KC_PGDN, KC_PGUP, KC_END, TRNS, KC_DEL],
-  [TRNS, TRNS, TRNS, TRNS, MB1, MB2, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, MB3, TRNS],
-  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, SCRL_MO, TRNS, TRNS, MB1, SCRL_MO, MB2, TRNS, TRNS],
-  [TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, TRNS, WH_U, WH_D],
+// 鼠标层：按住拇指区的 MO(2)，J/K 为左右键，L 为滚动模式；H 保留为左方向。
+const keyball61WindowsHhkbLayer2 = keyball61Layer([
+  [KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,    KC_F7,       KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12],
+  [KC_MUTE, KC_VOLD, KC_VOLU, TRNS,    TRNS,    TRNS,     KC_HOME,     KC_PGDN,  KC_PGUP,  KC_END,   TRNS,     KC_DEL],
+  [TRNS,    TRNS,    TRNS,    TRNS,    TRNS,    TRNS,     KC_LEFT,     MB1,      MB2,      SCRL_MO,  MB3,      TRNS],
+  [TRNS,    TRNS,    TRNS,    TRNS,    TRNS,    TRNS,     KC_UP,       KC_DOWN,  KC_LEFT,  KC_RIGHT, TRNS,     TRNS,     TRNS,     TRNS],
+  [TRNS,    TRNS,    TRNS,    TRNS,    TRNS,    TRNS,     TRNS,        TRNS,     TRNS,     TRNS,     TRNS,     TRNS,     WH_U,     WH_D],
 ]);
 
-const keyball61UsLayer3 = keyball61Layer([
+const keyball61WindowsHhkbLayer3 = keyball61Layer([
   [UG_TOG, KB10, KB11, KB12, TRNS, TRNS, RGB_M_P, RGB_M_B, RGB_M_R, RGB_M_SW, RGB_M_SN, RGB_M_K],
   [RGB_MOD, RGB_HUI, RGB_SAI, RGB_VAI, TRNS, TRNS, RGB_M_X, RGB_M_G, RGB_M_T, TRNS, TRNS, TRNS],
   [RGB_RMOD, RGB_HUD, RGB_SAD, RGB_VAD, TRNS, TRNS, CPI_D1K, CPI_D100, CPI_I100, CPI_I1K, KBC_SAVE, KBC_RST],
@@ -295,15 +298,15 @@ export const PRESETS: Preset[] = [
     layers: [layer0, layer1, layer2, layer3],
   },
   {
-    id: 'keyball61-us-standard-right',
-    name: 'Keyball61 US 标准',
-    description: '标准 US QWERTY 与标点位置，搭配符号、导航、鼠标和 Keyball 控制层。',
+    id: 'keyball61-hhkb-windows-right',
+    name: 'Keyball61 HHKB Windows',
+    description: 'Windows 优先的 HHKB 风格 US 布局：Esc、Ctrl、Backspace 保留熟悉位置，拇指区提供 Win/Alt、Fn、鼠标和滚动。',
     model: 'keyball61',
     keyLayout: 'US',
     ballSide: 'right',
-    layerSummaries: ['US QWERTY', '符号与 F 键', '导航与鼠标', 'Keyball 控制'],
-    sourceLabel: '参考社区 Keyball61 US 使用习惯',
-    sourceUrl: 'https://github.com/cyrusn/keyball61_custom_keymap',
-    layers: [keyball61UsLayer0, keyball61UsLayer1, keyball61UsLayer2, keyball61UsLayer3],
+    layerSummaries: ['HHKB-Windows 基础', 'Fn 导航与符号', '轨迹球鼠标', 'Keyball 设置'],
+    sourceLabel: '参考 Windows 用户的 Keyball61 实践',
+    sourceUrl: 'https://note.com/nice_pika3937/n/n91916ad45cc0?hl=en',
+    layers: [keyball61WindowsHhkbLayer0, keyball61WindowsHhkbLayer1, keyball61WindowsHhkbLayer2, keyball61WindowsHhkbLayer3],
   },
 ];

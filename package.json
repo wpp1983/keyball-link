@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "npm run build && vite preview",
     "copy-firmware": "node scripts/sync-firmware.mjs",
+    "sync-test-firmware": "NODE_USE_ENV_PROXY=1 node scripts/sync-test-firmware.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=keyball-link"
   },
   "dependencies": {
