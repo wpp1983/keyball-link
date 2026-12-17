@@ -502,7 +502,7 @@ export const JIS_TAP_KEYS: KeycodeEntry[] = [
 // 修飾キーの日本語名（MODS/Mod-Tap説明用）
 function modBitsToJa(mod: number): string {
   const right = (mod & 0x10) !== 0;
-  const pre = right ? (getLang() === 'ja' ? '右' : 'Right ') : '';
+  const pre = right ? (getLang() === 'en' ? 'Right ' : '右') : '';
   const parts: string[] = [];
   if (mod & 0x01) parts.push(pre + 'Ctrl');
   if (mod & 0x02) parts.push(pre + 'Shift');

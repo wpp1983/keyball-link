@@ -8,25 +8,29 @@
 // 選んだ言語はブラウザに保存する。
 import { useSyncExternalStore } from 'react';
 import { EN } from '../locales/en';
+import { ZH } from '../locales/zh';
 
-export type Lang = 'ja' | 'en';
+// 中文版 fork：增加简体中文（zh）。未保存语言时默认中文，浏览器为日语/英语时分别用日语/英语。
+export type Lang = 'ja' | 'en' | 'zh';
 
 const STORAGE_KEY = 'lang';
 
 function detectLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'ja' || saved === 'en') return saved;
+    if (saved === 'ja' || saved === 'en' || saved === 'zh') return saved;
   } catch { /* 保存領域が使えないブラウザ */ }
-  const nav = typeof navigator !== 'undefined' ? (navigator.languages?.[0] ?? navigator.language ?? '') : '';
-  return nav.toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  const nav = typeof navigator !== 'undefined' ? (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase() : '';
+  if (nav.startsWith('ja')) return 'ja';
+  if (nav.startsWith('en')) return 'en';
+  return 'zh';
 }
 
 let current: Lang = detectLang();
 const listeners = new Set<() => void>();
 
 function applyHtmlLang() {
-  if (typeof document !== 'undefined') document.documentElement.lang = current;
+  if (typeof document !== 'undefined') document.documentElement.lang = current === 'zh' ? 'zh-CN' : current;
 }
 applyHtmlLang();
 
@@ -63,6 +67,10 @@ function fill(text: string, args: (string | number)[]): string {
 
 export function t(ja: string, ...args: (string | number)[]): string {
   if (current === 'ja') return fill(ja, args);
+  // 中文缺译时退回英文，再退回日文
+  const zh = current === 'zh' ? ZH[ja] : undefined;
+  if (zh !== undefined) return fill(zh, args);
+  if (current === 'zh' && isDev && !reported.has(ja)) { reported.add(ja); console.info('[i18n] 缺少中文翻译:', ja); }
   const en = EN[ja];
   if (en === undefined) {
     if (isDev && !reported.has(ja)) { reported.add(ja); console.info('[i18n] 英訳なし:', ja); }

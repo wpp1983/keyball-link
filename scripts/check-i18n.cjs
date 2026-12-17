@@ -1,6 +1,7 @@
 // 多言語表示の訳し漏れを調べるスクリプト（2026-11-12〜）
 // 使い方: node scripts/check-i18n.cjs
-// src の中の t('…') を全部集めて、英語の辞書（src/locales/en.ts）に無い文言を一覧にする。
+// src の中の t('…') を全部集めて、英語の辞書（src/locales/en.ts）と
+// 中文词典（src/locales/zh.ts，中文版 fork 追加）に無い文言を一覧にする。
 // 辞書にあっても、もう使っていない文言も知らせる。
 const fs = require('fs');
 const path = require('path');
@@ -29,21 +30,29 @@ for (const file of walk(src)) {
 }
 
 // 辞書のキー（行頭の '…': の形）を集める
-const dictText = fs.readFileSync(path.join(src, 'locales', 'en.ts'), 'utf8');
-const keyRe = /^\s*'((?:[^'\\]|\\.)*)'\s*:/gm;
-const dict = new Set();
-for (const m of dictText.matchAll(keyRe)) dict.add(m[1].replace(/\\'/g, "'").replace(/\\n/g, '\n'));
-
-const missing = [...used.keys()].filter(k => !dict.has(k));
-const unused = [...dict].filter(k => !used.has(k));
-
-if (missing.length) {
-  console.log(`英訳が無い文言: ${missing.length}件`);
-  for (const k of missing) console.log(`  ${used.get(k)}: ${JSON.stringify(k)}`);
+function readDict(file) {
+  const dictText = fs.readFileSync(path.join(src, 'locales', file), 'utf8');
+  const keyRe = /^\s*'((?:[^'\\]|\\.)*)'\s*:/gm;
+  const dict = new Set();
+  for (const m of dictText.matchAll(keyRe)) dict.add(m[1].replace(/\\'/g, "'").replace(/\\n/g, '\n'));
+  return dict;
 }
-if (unused.length) {
-  console.log(`辞書にあるが使われていない文言: ${unused.length}件（t() に変数を渡している場合はここに出ることがある）`);
-  for (const k of unused) console.log(`  ${JSON.stringify(k)}`);
+
+let failed = false;
+for (const [file, label] of [['en.ts', '英訳'], ['zh.ts', '中文翻译']]) {
+  const dict = readDict(file);
+  const missing = [...used.keys()].filter(k => !dict.has(k));
+  const unused = [...dict].filter(k => !used.has(k));
+  console.log(`== ${file}`);
+  if (missing.length) {
+    failed = true;
+    console.log(`${label}が無い文言: ${missing.length}件`);
+    for (const k of missing) console.log(`  ${used.get(k)}: ${JSON.stringify(k)}`);
+  }
+  if (unused.length) {
+    console.log(`辞書にあるが使われていない文言: ${unused.length}件（t() に変数を渡している場合はここに出ることがある）`);
+    for (const k of unused) console.log(`  ${JSON.stringify(k)}`);
+  }
+  console.log(`使用中の文言 ${used.size}件 / 辞書 ${dict.size}件`);
 }
-console.log(`使用中の文言 ${used.size}件 / 辞書 ${dict.size}件`);
-process.exit(missing.length ? 1 : 0);
+process.exit(failed ? 1 : 0);

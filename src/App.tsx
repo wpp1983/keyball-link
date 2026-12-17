@@ -23,7 +23,12 @@ import { reorderKeymap, isIdentityOrder } from './lib/layerReorder';
 import { KLE_GEOMETRY } from './layouts/kleGeometry';
 import { BallPanel } from './components/BallPanel/BallPanel';
 import { PRESETS } from './lib/presets';
-import { t, errText, useLang, setLang } from './lib/i18n';
+import { t, errText, useLang, setLang, type Lang } from './lib/i18n';
+
+// 语言切换按钮：下一个语言、按钮文字、提示文字
+const LANG_NEXT: Record<Lang, Lang> = { zh: 'en', en: 'ja', ja: 'zh' };
+const LANG_LABEL: Record<Lang, string> = { zh: '中文', en: 'EN', ja: '日本語' };
+const LANG_SWITCH_TITLE: Record<Lang, string> = { zh: '切换到中文', en: 'Switch to English', ja: '日本語に切り替え' };
 import { XmasSnow } from './components/XmasDecor/XmasDecor';
 import './index.css';
 
@@ -915,10 +920,9 @@ export default function App() {
         <button className="btn btn--ghost theme-toggle" onClick={toggleTheme} title={t('テーマ切替')}>
           {theme === 'dark' ? t('☀ ライト') : t('☾ ダーク')}
         </button>
-        {/* 表示言語の切り替え（2026-11-12〜）。押すともう一方の言語になる */}
-        <button className="btn btn--ghost lang-toggle" onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')} title={lang === 'ja' ? 'Switch to English' : '日本語に切り替え'}>
-          {/* 日本語表示では上部のボタン列が折り返さないよう短く「EN」にする（英語表示の時は文字が短いので「日本語」） */}
-          {lang === 'ja' ? 'EN' : '日本語'}
+        {/* 显示语言切换（中文版 fork）：按 中文 → EN → 日本語 的顺序循环，按钮上显示下一个语言 */}
+        <button className="btn btn--ghost lang-toggle" onClick={() => setLang(LANG_NEXT[lang])} title={LANG_SWITCH_TITLE[LANG_NEXT[lang]]}>
+          {LANG_LABEL[LANG_NEXT[lang]]}
         </button>
         <div className="accent-picker">
           {ACCENT_SWATCHES.map(a => (
