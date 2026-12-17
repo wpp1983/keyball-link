@@ -1,14 +1,14 @@
 {
   "name": "keyball-link",
   "private": true,
-  "version": "1.0.0-zh.1",
+  "version": "1.13.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "npm run build && vite preview",
-    "copy-firmware": "node scripts/sync-firmware.mjs",
+    "update-firmware": "bash scripts/build-firmware.sh",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=keyball-link"
   },
   "dependencies": {

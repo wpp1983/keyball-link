@@ -2,6 +2,8 @@
 // Remap (github.com/remap-keys/remap) の WebSerial 実装を参考に作成。
 // ライターを毎回取得・解放する方式で DTR リセット後の復帰に対応。
 
+import { t } from './i18n';
+
 const PAGE_SIZE = 128;
 
 export class AVR109 {
@@ -100,11 +102,11 @@ export class AVR109 {
     }
 
     throw new Error(
-      '无法与引导加载程序同步。\n\n' +
-      '请确认：\n' +
-      '- 是否在端口选择对话框中选择了“ProMicro 5V”？\n' +
-      '- 打开对话框后是否快速按了两次重置键？\n\n' +
-      '如果仍然失败，请尝试使用 QMK Toolbox。\n' +
+      t('ブートローダーと同期できませんでした。') + '\n\n' +
+      t('【確認事項】') + '\n' +
+      t('・ポート選択ダイアログで「ProMicro 5V」を選びましたか？') + '\n' +
+      t('・ダイアログを開いてからリセットを2回押しましたか？') + '\n\n' +
+      t('繰り返し失敗する場合は QMK Toolbox をお試しください。') + '\n' +
       'https://github.com/qmk/qmk_toolbox/releases'
     );
   }
@@ -118,19 +120,19 @@ export class AVR109 {
   async enterProgramMode(): Promise<void> {
     await this.send([0x50]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error(`无法进入编程模式（0x${b[0].toString(16)}）`);
+    if (b[0] !== 0x0D) throw new Error(t('プログラムモード開始失敗 (0x{0})', b[0].toString(16)));
   }
 
   async chipErase(): Promise<void> {
     await this.send([0x65]);
     const b = await this.readBytes(1, 10000);
-    if (b[0] !== 0x0D) throw new Error(`芯片擦除失败（0x${b[0].toString(16)}）`);
+    if (b[0] !== 0x0D) throw new Error(t('チップ消去失敗 (0x{0})', b[0].toString(16)));
   }
 
   async setAddress(wordAddr: number): Promise<void> {
     await this.send([0x41, (wordAddr >> 8) & 0xFF, wordAddr & 0xFF]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error('地址设置失败');
+    if (b[0] !== 0x0D) throw new Error(t('アドレス設定失敗'));
   }
 
   async writeBlock(data: Uint8Array): Promise<void> {
@@ -138,24 +140,26 @@ export class AVR109 {
     await this.send(new Uint8Array([0x42, (len >> 8) & 0xFF, len & 0xFF, 0x46]));
     await this.send(data);
     const b = await this.readBytes(1, 3000);
-    if (b[0] !== 0x0D) throw new Error(`数据块写入失败（0x${b[0].toString(16)}）`);
+    if (b[0] !== 0x0D) throw new Error(t('ブロック書き込み失敗 (0x{0})', b[0].toString(16)));
   }
 
   async leaveProgramMode(): Promise<void> {
     await this.send([0x4C]);
     const b = await this.readBytes(1);
-    if (b[0] !== 0x0D) throw new Error('程序模式退出失败');
+    if (b[0] !== 0x0D) throw new Error(t('プログラムモード終了失敗'));
   }
 
   async exitBootloader(): Promise<void> {
-    await this.send([0x51]);
+    // 0x45 = 'E' (Exit Bootloader)。0x51('Q')は拡張ヒューズビット読み出しの
+    // 別コマンドで、ブートローダー終了の意味を持たない（誤って送っていた）。
+    await this.send([0x45]);
   }
 
   async flash(firmware: Uint8Array, onProgress: (pct: number, msg: string) => void): Promise<void> {
-    onProgress(0, '正在检查引导加载程序...');
+    onProgress(0, t('ブートローダー確認中…'));
     await this.sync(10);
 
-    onProgress(0, '进入程序模式...');
+    onProgress(0, t('プログラムモードへ…'));
     await this.enterProgramMode();
 
     const pages = Math.ceil(firmware.length / PAGE_SIZE);
@@ -169,7 +173,7 @@ export class AVR109 {
       await this.writeBlock(padded);
 
       const pct = Math.round(((page + 1) / pages) * 100);
-      onProgress(pct, `正在写入… ${pct}%`);
+      onProgress(pct, t('書き込み中… {0}%', pct));
     }
 
     await this.leaveProgramMode();

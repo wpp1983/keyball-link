@@ -1,69 +1,78 @@
-# Keyball Link 中文版
+# Keyball Link
 
-面向 Keyball39、Keyball44 和 Keyball61 的中文网页配置工具。它通过 WebHID 与键盘通信，并可通过 Web Serial 在浏览器中刷写固件。
+Keyball39/44/61/+ 向けのWebベースキーマップ設定ツールです。
+WebHID API を使用してブラウザから直接キーボードと通信します。
 
-本项目基于 [Yowkees/keyball-link](https://github.com/Yowkees/keyball-link) 开发，保留原项目的硬件通信协议、配置功能和许可证声明。
+## 🌐 アプリを使う
 
-## 浏览器要求
+**👉 https://keyball-link.shiroganelab.com**
 
-请使用支持 WebHID 和 Web Serial 的桌面浏览器：
+インストール不要。上記URLを **Chrome または Edge** で開くだけで使えます。
 
-- Google Chrome
-- Microsoft Edge
+> ⚠️ **Safari / Firefox は非対応です**（WebHID API に対応していないため）
 
-Safari 和 Firefox 暂不支持相关浏览器接口。
+## 機能
 
-## 主要功能
+- **キーマップ編集**（全レイヤー対応・ドラッグ&ドロップ・Undo/Redo）
+- **レイヤーの並べ替え**（タブをドラッグ、切替キーの番号も自動で付け替え）
+- **Mod-Tap / Layer-Tap**（1つのキーにタップとホールドで別動作）
+- **タップダンス**（タップ回数で動作を変える）
+- **マクロ**（キー入力を記録して再生・タイミング記録対応）
+- **トラックボール設定**（CPI・スクロール・加速・自動マウスレイヤー）
+- **ジェスチャー**（トラックボールを振って上下左右に操作を割り当て。タップ/長押し兼用キー・レイヤー連動対応）
+- **LED設定**（エフェクト・色・明るさ ※LED版ファームのみ）
+- **詳細設定**（Tapping Term・Permissive Hold などをキー単位で調整）
+- **JSONエクスポート / インポート**（設定のバックアップ・共有)
+- **テストマトリクス**（キースイッチの動作確認）
+- **ファームウェア書き込み**（ブラウザから直接）
 
-- 编辑全部键位层，支持拖放、撤销和重做
-- 配置 Mod-Tap、Layer-Tap 和 Tap Dance
-- 录制、编辑和分配宏
-- 调整轨迹球 CPI、滚动、加速和自动鼠标层
-- 配置轨迹球手势
-- 配置 LED 灯效
-- 导入、导出 JSON 配置
-- 测试按键矩阵
-- 直接刷写 Keyball 专用固件
+## 使い方
 
-## 本地开发
+1. Keyball を USB でパソコンに接続する
+2. アプリを Chrome / Edge で開く
+3. 「キーボードに接続」を押してデバイスを選択
+4. キーをクリックして割り当てを変更
+5. 右上の「保存」で確定
+
+## ファームウェアについて
+
+本アプリ専用のファームウェア（QMKベース）が必要です。「ファームウェア」タブからブラウザで直接書き込めます。
+
+各機種とも容量の都合で2バージョンあります:
+
+| バージョン | 内容 |
+|---|---|
+| 通常版 | メディアキー・ジェスチャー・キー単位詳細設定など全機能（LEDなし） |
+| LED版 | LED点灯対応の最小機能版（メディアキー・ジェスチャーなし） |
+
+ファームウェアのソースコードは、Keyball39/44/61は [keyball-link-firmware](https://github.com/Yowkees/keyball-link-firmware)、Keyball+は [keyball-plus-firmware](https://github.com/ineno771/keyball-plus-firmware) で公開しています（別プロジェクトとして管理・バージョン番号は連動していません）。
+
+## ⌨️ macOSで @ などの記号が正しく入力できない場合
+
+macOS が Keyball を US 配列と誤認識することがあります。
+アプリの **「詳細設定」タブ → 「macOS キーボードタイプ設定」** から、
+ワンクリックでコピーできる修正コマンドを実行してください（初回のみ）。
+
+## 対応キーボード
+
+- Keyball39
+- Keyball44
+- Keyball61
+- Keyball+（ロープロファイル版。ファームウェアは [keyball-plus-firmware](https://github.com/ineno771/keyball-plus-firmware) で別管理）
+
+## 開発
 
 ```bash
-npm install
-npm run dev
+npm install      # 依存パッケージのインストール
+npm run dev      # 開発サーバー起動（http://localhost:5173）
+npm run build    # 本番ビルド（dist/ に出力）
 ```
 
-开发服务器默认运行在 `http://localhost:5173`。
+## ライセンス
 
-构建和检查：
+- 本アプリのソースコード: [MIT License](LICENSE)
+- ビルド済みファームウェア（`public/firmware/*.hex`）: GPL-2.0（[QMK Firmware](https://qmk.fm/) 由来）。ソースは [keyball-link-firmware](https://github.com/Yowkees/keyball-link-firmware) を参照
 
-```bash
-npm run lint
-npm run build
-```
+## 免責
 
-## 同步本地 QMK 构建产物
-
-仓库已经包含可用的预编译固件。需要用本地 QMK 编译结果替换标准版固件时，可以执行：
-
-```bash
-QMK_FIRMWARE_DIR=/path/to/qmk_firmware npm run copy-firmware
-```
-
-## 上游同步
-
-建议将原项目配置为 `upstream`：
-
-```bash
-git fetch upstream
-git merge upstream/main
-```
-
-中文化修改应在独立分支维护，合并上游后运行 `npm run lint` 和 `npm run build`。
-
-## 许可证
-
-- 网页应用源码使用 [MIT License](LICENSE)
-- `public/firmware/*.hex` 基于 QMK Firmware，使用 GPL-2.0
-- 固件源码位于 [Yowkees/keyball-link-firmware](https://github.com/Yowkees/keyball-link-firmware)
-
-使用固件刷写功能前，请先备份现有键位配置。刷写和硬件修改风险由使用者自行承担。
+本ツール・ファームウェアの使用は自己責任でお願いします。書き込みの失敗等による損害について、作者は責任を負いません。

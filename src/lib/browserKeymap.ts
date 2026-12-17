@@ -1,5 +1,7 @@
 // ブラウザの KeyboardEvent.code → QMKキーコード変換マップ
 
+import { makeModsKeycode } from './protocol';
+
 // 修飾なし（単押し）
 const BASE_MAP: Record<string, number> = {
   KeyA: 0x0004, KeyB: 0x0005, KeyC: 0x0006, KeyD: 0x0007,
@@ -32,6 +34,25 @@ const BASE_MAP: Record<string, number> = {
 
   ArrowRight: 0x004F, ArrowLeft: 0x0050,
   ArrowDown:  0x0051, ArrowUp:   0x0052,
+
+  // 日本語キー（2026-10-06追加。以前は記録できなかった）
+  Lang1: 0x0090,       // かな（Mac）
+  Lang2: 0x0091,       // 英数（Mac）
+  KanaMode: 0x0088,    // カタカナひらがな
+  Convert: 0x008A,     // 変換
+  NonConvert: 0x008B,  // 無変換
+  IntlRo: 0x0087,      // ろ（\ _）
+  IntlYen: 0x0089,     // ¥
+
+  F13: 0x0068, F14: 0x0069, F15: 0x006A, F16: 0x006B, F17: 0x006C, F18: 0x006D,
+  F19: 0x006E, F20: 0x006F, F21: 0x0070, F22: 0x0071, F23: 0x0072, F24: 0x0073,
+  PrintScreen: 0x0046, ScrollLock: 0x0047, Pause: 0x0048, ContextMenu: 0x0065,
+
+  // テンキー
+  NumLock: 0x0053, NumpadDivide: 0x0054, NumpadMultiply: 0x0055, NumpadSubtract: 0x0056,
+  NumpadAdd: 0x0057, NumpadEnter: 0x0058, Numpad1: 0x0059, Numpad2: 0x005A, Numpad3: 0x005B,
+  Numpad4: 0x005C, Numpad5: 0x005D, Numpad6: 0x005E, Numpad7: 0x005F, Numpad8: 0x0060,
+  Numpad9: 0x0061, Numpad0: 0x0062, NumpadDecimal: 0x0063, NumpadEqual: 0x0067, NumpadComma: 0x0085,
 
   ControlLeft: 0x00E0, ShiftLeft:  0x00E1, AltLeft:  0x00E2, MetaLeft:  0x00E3,
   ControlRight:0x00E4, ShiftRight: 0x00E5, AltRight: 0x00E6, MetaRight: 0x00E7,
@@ -73,11 +94,40 @@ export function browserEventToKeycode(e: KeyboardEvent): number | null {
     return null;
   }
 
+  const base = BASE_MAP[e.code];
+  if (base === undefined) return null;
+
+  // Ctrl/Alt/GUIのいずれかを押しながらの場合は「修飾＋キー」の合成キーコードにする
+  // （例: Ctrl+A → Ctrl+Aを1ステップで表す合成キーコード）
+  if (e.ctrlKey || e.altKey || e.metaKey) {
+    let mods = 0;
+    if (e.ctrlKey)  mods |= 0x01;
+    if (e.shiftKey) mods |= 0x02;
+    if (e.altKey)   mods |= 0x04;
+    if (e.metaKey)  mods |= 0x08;
+    return makeModsKeycode(mods, base);
+  }
+
   if (e.shiftKey && SHIFT_MAP[e.code] !== undefined) {
     return SHIFT_MAP[e.code];
   }
+  // Shift+英字なども「Shift付き」で記録する（以前は記号以外のShiftが落ちて小文字になっていた）
+  if (e.shiftKey) {
+    return makeModsKeycode(0x02, base);
+  }
 
-  return BASE_MAP[e.code] ?? null;
+  return base;
+}
+
+const MODIFIER_CODES = ['ShiftLeft','ShiftRight','ControlLeft','ControlRight',
+  'AltLeft','AltRight','MetaLeft','MetaRight'];
+
+/**
+ * 修飾キー（Ctrl/Shift/Alt/Cmd）単体のキーコードを返す。修飾キーでなければnull。
+ * マクロ記録で、修飾キーだけを押して離した時に1ステップとして記録するために使う。
+ */
+export function modifierEventToKeycode(e: KeyboardEvent): number | null {
+  return MODIFIER_CODES.includes(e.code) ? BASE_MAP[e.code] : null;
 }
 
 /** キーコードから短い表示名を返す（録音プレビュー用） */

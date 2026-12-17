@@ -1,62 +1,270 @@
-/* ===== CSS変数（ダークテーマ・デフォルト） ===== */
+/* ===== CSS変数（ダークテーマ・ミント配色がデフォルト） ===== */
+/* Keyball Link UIデザイン「Neo v2」に準拠。data-theme(dark/light) × data-accent(mint/amber/violet/xmas) の
+   組み合わせで下の各ブロックが上書きされる。派生色(--accent-h等)はvar()参照なので他は書き換え不要。
+   ダーク3種のbg2/bg3は、ユーザーからの「パネル背景とキー枠をもう少し明るく」という
+   フィードバックを受けてモックアップの値より意図的に明るく調整済み（bg本体とアクセント色はモックアップ通り）。
+   border/border2は一度明るくしたが「元に戻して」との要望で以前の値に戻している。 */
 :root {
-  --bg:         #0e0f14;
-  --bg2:        #161821;
-  --bg3:        #1f2230;
-  --text:       #e6e9f4;
-  --text-dim:   #8189a3;
-  --accent:     #7d8cfa;
-  --accent-h:   #96a3ff;
-  --accent2:    #a78bfa;
-  --green:      #4ade80;
-  --red:        #fb7185;
-  --border:     #2a2e40;
-  --key-bg:     #252938;
-  --key-hover:  #343a52;
-  --key-sel:    #7d8cfa;
-  --key-sel-fg: #0e0f14;
+  --bg:         #0e1418;
+  --bg2:        #182229;
+  --bg3:        #1c2830;
+  --text:       #d8e0e4;
+  --text-dim:   #94a7af;
+  --accent:     #48d6a8;
+  --accent-soft: #15332a;
+  --accent-line: #23473a;
+  --accent-dim: #74bca3;
+  --glow:       rgba(72,214,168,.16);
+  --green:      #48d6a8;
+  --red:        #e8737a;
+  --warn:       #e8b44a;
+  --warn-soft:  #2a2110;
+  --warn-line:  #5c4520;
+  --border:     #33454f;
+  --border2:    #415663;
+  --on-accent:  #0e1418;
 
-  font-family: system-ui, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  /* 派生色（テーマ・アクセントから自動計算するため個別の上書き不要） */
+  --accent-h:   color-mix(in srgb, var(--accent) 75%, white);
+  --accent2:    color-mix(in srgb, var(--accent) 88%, black);
+  --key-bg:     var(--bg3);
+  --key-hover:  color-mix(in srgb, var(--bg3) 88%, var(--text));
+  --key-sel:    var(--accent);
+  --key-sel-fg: var(--on-accent);
+
+  --font-body: 'Noto Sans JP', system-ui, 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  --font-heading: 'Space Grotesk', 'Noto Sans JP', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+
+  font-family: var(--font-body);
   font-size: 14px;
   color: var(--text);
   background: var(--bg);
   margin: 0;
 }
 
-/* ===== ライトテーマ ===== */
+@keyframes kb-pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes kb-spin  { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes kb-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+
+/* ===== ライトテーマ（ミント） ===== */
 :root[data-theme="light"] {
-  --bg:         #fefdfa;
+  --bg:         #edf1ef;
   --bg2:        #ffffff;
-  --bg3:        #faf6ed;
-  --text:       #3c362c;
-  --text-dim:   #a2977f;
-  --accent:     #f28a30;
-  --accent-h:   #e37b1f;
-  --accent2:    #f4b73f;
-  --green:      #3fb46a;
-  --red:        #e35050;
-  --border:     #eee3cf;
-  --key-bg:     #fbf7ee;
-  --key-hover:  #f6ecd9;
-  --key-sel:    #f28a30;
-  --key-sel-fg: #ffffff;
+  --bg3:        #f5f8f6;
+  --text:       #17211e;
+  --text-dim:   #586866;
+  --accent:     #0e8f6c;
+  --accent-soft: #dcf2ea;
+  --accent-line: #9ad3c0;
+  --accent-dim: #4e9b84;
+  --glow:       rgba(14,143,108,.14);
+  --green:      #0e8f6c;
+  --red:        #c94a4f;
+  --warn:       #8a5a06;
+  --warn-soft:  #fbf1dc;
+  --warn-line:  #dfbe7c;
+  --border:     #dce4e1;
+  --border2:    #c6d2ce;
+  --on-accent:  #ffffff;
 }
+
+/* ===== アクセントカラー：amber（ダーク） ===== */
+:root[data-accent="amber"] {
+  --bg:         #15110c;
+  --bg2:        #241d15;
+  --bg3:        #2a2219;
+  --text:       #e8e0d2;
+  --text-dim:   #b0a08a;
+  --accent:     #e8b44a;
+  --accent-soft: #33270f;
+  --accent-line: #5c4520;
+  --accent-dim: #c2a066;
+  --glow:       rgba(232,180,74,.16);
+  --warn:       #e8b44a;
+  --warn-soft:  #2e2410;
+  --warn-line:  #61481f;
+  --border:     #453829;
+  --border2:    #5a4a37;
+  --on-accent:  #15110c;
+}
+
+/* ===== アクセントカラー：violet（ダーク） ===== */
+:root[data-accent="violet"] {
+  --bg:         #110f19;
+  --bg2:        #221f33;
+  --bg3:        #282442;
+  --text:       #dcd8ea;
+  --text-dim:   #9e97b4;
+  --accent:     #a78bfa;
+  --accent-soft: #241e3d;
+  --accent-line: #3e3566;
+  --accent-dim: #a196d0;
+  --glow:       rgba(167,139,250,.18);
+  --warn:       #e8b44a;
+  --warn-soft:  #2a2312;
+  --warn-line:  #5a4722;
+  --border:     #413a5c;
+  --border2:    #524a73;
+  --on-accent:  #110f19;
+}
+
+/* ===== アクセントカラー：amber（ライト） ===== */
+:root[data-theme="light"][data-accent="amber"] {
+  --bg:         #f4f0e8;
+  --bg2:        #fffdf8;
+  --bg3:        #faf6ee;
+  --text:       #241d14;
+  --text-dim:   #6e6151;
+  --accent:     #b4770a;
+  --accent-soft: #faebcf;
+  --accent-line: #dfbe7c;
+  --accent-dim: #a98536;
+  --glow:       rgba(180,119,10,.14);
+  --warn:       #8a5a06;
+  --warn-soft:  #f9eed6;
+  --warn-line:  #dcbb79;
+  --border:     #e6dcc9;
+  --border2:    #d4c8b1;
+  --on-accent:  #fffdf8;
+}
+
+/* ===== アクセントカラー：violet（ライト） ===== */
+:root[data-theme="light"][data-accent="violet"] {
+  --bg:         #f0eef7;
+  --bg2:        #ffffff;
+  --bg3:        #f7f5fc;
+  --text:       #1b1727;
+  --text-dim:   #666080;
+  --accent:     #6d48d6;
+  --accent-soft: #e8e2fb;
+  --accent-line: #bba8f0;
+  --accent-dim: #7d68c0;
+  --glow:       rgba(109,72,214,.14);
+  --warn:       #84540a;
+  --warn-soft:  #f7eeda;
+  --warn-line:  #dbb97c;
+  --border:     #e1dcee;
+  --border2:    #ccc5e0;
+  --on-accent:  #ffffff;
+}
+
+/* ===== クリスマステーマ（ダーク）（2026-11-19〜） =====
+   本人と Claude Design で詰めた「A 森の緑」。もみの緑の背景に赤のアクセント。
+   エラー色(--red)がアクセントの赤と紛らわしくならないよう、少しピンク寄りにずらしている */
+:root[data-accent="xmas"] {
+  --bg:         #0d1c15;
+  --bg2:        #14281e;
+  --bg3:        #1a3427;
+  --text:       #e6ece6;
+  --text-dim:   #98b3a2;
+  --accent:     #e0525c;
+  --accent-soft: #3a1a1e;
+  --accent-line: #7a2f36;
+  --accent-dim: #d08389;
+  --glow:       rgba(224,82,92,.2);
+  --green:      #4fc27e;
+  --red:        #ff7a9c;
+  --warn:       #e6c27a;
+  --warn-soft:  #2e2812;
+  --warn-line:  #5f4f22;
+  --border:     #2a4a39;
+  --border2:    #335a45;
+  --on-accent:  #ffffff;
+  /* ヘッダー */
+  --xmas-header: #17402c;
+  --xmas-header-line: #2b6a4a;
+  --xmas-header-line-w: 1px;
+  /* LEDの色（赤・金・緑・青・銀・桃）と、塗った時の文字色 */
+  --led-1: #e0525c; --led-1-on: #ffffff;
+  --led-2: #e6c27a; --led-2-on: #2a1f08;
+  --led-3: #4fc27e; --led-3-on: #06210f;
+  --led-4: #5aa9e6; --led-4-on: #061a2b;
+  --led-5: #cfd8dc; --led-5-on: #1b2328;
+  --led-6: #e58fb4; --led-6-on: #2b0b19;
+  --led-glow: .55;
+}
+
+/* ===== クリスマステーマ（ライト） =====
+   「B 雪の白」。ほんのり緑みのある白に深い赤。ヘッダーは白で、下の縁にだけもみの緑の線 */
+:root[data-theme="light"][data-accent="xmas"] {
+  --bg:         #e8eeea;
+  --bg2:        #fbfcfb;
+  --bg3:        #f5f8f6;
+  --text:       #1c2a21;
+  --text-dim:   #56685c;
+  --accent:     #c62f3c;
+  --accent-soft: #f6e1e3;
+  --accent-line: #e2a5ab;
+  --accent-dim: #a8545b;
+  --glow:       rgba(198,47,60,.16);
+  --green:      #2f8a55;
+  --red:        #c2306a;
+  --warn:       #8a6406;
+  --warn-soft:  #f9f0d6;
+  --warn-line:  #dcc27c;
+  --border:     #d3ddd6;
+  --border2:    #c3d0c7;
+  --on-accent:  #ffffff;
+  --xmas-header: #f8faf8;
+  --xmas-header-line: #1f5a3c;
+  --xmas-header-line-w: 3px;
+  --led-1: #c62f3c; --led-1-on: #ffffff;
+  --led-2: #c99a3a; --led-2-on: #ffffff;
+  --led-3: #2f8a55; --led-3-on: #ffffff;
+  --led-4: #3a7cc4; --led-4-on: #ffffff;
+  --led-5: #8a9aa6; --led-5-on: #ffffff;
+  --led-6: #c45d8b; --led-6-on: #ffffff;
+  --led-glow: .45;
+}
+
+/* ===== アクセントカラー選択（ヘッダー） ===== */
+.accent-picker {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+}
+.accent-picker__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.accent-picker__dot--active { border-color: var(--text); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body { background: var(--bg); }
+body { background: var(--bg); overflow-x: hidden; }
 
+/* 【2026-09-17】16:9のレターボックス化はやめ、ウィンドウ全体に広がるようにした
+   （本人の判断で撤回）。ウィンドウが広くなった分は左右の余白にせず、
+   キーマップパネル（.keyboard-layout、拡大表示に対応済み）とキー設定パネルの
+   キー一覧（.modal-panel__grid--compact、列数が可変になるよう修正済み）の
+   表示を増やすことで活かす。 */
 #root {
-  min-height: 100svh;
+  height: 100svh;
+  /* 100vwは縦スクロールバーの分だけ実際の表示幅より広くなることがあり、
+     結果としてウィンドウ幅をわずかに超えてはみ出す原因になっていた。
+     100%（＝bodyの実際の幅）に変更して確実にウィンドウ内に収める。 */
+  width: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 /* ===== アプリ全体 ===== */
+/* ブラウザ全体（ページ）としてはスクロールさせず、常に1画面に収める。
+   はみ出す内容は .app-main の内部だけがスクロールする。 */
 .app {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
 }
 
 /* ===== トースト通知 ===== */
@@ -86,6 +294,7 @@ body { background: var(--bg); }
 
 /* ===== ヘッダー ===== */
 .app-header {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -93,6 +302,13 @@ body { background: var(--bg); }
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
+  background-image: radial-gradient(120% 180% at 88% -30%, var(--glow), transparent 60%);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .app-logo {
@@ -102,10 +318,35 @@ body { background: var(--bg); }
   flex-shrink: 0;
 }
 
+.app-brand__sub {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.app-brand__cursor {
+  width: 6px;
+  height: 11px;
+  background: var(--accent);
+  animation: kb-pulse 1.3s steps(1,end) infinite;
+}
+
 .theme-toggle {
   font-size: 12px;
   padding: 4px 12px;
   margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 表示言語の切り替えボタン（2026-11-12〜）。テーマ切替の隣に同じ大きさで置く */
+.lang-toggle {
+  font-size: 12px;
+  padding: 4px 10px;
   flex-shrink: 0;
 }
 
@@ -116,13 +357,69 @@ body { background: var(--bg); }
   flex-wrap: wrap;
 }
 
+/* ===== インポートメニュー ===== */
+.import-menu-wrap { position: relative; display: inline-block; }
+.import-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 50;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.import-menu__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  white-space: normal;
+}
+.import-menu__item:hover:not(:disabled) { background: var(--bg3); }
+.import-menu__item:disabled { opacity: 0.4; cursor: not-allowed; }
+.import-menu__desc { font-size: 11px; color: var(--text-dim); white-space: normal; }
+
 /* ===== ステータスバッジ ===== */
 .status {
   font-size: 13px;
   padding: 4px 10px;
   border-radius: 999px;
 }
-.status--connected { color: var(--green); }
+.status--connected {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+.status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+  animation: kb-pulse 2.2s ease-in-out infinite;
+}
 .status--error     { color: var(--red); }
 
 /* ===== ボタン ===== */
@@ -138,11 +435,24 @@ body { background: var(--bg); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn--primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: var(--key-sel-fg);
-  border-color: transparent;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  border-radius: 10px;
 }
-.btn--primary:hover:not(:disabled) { filter: brightness(1.12); }
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 30%;
+  background: linear-gradient(90deg, transparent, var(--glow), transparent);
+  animation: kb-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn--primary:hover:not(:disabled) { box-shadow: 0 0 18px var(--glow); }
 
 .btn--ghost {
   background: transparent;
@@ -152,21 +462,29 @@ body { background: var(--bg); }
 
 .btn--small { padding: 4px 10px; font-size: 12px; }
 
-/* ===== メイン ===== */
-.app-main {
-  flex: 1;
-  padding: 24px;
-  overflow-x: auto;
+.connection-bar .btn:not(.btn--primary) {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border-color: var(--border2);
+}
+.connection-bar .btn:not(.btn--primary):hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.app-footer {
-  padding: 10px 24px;
-  font-size: 11px;
-  color: var(--text-dim);
-  border-top: 1px solid var(--border);
-  text-align: center;
+/* ===== メイン ===== */
+/* ページ全体はスクロールさせず、ここだけが縦方向にスクロールする唯一の領域 */
+.app-main {
+  flex: 1;
+  min-height: 0;
+  padding: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
-.app-footer__warn { color: var(--accent); }
+
+.app-footer__warn { color: var(--warn); }
 
 /* ===== 接続前プレースホルダー ===== */
 .placeholder {
@@ -183,30 +501,37 @@ body { background: var(--bg); }
 /* ===== タブ ===== */
 .tabs {
   display: flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0;
 }
 
 .tab {
-  padding: 8px 20px;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
+  padding: 9px 17px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
   cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 500;
   font-size: 14px;
   color: var(--text-dim);
-  margin-bottom: -1px;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
-.tab:hover { color: var(--text); }
+.tab:hover { color: var(--text); border-color: var(--accent); }
 .tab--active {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
+.tab:disabled { opacity: .45; cursor: not-allowed; }
+.tab:disabled:hover { color: var(--text-dim); border-color: var(--border); }
+/* .tab:disabledと見た目は同じだが、実際のdisabled属性は付けない（クリックイベントを
+   拾ってガイドのトースト表示に使いたいため）。 */
+.tab--disabled { opacity: .45; cursor: not-allowed; }
+.tab--disabled:hover { color: var(--text-dim); border-color: var(--border); }
 
-/* ===== レイヤーセレクター ===== */
+/* ===== レイヤーセレクター（旧・他画面の縦長ボタン用に残置） ===== */
 .layer-selector {
   display: flex;
   flex-wrap: wrap;
@@ -214,11 +539,109 @@ body { background: var(--bg); }
   gap: 8px;
   margin-bottom: 20px;
 }
+
+/* ===== レイヤータブ（キーマップタブ上部・コンパクトなピル型） ===== */
+.layer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.layer-tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.layer-tab {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+}
+/* レイヤー・ジェスチャーの名前の入力欄（2026-11-04〜） */
+.layer-toolbar__name { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+.name-input { width: 10em; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--key-bg); color: var(--text); font-size: 13px; }
+.name-input:focus { outline: 2px solid var(--accent); }
+.name-input--long { border-color: var(--red); }
+.layer-tab:hover { border-color: var(--accent); }
+.layer-tab--active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.layer-tab--dragging { opacity: 0.45; }
+.layer-tab__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+/* このレイヤーに何らかの連動機能（オートマウス/スクロール/ジェスチャー/精密モード/LED連動）が
+   割り当てられていることを示す小さなバッジ。詳細はtitle属性のツールチップと下の連動機能表示で確認できる */
+.layer-toolbar__aml {
+  /* オートマウスのレイヤーに出す文字（ONボタンと同じ色） */
+  font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; color: var(--accent); white-space: nowrap;
+}
+.ball-toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ball-toggle__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.ball-toggle__group {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+.ball-toggle__btn {
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+}
+.ball-toggle__btn:hover { border-color: var(--accent); }
+.ball-toggle__btn--active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+/* キーボードから自動で読み取った時は押せない（選ばれていない方は薄く表示） */
+.ball-toggle__btn:disabled { cursor: default; }
+.ball-toggle__btn:disabled:not(.ball-toggle__btn--active) { opacity: 0.4; }
+.ball-toggle__btn:disabled:hover:not(.ball-toggle__btn--active) { border-color: transparent; }
 .btn--layer {
   background: var(--bg2);
   color: var(--text-dim);
   border-color: var(--border);
   min-width: 80px;
+  white-space: nowrap;
 }
 .btn--layer:hover { color: var(--text); background: var(--bg3); }
 .btn--layer-active {
@@ -230,7 +653,7 @@ body { background: var(--bg); }
 /* ===== キーボードレイアウト ===== */
 .layout-scroll {
   overflow-x: auto;
-  padding: 28px 0;
+  padding: 44px 0;
   display: flex;
   justify-content: center;
 }
@@ -265,7 +688,6 @@ body { background: var(--bg); }
   color: var(--text-dim);
   padding: 4px 2px 0;
 }
-
 .keyboard-layout {
   display: block;
   flex-shrink: 0;
@@ -280,7 +702,10 @@ body { background: var(--bg); }
 
 /* キー説明バー（ホバー時に何ができるか表示） */
 .key-desc-bar {
-  min-height: 38px;
+  /* 高さは2行分で固定（長い説明はKeyboardLayout.tsxで文字を小さくして収める） */
+  height: 54px;
+  overflow: hidden;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -291,7 +716,7 @@ body { background: var(--bg); }
   border-radius: 8px;
   font-size: 13px;
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.45;
   max-width: 560px;
   transition: color 0.1s;
 }
@@ -310,6 +735,8 @@ body { background: var(--bg); }
   transition: background 0.1s, border-color 0.1s, transform 0.08s, box-shadow 0.1s;
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  /* Remapと同じ配置で傾いている親指キーは、--key-rotで角度を受け取る（Key.tsx） */
+  transform: rotate(var(--key-rot, 0deg));
 }
 
 .key:hover {
@@ -341,7 +768,7 @@ body { background: var(--bg); }
 .key--dragover {
   background: color-mix(in srgb, var(--accent) 30%, var(--key-bg)) !important;
   border-color: var(--accent) !important;
-  transform: scale(1.06);
+  transform: rotate(var(--key-rot, 0deg)) scale(1.06);
 }
 
 .key__label {
@@ -426,15 +853,15 @@ body { background: var(--bg); }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 6px 4px;
+  gap: 3px;
+  padding: 8px 5px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
   text-align: center;
   transition: background 0.1s, border-color 0.1s;
-  min-height: 52px;
+  min-height: 54px;
   overflow: hidden;
 }
 .picker-key:hover {
@@ -447,6 +874,13 @@ body { background: var(--bg); }
 }
 .picker-key--current .picker-key__char,
 .picker-key--current .picker-key__name { color: var(--key-sel-fg); }
+
+/* 検索中に矢印キー・Enterで選べる候補の枠（2026-11-12）。
+   今のキー（塗りつぶし）と区別できるよう、太い枠線だけで示す */
+.picker-key--cursor {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
 
 .picker-key__char {
   font-size: 13px;
@@ -536,10 +970,176 @@ body { background: var(--bg); }
   white-space: nowrap;
 }
 
+/* 加速度スライダーとDPIカーブを1つのブロックとして表示するための領域。
+   .trackball-barはflex-wrapする横並びバーなので、ここは独立した行として
+   全幅を占めるようflex-basis:100%にする。 */
+.trackball-bar__dpicurve {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
 .slider {
   flex: 1;
   accent-color: var(--accent);
   min-width: 80px;
+}
+
+/* ===== LED設定パネル（キーマップタブ下部） ===== */
+.led-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* 「キー設定」パネルの見出し（.key-config-panel__title）と文字サイズを揃える */
+.led-panel__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+/* エフェクト選択と、その左隣（レイヤー選択タブなど）を並べる行 */
+.led-panel__toprow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* 内容に応じた自然な幅にとどめ、行いっぱいに間延びさせない */
+.led-panel__effect-select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 220px;
+}
+
+/* 「通常」／各レイヤーを切り替えて、同じLED設定UIで編集対象を変える */
+.led-panel__targets {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.led-panel__target {
+  position: relative;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+}
+.led-panel__target:hover { border-color: var(--accent); }
+.led-panel__target--active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+/* このレイヤーに専用の光り方が設定済み（enabled）であることを示す小さな印 */
+.led-panel__target--on::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* タブ形式は幅が広い時用（.led-panel__targetsはflex-shrink:0のため折り返さず
+   横にはみ出してしまう）。狭い時（1カラム表示と同じ980px基準）はドロップダウンに
+   切り替える（本人要望）。 */
+.led-panel__target-select {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--text);
+}
+@media (max-width: 980px) {
+  .led-panel__targets { display: none; }
+  .led-panel__target-select { display: block; }
+}
+.led-panel__bar {
+  position: relative;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid var(--border2);
+  overflow: hidden;
+}
+.led-panel__bar-fill {
+  position: absolute;
+  inset: 0;
+}
+/* LED設定の色相バー：クリック・ドラッグで色相を変えられる時（2026-11-19） */
+.led-panel__bar--editable { cursor: pointer; touch-action: none; user-select: none; }
+.led-panel__bar--editable .led-panel__marker { pointer-events: none; }
+.led-panel__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255,255,255,.7);
+}
+.led-panel__sliders {
+  display: grid;
+  /* 4個を1行に詰め込むとスライダー自体が短くなるため、2列固定にして
+     1本あたりの長さを確保する（ラベル・値の幅を切り詰めた分もスライダーに回す） */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+/* LED設定パネル：縦に余裕ができたので各設定の間を広めに取る（2026-10-27） */
+.led-settings { gap: 14px; }
+.led-settings__body { display: flex; flex-direction: column; gap: 12px; }
+.led-settings__body .led-panel__sliders { gap: 22px 44px; padding-top: 16px; }
+/* 色相などの各パラメータ：名前・スライダー・数値の間を広げて詰まって見えないようにする */
+.led-settings .led-panel__slider { gap: 16px; }
+.led-settings .led-panel__slider-label { flex-basis: 40px; font-size: 12px; }
+.led-settings .led-panel__slider-value { width: 38px; font-size: 12px; }
+.led-settings .led-panel__toprow { flex-wrap: nowrap; }
+/* .settings-desc（後ろで定義）の下余白が残ると上にずれるため、詳細度を上げて打ち消し、選択欄の中心に揃える */
+.led-settings .led-settings__note { margin: 0; line-height: 1.2; white-space: nowrap; }
+/* オフ中にレイヤー0の光り方を見せている時は、操作できないのでグレーにする */
+.led-settings__body--preview .led-panel__bar,
+.led-settings__body--preview .led-panel__sliders { opacity: .45; }
+.led-panel__slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.led-panel__slider-label {
+  flex: 0 0 32px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.led-panel__slider-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  width: 34px;
+  flex: 0 0 auto;
+  text-align: right;
+  font-feature-settings: 'tnum';
+  color: var(--accent);
+}
+.led-effect-selector {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 /* ===== キーマップビュー ===== */
@@ -549,13 +1149,129 @@ body { background: var(--bg); }
   gap: 16px;
 }
 
-/* ===== ファームウェア書き込み ===== */
-.firmware-flasher {
-  max-width: 560px;
+/* ===== キーマップタブ: キーボード配列｜キー設定パネル の2カラム ===== */
+/* align-itemsはstretchにしない。stretchだと右側（キー設定パネル）の背の高いコンテンツに
+   合わせて左側の列まで一緒に引き伸ばされてしまい、JS側で左側の実測高さを右側に反映する
+   処理（App.tsxのkeymapLeftHeight）が自己参照的に無効化されてしまうため。 */
+.keymap-grid {
+  display: grid;
+  /* 右側（キー設定パネル）も400px床から余白に応じて広がるようにする（3:1で配分。
+     以前は4:1だったが、左側のキー配列拡大の上限を引き上げたのに合わせて右側にも
+     もう少し余白を回すようにした）。広がった分は.modal-panel__grid--compactの
+     列数が増える形で活きる。 */
+  grid-template-columns: minmax(0, 3fr) minmax(400px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .keymap-grid { grid-template-columns: 1fr; }
+}
+
+/* レイアウト用の外枠（自身は装飾なし）。中に「キー配列カード」と「LEDカード」を縦に並べる */
+.keymap-left-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 10px;
 }
+
+.keymap-keyboard-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg2);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keymap-right-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* キー配列カードとは別の1枚のカードとして表示（.keymap-keyboard-card等と同格） */
+.keymap-led-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+/* 1カラムに畳んだ時、表示順を「キー配列→キー設定パネル→LED設定」にする
+   （本人要望）。.keymap-left-panelはキー配列とLED設定をまとめる箱だが、
+   display:contentsで自分自身の箱をなくし、中の子要素を.keymap-grid直下の
+   アイテムとして扱わせることで、そちらのorderで間にkeymap-right-panelを
+   割り込ませられるようにする。
+   【注意】この節は上の.keymap-left-panel等の基本スタイル定義より後ろに
+   置くこと。同じセレクタ・同じ詳細度の場合、メディアクエリの条件が
+   成立していてもCSSソース順で後にある宣言が勝つため、先に置くと
+   display:flexなど基本スタイル側に上書きされて無効化されてしまう
+   （実際にそれで一度効かなくなった）。 */
+@media (max-width: 980px) {
+  .keymap-left-panel { display: contents; }
+  .keymap-keyboard-card { order: 1; }
+  .keymap-right-panel { order: 2; }
+  .keymap-led-panel { order: 3; }
+  /* keymapLeftHeightによる高さ強制（JS側は1カラム化を考慮していない固定値）は
+     1カラム表示では不要かつ邪魔なので、この幅では常に自然な高さに戻す */
+  .keymap-right-panel { height: auto !important; max-height: none !important; }
+}
+
+/* LED設定・キー設定の両方の下に詰めて表示するバージョン表示（元はページ全体の
+   フッターだった）。keymap-view側のgap(16px)を打ち消して間隔を詰める */
+.keymap-version {
+  margin-top: -10px;
+  padding: 0 2px;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ===== キー設定パネル（右側常時表示・モーダル版と共通の中身） ===== */
+.key-config-panel { display: flex; flex-direction: column; height: 100%; }
+.key-config-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.key-config-panel__title { font-family: var(--font-heading); font-weight: 700; font-size: 15px; color: var(--text); }
+.key-config-panel__current { font-size: 11.5px; color: var(--text-dim); }
+.key-config-panel__code { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); }
+.key-config-panel__pos { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+/* 縦スクロールはキー一覧(.modal-panel__grid)だけに閉じ込め、ヘッダー・タブ・修飾キー行・
+   カテゴリ/検索行は常に表示したままにする。本文自体はスクロールさせず、中の
+   キー一覧グリッドだけをflex:1+overflow-yで伸縮させる。
+   共通の.modal-body（flex:1;overflow-y:auto）はファイル後方で定義されており、詳細度が
+   同じ単一クラスだと読み込み順で.modal-bodyが勝ってしまうため、詳細度を上げて上書きする */
+.modal-body.key-config-panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.key-config-panel__empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* ===== ファームウェア書き込み ===== */
+/* （2026-10-06〜 ファームウェアタブはタブ表示。.fw-panel 以降を参照） */
 
 .flash-step {
   display: flex;
@@ -761,10 +1477,6 @@ body { background: var(--bg); }
   flex-direction: column;
   gap: 14px;
 }
-.builder-panel__desc {
-  font-size: 12px;
-  color: var(--text-dim);
-}
 .builder-panel__set { align-self: flex-start; }
 
 .builder-section {
@@ -778,13 +1490,42 @@ body { background: var(--bg); }
   color: var(--text-dim);
 }
 
+/* 右側常時表示パネル内のホールドタブ: 「通常」タブと同じく、見出しやホールド設定は
+   常に表示したまま、タップキー一覧だけが残りの縦幅いっぱいに広がってその中で
+   スクロールするようにする（パネル全体がスクロールする形だと窮屈に見えるため） */
+.key-config-panel__body .builder-panel {
+  flex: 1;
+  min-height: 0;
+}
+.key-config-panel__body .builder-section--grow {
+  flex: 1;
+  min-height: 0;
+}
+.key-config-panel__body .builder-section--grow .tap-picker {
+  flex: 1;
+  min-height: 0;
+}
+.key-config-panel__body .builder-section--grow .tap-picker__grid {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  align-content: start;
+}
+
 .builder-mod-buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+}
+.builder-mod-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 4px;
 }
 .builder-layer-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -797,6 +1538,12 @@ body { background: var(--bg); }
 }
 .builder-preview strong {
   color: var(--text);
+}
+.builder-preview__hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-dim);
 }
 
 /* ===== 旧 mt-builder (後方互換) ===== */
@@ -951,6 +1698,7 @@ body { background: var(--bg); }
   padding: 16px 20px;
 }
 .settings-card h2 {
+  font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
   color: var(--text);
@@ -958,13 +1706,19 @@ body { background: var(--bg); }
 }
 
 /* ===== ご意見・要望タブ ===== */
+/* 2026-10-06〜: 2つのカードを横に並べて画面の幅いっぱいを使う（以前は幅640pxの縦1列を中央寄せ）。
+   狭い画面では縦1列に戻る。 */
 .feedback-tab {
-  max-width: 640px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: stretch;
   padding: 4px 0;
+}
+.feedback-tab > .feedback-intro,
+.feedback-tab > .feedback-note { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .feedback-tab { grid-template-columns: minmax(0, 1fr); }
 }
 
 .feedback-intro {
@@ -1026,7 +1780,7 @@ body { background: var(--bg); }
 .feedback-card__btn {
   align-self: flex-start;
   text-decoration: none;
-  margin-top: 4px;
+  margin-top: auto;
 }
 
 .feedback-note {
@@ -1057,6 +1811,7 @@ body { background: var(--bg); }
 .collapsible-card__header:hover { background: var(--bg3); }
 
 .collapsible-card__title {
+  font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
   color: var(--text);
@@ -1190,9 +1945,7 @@ body { background: var(--bg); }
 
 /* ===== 詳細設定タブ ===== */
 .settings-tab {
-  padding: 20px;
-  max-width: 640px;
-  margin: 0 auto;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1294,6 +2047,84 @@ body { background: var(--bg); }
   border-color: var(--accent);
 }
 .toggle-btn:disabled { cursor: not-allowed; }
+
+/* ===== DPIカーブ（トーンカーブ風エディタ） ===== */
+.dpi-curve {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dpi-curve__graph {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.dpi-curve__svg {
+  width: 100%;
+  height: 220px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.dpi-curve__grid {
+  stroke: var(--border);
+  stroke-width: 0.4;
+}
+
+.dpi-curve__diagonal {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+}
+
+.dpi-curve__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.dpi-curve__point {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 0.6;
+  cursor: grab;
+}
+.dpi-curve__point--active { fill: var(--accent-h); cursor: grabbing; }
+.dpi-curve__point--preview { fill: var(--text-dim); cursor: default; }
+
+.dpi-curve__axis-y {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 4px 0;
+}
+
+.dpi-curve__axis-x {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 0 2px;
+}
+
+.dpi-curve__values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 0 2px;
+}
+.dpi-curve__value--active { color: var(--accent); }
 
 /* ===== LED診断パネル ===== */
 .led-test-panel {
@@ -1487,82 +2318,39 @@ body { background: var(--bg); }
   color: var(--text-dim);
 }
 
-/* ===== キーパレット（ドラッグ&ドロップ用） ===== */
-.key-palette {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.key-palette__header {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s;
-}
-.key-palette__header:hover { background: var(--bg3); }
-
-.key-palette__title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-}
-.key-palette__title .settings-unit {
-  font-size: 11px;
-  font-weight: 400;
-  margin-left: 8px;
-}
-
-.key-palette__body {
-  padding: 0 16px 16px;
-}
-
-.key-palette__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 4px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding: 2px;
-}
-.key-palette__grid .picker-key {
-  cursor: grab;
-}
-.key-palette__grid .picker-key:active {
-  cursor: grabbing;
-}
-
 /* ===== 修飾キー付加バー（通常パネル） ===== */
 .mod-bar {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 6px;
-  flex-wrap: wrap;
   padding: 8px 10px;
   margin-bottom: 10px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 8px;
 }
-.mod-bar__label {
-  font-size: 12px;
-  color: var(--text-dim);
+.mod-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* 修飾キー4種＋「右側」を必ず横一列に収める（パネル幅に応じて等分） */
+.mod-bar__row .btn--layer {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 4px;
+  font-size: 11px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mod-bar__hint {
   font-size: 11px;
   color: var(--accent);
-  margin-left: 4px;
 }
 .mod-bar__hint strong { color: var(--text); }
+/* 選んでいるキーに修飾キーを付けられない時の案内（2026-11-12） */
+.mod-bar__hint--dim { color: var(--text-dim); }
 
 /* 修飾と組み合わせ不可なキーを薄く */
 .picker-key--dim {
@@ -1572,12 +2360,14 @@ body { background: var(--bg); }
 /* ホールド時の動作カテゴリタブ */
 .hold-kind-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 8px;
 }
 .hold-kind-tabs .tab {
   padding: 4px 14px;
   font-size: 12px;
+  white-space: nowrap;
 }
 
 /* 16進数入力 */
@@ -1650,12 +2440,48 @@ body { background: var(--bg); }
 .modal-type-tabs {
   display: flex;
   gap: 4px;
-  padding: 10px 14px 0;
+  /* 下端の余白が0だとタブ（丸ピル形状）のボーダーと下の罫線がほぼ密着して見えるため、
+     上と同じ幅の余白を入れて罫線の位置に自然な間隔を持たせる */
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border);
 }
 .modal-type-tabs .tab {
   padding: 6px 16px;
   font-size: 13px;
+}
+/* キー未選択のままホールド/カスタムタブをクリックした時の案内（タブのすぐ下に表示） */
+/* キー未選択のままホールド/カスタムタブを押した時の案内。画面下部の共通トーストだと
+   目に入りにくい・遠いとの指摘（本人・2026-09-18）があったため、キー設定パネルの
+   右隣に浮かせて表示する。position:fixedなのでoverflow-x:hiddenな親要素にクリップ
+   されない。パネルはページの一番右の列でその外側の余白（.app-mainのpadding）しか
+   無いことが多いため、横位置はページ右端基準の固定値にし（パネルのすぐ右〜右上に
+   軽く重なる形になるが、右端基準にしないと画面外に出て見えなくなってしまう）、
+   縦位置だけJS側で測ったパネルの実座標（上端）に合わせている。 */
+.key-config-panel__side-hint {
+  position: fixed;
+  right: 24px;
+  max-width: 240px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: rgba(122,162,247,0.92);
+  color: #fff;
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  pointer-events: none;
+  animation: side-hint-in 0.15s ease;
+}
+
+/* toast-in（画面下部トースト用）をそのまま使い回していたところ、あちらは
+   left:50%と対になるtranslateX(-50%)を前提にしたアニメーションだったため、
+   right基準で配置しているこちらに適用すると、アニメーション終了と同時に
+   transformが元に戻り「表示直後に右へ飛ぶ」ような見た目になっていた
+   （本人指摘・2026-09-18）。横方向には動かさない専用のアニメーションに分離する。 */
+@keyframes side-hint-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .modal-body {
@@ -1723,6 +2549,74 @@ body { background: var(--bg); }
   max-height: 380px;
   overflow-y: auto;
   padding: 2px;
+}
+/* 右側常時表示パネル内では、キー一覧グリッドだけが縦スクロールする対象になる。
+   固定のmax-heightをやめ、残りの縦幅いっぱいに広がってその中でスクロールさせる */
+.key-config-panel__body .modal-panel__grid {
+  max-height: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ===== キー一覧（コンパクト版・右側常時表示パネル用） ===== */
+/* カテゴリはドロップダウン、検索バーはその右隣、キーは5列固定表示（モックアップ準拠） */
+.key-picker-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.key-picker-toolbar__select {
+  flex: 0 0 40%;
+  min-width: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text);
+}
+.key-picker-toolbar__select:focus { outline: none; border-color: var(--accent); }
+.key-picker-toolbar__search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+}
+.key-picker-toolbar__chevron {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.key-picker-toolbar__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text);
+}
+.modal-panel__grid--compact {
+  /* 固定6列ではなく、パネル幅に応じて列数が自動的に増減するようにする
+     （ウィンドウが広い時にキー設定パネルも広がるので、その分キーがより
+     多く並んで見えるようにするため） */
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  grid-auto-rows: minmax(54px, auto);
+  gap: 6px;
+  max-height: none;
+  /* 行数が少ない（例: 3キーしかない「特殊」カテゴリ）場合でも、余った縦スペースを
+     行自体が埋めて伸びてしまわないようにする（align-contentの初期値がstretchのため） */
+  align-content: start;
 }
 
 .picker-empty {
@@ -1849,6 +2743,9 @@ body { background: var(--bg); }
 }
 .guide-arrow--below { border-left: 1px solid var(--accent); border-top: 1px solid var(--accent); }
 .guide-arrow--above { border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+/* 吹き出しが対象の右にある時（矢印は左向き）／左にある時（矢印は右向き） */
+.guide-arrow--right { border-left: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.guide-arrow--left  { border-right: 1px solid var(--accent); border-top: 1px solid var(--accent); }
 
 /* 対象要素の強調枠 */
 .guide-highlight {
@@ -2195,23 +3092,20 @@ body { background: var(--bg); }
   min-width: 16px;
   text-align: right;
 }
-.mstep-key-select {
-  padding: 3px 6px;
+.mstep-key-btn {
+  padding: 4px 10px;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 4px;
-  color: var(--text);
-  font-size: 12px;
-  flex: 1;
-}
-.mstep-key-select:focus { outline: none; border-color: var(--accent); }
-.mstep-key-label {
+  color: var(--accent);
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
-  min-width: 28px;
+  flex: 1;
   text-align: center;
+  cursor: pointer;
+  white-space: pre-line;
 }
+.mstep-key-btn:hover { border-color: var(--accent); }
 .mstep-hold-btn {
   flex-shrink: 0;
   padding: 3px 8px;
@@ -2308,3 +3202,865 @@ body { background: var(--bg); }
 }
 .btn--layer[draggable="true"] { cursor: grab; }
 .btn--layer-dragging { opacity: 0.45; }
+
+/* ===== 設定ボード（全項目をカードで画面いっぱいに並べる。SettingsBoard.tsx） ===== */
+/* 2026-10-06: トラックボール設定・マクロ拡張・詳細設定を「左に項目一覧・右に詳細」から
+   「全項目をカードで並べる」形に変更。13〜14インチのノートPC（およそ1440×800）で
+   スクロールせずに収まることが目標。画面が十分大きい時（下の@media）だけ、
+   grid-template-areasで配置を固定し、カードの高さを画面の高さに合わせる。
+   （高さ760px未満で固定すると、カードの中にスクロールが出て使いにくいため）
+   それより小さい画面では配置指定を外し、カードを自然な高さで並べてページを
+   スクロールさせる（レスポンシブ）。 */
+.settings-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.board-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg2);
+}
+.board-card__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.board-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.board-card__note {
+  font-size: 11px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+.board-card__head-right { margin-left: auto; display: flex; align-items: center; }
+.board-card__head-right .toggle-btn { padding-block: 3px; }
+.board-card__tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg3);
+}
+.board-card__tab {
+  padding: 3px 9px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.board-card__tab:hover { color: var(--text); }
+.board-card__tab--active {
+  background: var(--bg2);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.board-card__body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 14px 10px;
+  /* 画面の高さに合わせた時、想定より中身が多い場合（マクロの記録中など）だけ
+     カードの中で縦にスクロールできるようにする保険 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+/* カード内では各部品の余白を詰める（元はサイドバー形式の広い詳細欄向けの余白） */
+.board-card .settings-desc { margin-bottom: 4px; line-height: 1.5; }
+.board-card .tapping-term-row { margin-top: 4px; gap: 10px; }
+.board-card .tapping-term-value { font-size: 14px; min-width: 48px; }
+.board-card .tapping-term-hints { margin-top: 1px; font-size: 10px; gap: 8px; line-height: 1.3; }
+.board-card .tapping-term-hints > span:last-child { text-align: right; }
+/* カード内では目盛りの「デフォルト: ○」（真ん中）を省き、両端だけ出す */
+.board-card .tapping-term-hints > span:nth-child(2):not(:last-child) { display: none; }
+.board-card select { max-width: 100%; }
+.board-card .setting-row { padding: 7px 0; gap: 10px; }
+.board-card .setting-row__label { font-size: 13px; }
+.board-card .gesture-grid { gap: 6px; margin: 6px 0; }
+.board-card .gesture-row { gap: 8px; }
+.board-card .gesture-dir { width: auto; min-width: 40px; font-size: 13px; }
+/* 向き（上↑・Up ↑など）と「名前」の見出しは幅をそろえ、右のキーの欄が左右にずれないようにする。
+   英語表示（Down ↓・Right →）でも収まる幅にしている（2026-11-12） */
+.gesture-grid .gesture-dir,
+.ball-panel__gesture .gesture-dir { width: 58px; min-width: 58px; flex-shrink: 0; }
+.board-card .gesture-key-btn { padding: 6px 10px; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-card .trackball-bar { border: none; background: none; padding: 0; border-radius: 0; gap: 10px 16px; }
+.board-card .trackball-bar__item { min-width: 0; flex-basis: 100%; }
+.board-card .trackball-bar__dpicurve { margin-top: 0; padding-top: 0; border-top: none; gap: 6px; }
+/* 速度カーブのグラフは画面の高さに合わせて縮める（1440×800で120px、高い画面ほど大きく） */
+.board-card .dpi-curve__svg { height: clamp(100px, calc(50vh - 280px), 220px); }
+
+/* 詳細設定のカード内（テストマトリクス・macOS設定・LED位置実測）の余白を詰める */
+.board-card .led-test-panel { gap: 8px; }
+.board-card .led-test-desc { font-size: 12px; line-height: 1.5; }
+.board-card .macos-layout-toggle { margin-bottom: 8px; }
+.board-card .macos-steps { gap: 2px; margin-bottom: 6px; }
+.board-card .macos-step { font-size: 12px; }
+.board-card .macos-command-text { padding: 6px 10px; line-height: 1.4; }
+.board-card .macos-setup-note { margin-top: 4px; line-height: 1.5; }
+.settings-guide-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* タップダンスの表（TapDanceSection.tsx） */
+.td-grid {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  gap: 6px 8px;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.td-grid__head { font-size: 11px; color: var(--text-dim); text-align: center; }
+.td-grid__label { margin-left: 0; white-space: nowrap; }
+.td-grid__key { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+
+@media (min-width: 1100px) and (min-height: 760px) {
+  /* マクロのスロット一覧と編集欄は、カードの中で折り返さず横に並べる */
+  .settings-board--fit .macro-layout { flex-wrap: nowrap; gap: 12px; }
+  .settings-board--fit .macro-slot-list { min-width: 0; width: 36%; }
+  .settings-board--fit .macro-edit-panel { min-width: 0; padding: 12px; }
+
+  /* .app-main（縦スクロール領域）の残りの高さいっぱいにボードを広げる */
+  .app-main:has(.settings-board--fit) {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-main:has(.settings-board--fit) > .tabs { flex: none; margin-bottom: 14px; }
+  .settings-tab:has(> .settings-board--fit) > .settings-notice { flex: none; padding: 8px 14px; }
+  .settings-tab:has(> .settings-board--fit) { flex: 1; min-height: 0; }
+  .settings-board--fit {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: var(--board-cols);
+    grid-template-rows: var(--board-rows);
+    grid-template-areas: var(--board-areas);
+    align-items: stretch;
+  }
+  .settings-board--fit > .board-card { grid-area: var(--area); }
+}
+
+/* ボール動作カード（横長）: 左に CPI・加速度・スクロール方向・反転、右に速度カーブ。
+   1画面に収める配置の時だけ（縦並びの小さい画面では元の縦1列のまま） */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-card--ball .trackball-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .board-card--ball .trackball-bar__title { display: none; }
+  .board-card--ball .trackball-bar > :not(.trackball-bar__dpicurve) { grid-column: 1; }
+  .board-card--ball .trackball-bar__dpicurve { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+}
+
+/* ジェスチャーカード: モード切替の下を左右2列（割り当て・感度｜ウェーブ）にする。
+   1画面に収める配置の時だけ（縦並びの小さい画面では縦1列） */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-card--gesture .gesture-card__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 16px;
+  }
+}
+
+/* シェイク・ダブルフリックのカード: 中を左右2列にし、各列の小見出しの右にON/OFFを置く */
+.motion-col__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.motion-col__title { font-weight: 700; font-size: 13px; color: var(--text); }
+.motion-col__head .toggle-btn { padding-block: 3px; }
+.motion-col + .motion-col { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-card--motion .motion-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 16px;
+  }
+  .board-card--motion .motion-col + .motion-col { margin-top: 0; border-top: none; padding-top: 0; padding-left: 16px; border-left: 1px solid var(--border); }
+}
+
+/* ボール動作カード下部の精密モード（見出し＋連動レイヤー、その下に減速レベル） */
+.ball-precision { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+
+/* カード内の区切り線（各カードのブロック間） */
+.card-sep { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.scroll-card__inertia { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+@media (min-width: 1100px) and (min-height: 760px) {
+  /* 横長カードのスクロール設定: 左に「レイヤー・速度」、右に「慣性スクロール」 */
+  .board-card--scroll .scroll-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+  .board-card--scroll .scroll-card__inertia { margin-top: 0; border-top: none; padding-top: 0; padding-left: 16px; border-left: 1px solid var(--border); }
+
+
+}
+
+/* 左にカードのタブ、右に選んだカード（SettingsSidebarBoard。トラックボール設定） */
+.board-sidebar-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.board-sidebar { display: flex; flex-direction: column; gap: 4px; }
+.board-sidebar__item {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.board-sidebar__item:hover { border-color: var(--accent); }
+.board-sidebar__item--active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+/* 右のパネルは画面いっぱいに広げず、中身の高さ・読みやすい幅（最大960px）で表示する
+   （2026-10-06、本人より「幅と高さいっぱいだと見た目が良くない」） */
+.board-sidebar-layout > .board-card { max-width: 960px; }
+.board-sidebar-layout .board-card__head { padding: 12px 20px; }
+.board-sidebar-layout .board-card__title { font-size: 15px; }
+.board-sidebar-layout .board-card__body { padding: 16px 20px 18px; overflow: visible; }
+.board-sidebar-layout .board-card .settings-desc { margin-bottom: 6px; }
+.board-sidebar-layout .board-card .tapping-term-row { margin-top: 6px; }
+.board-sidebar-layout .board-card .tapping-term-hints { margin-top: 3px; font-size: 10.5px; }
+.board-sidebar-layout .board-card .setting-row { padding: 10px 0; }
+.board-sidebar-layout .board-card .gesture-grid { gap: 8px; margin: 8px 0; }
+.board-sidebar-layout .board-card .gesture-key-btn { padding: 7px 12px; }
+.board-sidebar-layout .card-sep,
+.board-sidebar-layout .scroll-card__inertia { margin-top: 14px; padding-top: 12px; }
+@media (max-width: 760px) {
+  .board-sidebar-layout { grid-template-columns: minmax(0, 1fr); }
+  .board-sidebar { flex-direction: row; flex-wrap: wrap; }
+}
+/* タブ表示では1枚を大きく出せるので、速度カーブのグラフも大きくする */
+.board-sidebar-layout .dpi-curve__svg { height: 200px; }
+
+/* ジェスチャーパネル（タブ表示）: 詰まって見えないよう余白を広めに取る */
+.board-sidebar-layout .board-card--gesture .board-card__body { padding: 20px 24px 24px; }
+.board-sidebar-layout .board-card--gesture .led-effect-selector { gap: 8px; margin-bottom: 4px; }
+.board-sidebar-layout .board-card--gesture .card-sep { margin-top: 18px; padding-top: 16px; }
+.board-sidebar-layout .board-card--gesture .gesture-grid { gap: 12px; margin: 4px 0; }
+.board-sidebar-layout .board-card--gesture .gesture-row { gap: 12px; }
+.board-sidebar-layout .board-card--gesture .gesture-key-btn { padding: 8px 12px; }
+.board-sidebar-layout .board-card--gesture .settings-desc { margin-bottom: 8px; }
+.board-sidebar-layout .board-card--gesture .tapping-term-row { margin-top: 4px; margin-bottom: 10px; }
+.board-sidebar-layout .board-card--gesture .tapping-term-hints { margin-top: -6px; margin-bottom: 4px; }
+.board-sidebar-layout .board-card--gesture .setting-row { padding: 6px 0; }
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-sidebar-layout .board-card--gesture .gesture-card__cols { gap: 0 40px; }
+}
+
+/* 項目名と選択欄を離さず並べる行（オートマウスレイヤーの「切り替わるレイヤー」など） */
+.setting-row--compact .setting-row__text { flex: none; }
+
+/* トラックボール設定（タブ表示）全体: 詰まって見えないよう余白を広めに取る（2026-10-06、本人希望）。
+   以前はジェスチャーパネルだけ広げていたのを全パネルに適用 */
+.board-sidebar-layout .board-card__body { padding: 20px 24px 24px; }
+.board-sidebar-layout .board-card .card-sep,
+.board-sidebar-layout .board-card .scroll-card__inertia,
+.board-sidebar-layout .ball-precision { margin-top: 18px; padding-top: 16px; }
+.board-sidebar-layout .board-card .settings-desc { margin-bottom: 8px; }
+.board-sidebar-layout .board-card .tapping-term-row { margin-top: 4px; margin-bottom: 14px; }
+.board-sidebar-layout .board-card .setting-row { padding: 8px 0; }
+.board-sidebar-layout .board-card .gesture-grid { gap: 12px; margin: 4px 0; }
+.board-sidebar-layout .board-card .gesture-row { gap: 12px; }
+.board-sidebar-layout .board-card .gesture-key-btn { padding: 8px 12px; }
+.board-sidebar-layout .board-card .trackball-bar { gap: 16px 24px; }
+.board-sidebar-layout .board-card .motion-col__head { margin-bottom: 14px; }
+.board-sidebar-layout .aml-card__sliders { margin-top: 10px; }
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-sidebar-layout .board-card .gesture-card__cols,
+  .board-sidebar-layout .board-card--scroll .scroll-card,
+  .board-sidebar-layout .board-card--motion .motion-cols { gap: 0 40px; }
+  .board-sidebar-layout .board-card--scroll .scroll-card__inertia,
+  .board-sidebar-layout .board-card--motion .motion-col + .motion-col { margin-top: 0; padding-top: 0; padding-left: 40px; }
+  .board-sidebar-layout .board-card--ball .trackball-bar { gap: 16px 40px; }
+}
+
+/* スクロール設定（タブ表示）: 慣性スクロールも縦に並べる */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .board-sidebar-layout .board-card--scroll .scroll-card { display: block; }
+  .board-sidebar-layout .board-card--scroll .scroll-card__inertia { margin-top: 18px; padding-top: 16px; padding-left: 0; border-left: none; border-top: 1px solid var(--border); }
+}
+/* ジェスチャーウェーブ: ON/OFF行の下線と見た目の選択欄が接しないように */
+.gesture-wave-style { margin-top: 12px; margin-bottom: 4px; }
+/* 色相の虹色バー（右に数値欄と同じ幅の空き） */
+.hue-bar-row { margin-bottom: 4px; }
+.hue-bar-row .led-panel__bar { flex: 1; margin: 0; }
+
+/* 色相の虹色バーをそのままドラッグして調整する（GestureCard） */
+.hue-bar { cursor: pointer; }
+.hue-bar--disabled { opacity: 0.5; cursor: default; }
+.hue-bar__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* 精密モード: 見出しの隣に連動レイヤーの選択欄 */
+.precision-card__head { display: flex; align-items: center; gap: 12px; }
+.precision-card__title { font-weight: 700; font-size: 13px; color: var(--text); }
+
+/* スクロール設定・オートマウスレイヤーは項目が少ないので、パネル自体を細くしてバーが
+   長くなりすぎないようにする（中身だけ細くすると右側に空白が残るため） */
+.board-sidebar-layout > .board-card--scroll,
+.board-sidebar-layout > .board-card--aml { max-width: 560px; }
+
+.board-card--ball .ball-precision .tapping-term-row { max-width: 420px; }
+
+/* ボール動作（タブ表示）: 左側の各項目の間隔を広げ、ラベル幅を揃える */
+.board-sidebar-layout .board-card--ball .trackball-bar { row-gap: 22px; }
+.board-sidebar-layout .board-card--ball .trackball-bar__item { gap: 12px; }
+.board-sidebar-layout .board-card--ball .trackball-bar__label { min-width: 84px; font-size: 12.5px; }
+.board-sidebar-layout .board-card--ball .trackball-bar__item .slider { flex: 1; min-width: 0; }
+.board-sidebar-layout .board-card--ball .trackball-bar__item--invert .btn { min-width: 64px; }
+.board-sidebar-layout .board-card--ball .precision-card .tapping-term-row { margin-top: 8px; }
+
+/* ボール動作: CPI・加速度・精密モードの文字を「減速レベル」と同じ大きさ・太さに（2026-10-06） */
+.board-card--ball .trackball-bar__label,
+.board-card--ball .precision-card__title { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+.board-sidebar-layout .board-card--ball .trackball-bar__label { font-size: 12px; }
+.trackball-bar__extra { flex-basis: 100%; }
+/* スクロール設定: スクロール方向・反転の行 */
+.scroll-card__row { border-bottom: none; padding: 6px 0; gap: 10px; }
+.board-card .scroll-card__label { margin: 0; font-weight: 600; min-width: 84px; }
+
+/* ホバーで詳細説明を出す項目（lib/tips.ts）。点線の下線で「説明あり」と分かるようにする */
+[data-tip] { position: relative; text-decoration: underline dotted var(--text-dim); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* すぐには出さず、0.6秒ほどマウスを止めた時だけ表示する（2026-10-06、本人希望。待つ時間はlib/tipHover.ts） */
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  width: max-content;
+  max-width: 300px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 55%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--bg2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s linear 0.15s;
+}
+[data-tip]:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s, visibility 0s;
+}
+/* マウスが動いている間は隠す（すぐに消す）。止まって0.6秒たつとlib/tipHover.tsがtip-movingを外して出す
+   （2026-11-12、本人希望。以前はCSSの0.6秒の遅れだけで、出た後は動かしても消えなかった） */
+html.tip-moving [data-tip]:hover::after {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+p[data-tip] { width: fit-content; }
+/* ジェスチャー1〜4の切り替え部分は下線を付けない（ボタンなので） */
+.gesture-mode-tabs[data-tip] { text-decoration: none; cursor: default; width: fit-content; }
+
+/* 接続前の案内欄: 「キーボードに接続」と「初めての方はこちら」を縦に並べる（同じ幅） */
+/* 接続前の案内欄（2026-10-06）: 主操作の「キーボードに接続」は大きく塗りつぶし、
+   「初めての方はこちら」は控えめな文字リンクにして、大きさと強さに差を付ける */
+.placeholder-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 28px; }
+.placeholder-connect {
+  padding: 12px 36px;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--key-sel-fg, #fff);
+}
+.placeholder-connect:hover:not(:disabled) { background: var(--accent-h, var(--accent)); }
+.placeholder-guide-link {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.placeholder-guide-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* マクロ: 文を登録する入力欄 */
+.macro-text-panel { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg3); margin-bottom: 12px; }
+.macro-text-input { width: 100%; resize: vertical; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg2); color: var(--text); font-size: 13px; font-family: inherit; }
+.macro-text-input:focus { outline: none; border-color: var(--accent); }
+.macro-text-info { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.macro-text-info code { color: var(--text); word-break: break-all; }
+.macro-text-actions { display: flex; gap: 8px; }
+
+/* マクロのステップ並べ替え（▲▼ボタン・ドラッグ） */
+.mstep-grip { cursor: grab; color: var(--text-dim); font-size: 12px; letter-spacing: -2px; padding: 0 2px; user-select: none; }
+.mstep-move { border: 1px solid var(--border); background: var(--bg2); color: var(--text-dim); border-radius: 6px; width: 26px; height: 26px; font-size: 10px; cursor: pointer; flex: none; }
+.mstep-move:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.mstep-move:disabled { opacity: 0.3; cursor: default; }
+.mstep--dragging { opacity: 0.4; }
+.mstep--drop .mstep-key { box-shadow: 0 -2px 0 var(--accent); }
+/* マクロ: 「文」のまとまり */
+.mstep-text-badge { flex: none; font-size: 10.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 5px; padding: 1px 6px; }
+.mstep-text { font-family: var(--font-mono, ui-monospace, monospace); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ファームウェア・ご意見タブ（タブ表示、2026-10-06〜） */
+.fw-panel { display: flex; flex-direction: column; gap: 22px; }
+.fw-step { display: flex; flex-direction: column; gap: 12px; }
+.fw-step + .fw-step { border-top: 1px solid var(--border); padding-top: 20px; }
+.fw-step__title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--text); margin: 0; }
+.fw-step__title .flash-step-num { width: 24px; height: 24px; font-size: 12px; }
+.fw-panel .flash-alert { margin: 0; }
+.fw-note { font-size: 13px; line-height: 1.8; color: var(--text); margin: 0; }
+.feedback-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.feedback-panel .feedback-card__btn { margin-top: 4px; }
+.board-sidebar-layout > .board-card:has(.feedback-panel) { max-width: 720px; }
+/* 項目が少ないパネルは細くしてバーが長くなりすぎないようにする（スクロール設定と同じ考え方） */
+.board-sidebar-layout > .board-card--narrow { max-width: 560px; }
+/* ファームウェアの「書き込む」ボタンは横いっぱいに伸ばさない */
+.fw-step > .btn--primary { align-self: flex-start; padding: 10px 40px; }
+/* ファームウェア選択の各項目の見出し（モデル・マイコン・ファームウェア） */
+.fw-field-label { margin: 6px 0 -4px; font-size: 12px; font-weight: 600; color: var(--text-dim); }
+
+/* 文字が変わっても幅が変わらないボタンの中身（保存ボタン）。子要素を同じ位置に重ね、
+   見えない「長い方の文字」で幅を確保する */
+.btn-fixed-label { display: inline-grid; }
+.btn-fixed-label > span { grid-area: 1 / 1; text-align: center; }
+.btn-fixed-label__sizer { visibility: hidden; }
+
+/* キー配列の中に描くトラックボール（KeyboardLayout.tsx）。見た目は普通のキー（.key）に合わせる。
+   押すとトラックボール設定のタブへ移る */
+.kb-ball {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--key-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  padding: 4px;
+  text-align: center;
+  transition: background 0.1s, border-color 0.1s;
+}
+.kb-ball:hover { background: var(--key-hover); border-color: var(--accent); }
+.kb-ball--selected {
+  background: var(--key-sel) !important;
+  border-color: var(--accent) !important;
+  color: var(--key-sel-fg);
+}
+.kb-ball--selected .key__label { color: var(--key-sel-fg); }
+
+/* キーマップのトラックボールを押した時の右側のパネル（BallPanel.tsx）。LED設定パネルと同じ部品を使う */
+.ball-panel-wrap { padding: 12px 14px; overflow-y: auto; gap: 8px; }  /* LED設定と同じく見出しとの間に余白 */
+.ball-panel__targets { flex-wrap: wrap; flex-shrink: 1; }
+.ball-panel__curve { margin-top: 8px; }
+.ball-panel__note { margin-top: 14px; }
+.ball-panel__cont { display: flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11.5px; color: var(--text-dim); white-space: nowrap; }
+.ball-panel__label { font-size: 12px; color: var(--text-dim); margin-top: 6px; display: block; }
+.ball-panel__sliders { display: flex; flex-direction: column; gap: 2px; }
+.ball-panel__more {
+  margin-top: 12px; align-self: flex-start; background: none; border: none; padding: 0;
+  font-size: 11.5px; color: var(--accent); cursor: pointer;
+}
+.ball-panel__more:hover { text-decoration: underline; }
+.ball-panel__gesture { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
+
+/* ===== タイピングゲームタブ（TypingGame.tsx） ===== */
+.typing-game { display: flex; flex-direction: column; gap: 10px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.typing-game__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.typing-game__title { font-family: var(--font-heading); font-weight: 700; font-size: 17px; color: var(--text); }
+.typing-game__stage { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.typing-game__left { font-size: 12.5px; color: var(--text-dim); }
+.typing-game__best { margin-left: auto; font-size: 12.5px; color: var(--text-dim); font-family: var(--font-mono); }
+.typing-game__field {
+  position: relative; height: 440px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--bg2);
+  user-select: none;
+}
+.typing-game__center {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 16px; text-align: center;
+}
+.typing-game__lead { font-size: 15px; color: var(--text); margin: 0; }
+.typing-game__rules { margin: 0; padding-left: 18px; text-align: left; font-size: 13px; color: var(--text-dim); line-height: 1.8; }
+.typing-game__start { min-width: 140px; }
+.typing-game__result {
+  display: grid; grid-template-columns: auto auto; gap: 6px 24px; font-size: 13.5px; color: var(--text-dim); text-align: left;
+}
+.typing-game__result b { color: var(--text); font-family: var(--font-mono); text-align: right; }
+.typing-game__new { margin: 0; color: var(--accent); font-weight: 700; }
+.typing-game__msg { margin: 0; font-size: 13px; color: var(--text-dim); text-align: center; min-height: 1.5em; }
+
+.typing-game__msg--warn { color: var(--red); font-weight: 600; }
+/* 日本語入力を受け取る見えない入力欄（変換候補の窓がカードの近くに出るよう、カードの位置に動かす） */
+.typing-game__input {
+  position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0;
+  pointer-events: none; left: 50%; top: 50%;
+}
+
+.typing-card {
+  position: absolute; transform: translate(-50%, -50%);
+  min-width: 150px; padding: 14px 20px; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--key-bg); color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); cursor: pointer;
+  transition: opacity .15s, border-color .15s, box-shadow .15s;
+}
+.typing-card:hover { border-color: var(--accent); }
+.typing-card__body { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.typing-card__text { font-size: 20px; font-weight: 700; }
+.typing-card__kana { font-size: 13px; color: var(--text-dim); }
+.typing-card__romaji { font-family: var(--font-mono); font-size: 18px; letter-spacing: .03em; margin-top: 2px; }
+.typing-card__typed { color: var(--accent); font-weight: 700; }
+.typing-card__rest { color: var(--text-dim); }
+.typing-card__wrong { color: var(--red); font-weight: 700; }
+.typing-card__last { display: inline-block; animation: typing-pop-char .18s ease-out; }
+.typing-card--active {
+  border-color: var(--accent); cursor: default; z-index: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.typing-card--dim { opacity: .4; }
+/* 正解・間違いの時にカード全体に一瞬かぶせる色 */
+.typing-card__flash { position: absolute; inset: -2px; border-radius: 12px; pointer-events: none; }
+.typing-card__flash--ok { animation: typing-flash-ok .25s ease-out forwards; }
+.typing-card__flash--miss { animation: typing-flash-miss .45s ease-out forwards; }
+.typing-card__body--shake { animation: typing-shake .3s; }
+/* 打ち終わった時の「クリア！」 */
+.typing-pop {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+  font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: var(--accent);
+  animation: typing-clear .8s ease-out forwards; white-space: nowrap;
+}
+.typing-pop--bonus { color: #e8b44a; font-size: 26px; }
+.typing-pop--lost { color: var(--red); }
+@keyframes typing-pop-char { 0% { transform: translateY(-5px) scale(1.4); } 100% { transform: none; } }
+@keyframes typing-flash-ok {
+  0% { box-shadow: 0 0 0 3px var(--accent), 0 0 16px var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  100% { box-shadow: none; background: transparent; }
+}
+@keyframes typing-flash-miss {
+  0%, 40% { box-shadow: 0 0 0 3px var(--red), 0 0 16px var(--red); background: color-mix(in srgb, var(--red) 18%, transparent); }
+  100% { box-shadow: none; background: transparent; }
+}
+@keyframes typing-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+}
+@keyframes typing-clear {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  25% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -120%) scale(1); }
+}
+@media (max-width: 700px) {
+  .typing-card { min-width: 0; padding: 10px 12px; }
+  .typing-card__text { font-size: 16px; }
+}
+/* タイピングゲームの難易度選び */
+.typing-game__levels { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.typing-level {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 150px; padding: 10px 16px;
+  border-radius: 10px; border: 2px solid var(--border); background: var(--key-bg); color: var(--text); cursor: pointer;
+}
+.typing-level b { font-size: 15px; }
+.typing-level span { font-size: 11.5px; color: var(--text-dim); }
+.typing-level:hover { border-color: var(--accent); }
+.typing-level--on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.typing-level--on b { color: var(--accent); }
+.typing-game__again { display: flex; gap: 10px; }
+/* むずかしい: カードを小さくする */
+.typing-game__field--small .typing-card { min-width: 0; padding: 8px 12px; }
+.typing-game__field--small .typing-card__text { font-size: 15px; }
+.typing-game__field--small .typing-card__kana { font-size: 11px; }
+.typing-game__field--small .typing-card__romaji { font-size: 14px; }
+
+/* タイピングゲーム: 残り時間のバー・ボーナスカード・ライフ・点数 */
+.typing-card__timer {
+  position: absolute; left: 10px; right: 10px; bottom: 4px; height: 4px; border-radius: 2px;
+  background: color-mix(in srgb, var(--text-dim) 20%, transparent); overflow: hidden; pointer-events: none;
+}
+.typing-card__timer > span {
+  display: block; height: 100%; width: calc(var(--life, 1) * 100%); background: var(--accent); border-radius: 2px;
+}
+.typing-card[data-low="1"] .typing-card__timer > span { background: var(--red); }
+.typing-card[data-low="1"]:not(.typing-card--active) { border-color: var(--red); }
+.typing-card--bonus {
+  min-width: 0; padding: 8px 12px; border-color: #e8b44a;
+  background: color-mix(in srgb, #e8b44a 16%, var(--key-bg));
+  box-shadow: 0 0 14px color-mix(in srgb, #e8b44a 55%, transparent);
+}
+.typing-card--bonus .typing-card__text { font-size: 15px; color: #e8b44a; }
+.typing-card--bonus .typing-card__timer > span { background: #e8b44a; }
+.typing-game__lives { font-size: 16px; letter-spacing: 2px; }
+.typing-game__life { color: var(--red); }
+.typing-game__life--lost { color: color-mix(in srgb, var(--text-dim) 40%, transparent); }
+.typing-game__score { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--text); }
+.typing-game__combo { font-size: 13px; font-weight: 800; color: #e8b44a; animation: typing-pop-char .25s ease-out; display: inline-block; }
+.typing-game__final { margin: 0; font-family: var(--font-mono); font-size: 34px; font-weight: 800; color: var(--accent); }
+
+/* ファームの種類ごとの書き込み回数（FirmwareFlasher.tsx） */
+.fw-flash-count { font-size: 11px; color: var(--text-dim); margin-left: 6px; }
+
+/* ===== タイピング: 記号・数字の練習（2026-10-29〜） ===== */
+.typing-tab { display: flex; flex-direction: column; gap: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
+/* 神の試練（2026-10-30〜） */
+.trial-god { display: flex; align-items: flex-start; gap: 16px; }
+.trial-god__face {
+  width: 96px; height: 96px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 22%;
+  border: 2px solid color-mix(in srgb, #e8b44a 70%, var(--border)); box-shadow: 0 2px 10px rgba(0, 0, 0, .25); background: #fff;
+}
+.trial-god__bubble {
+  position: relative; flex: 1; min-height: 72px; padding: 12px 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg2);
+}
+.trial-god__bubble::before {
+  content: ''; position: absolute; left: -8px; top: 28px; width: 14px; height: 14px; transform: rotate(45deg);
+  background: var(--bg2); border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.trial-god__name { font-size: 11.5px; font-weight: 700; color: #c9a92c; letter-spacing: .05em; }
+.trial-god__line { margin: 4px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--text); animation: trial-line-in .4s ease-out; }
+@keyframes trial-line-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.trial-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .trial-map { grid-template-columns: 1fr; } }
+.trial-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; text-align: left;
+  border-radius: 12px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.trial-card:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.trial-card__no { font-size: 11.5px; color: var(--text-dim); }
+.trial-card__name { font-size: 16px; }
+.trial-card__desc { font-size: 12.5px; color: var(--text-dim); }
+.trial-card__state { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.trial-card--cleared { border-color: color-mix(in srgb, #e8b44a 60%, var(--border)); }
+.trial-card--cleared .trial-card__state { color: #c9a92c; }
+.trial-card--locked { opacity: .45; cursor: not-allowed; }
+.trial-card--locked .trial-card__state { color: var(--text-dim); font-weight: 500; }
+.trial-free { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.trial-free__title { font-size: 13px; color: var(--text-dim); margin-right: 4px; }
+.trial-back { align-self: flex-start; }
+.trial-verdict { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: .2em; }
+.trial-verdict--pass { color: #c9a92c; }
+.trial-verdict--fail { color: var(--red); }
+
+.sym-practice { display: flex; flex-direction: column; gap: 10px; }
+.sym-practice__field { height: 300px; }
+.sym-practice__item { display: flex; gap: 4px; font-family: var(--font-mono); font-size: 40px; font-weight: 700; flex-wrap: wrap; justify-content: center; }
+.sym-practice__ja { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sym-practice__ja b { font-size: 34px; font-weight: 700; }
+.sym-practice__ja span { font-size: 15px; color: var(--text-dim); }
+.sym-practice__item--romaji { font-size: 28px; gap: 2px; }
+.sym-ch { position: relative; min-width: .75em; padding: 2px 4px; border-radius: 8px; color: var(--text-dim); text-align: center; }
+.sym-ch--done { color: var(--accent); }
+.sym-ch--now {
+  color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.sym-ch--miss { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 -3px 0 var(--red); animation: typing-shake .3s; }
+.sym-ch__shake { position: absolute; inset: 0; border-radius: 8px; pointer-events: none; animation: typing-flash-miss .45s ease-out forwards; }
+.sym-practice__how { margin: 0; font-size: 15px; color: var(--text); min-height: 1.6em; }
+.sym-practice__how--wait { color: var(--text-dim); font-size: 13.5px; }
+.sym-practice__opt { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-dim); cursor: pointer; }
+.sym-practice__board { border: 1px solid var(--border); border-radius: 14px; background: var(--bg2); padding: 10px 0 6px; }
+.sym-practice__layer { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 0 16px; font-size: 12.5px; color: var(--text-dim); }
+.sym-practice__legend { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.sym-practice__board .keyboard-layout-scale-box { margin: 10px auto; }
+.sym-practice__board .key { cursor: default; }
+.sym-practice__all { justify-content: center; }
+.sym-practice__missing { width: 100%; text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+.sym-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim); }
+.sym-chip {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 6px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; border: 1px solid var(--border);
+  color: var(--text-dim); background: var(--key-bg);
+}
+.sym-practice__legend .sym-chip { font-family: inherit; font-weight: 600; font-size: 11.5px; height: 20px; }
+.sym-chip--learning { border-color: #e8964a; color: #e8964a; }
+.sym-chip--almost { border-color: #d6b941; color: #c9a92c; }
+.sym-chip--done { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--key-bg)); }
+
+/* キー配列の目印（押すキー=緑、押したまま=青、Shift=紫、間違えて押したキー=赤） */
+.key--mark-target, .key--mark-hold, .key--mark-shift, .key--mark-wrong { z-index: 2; }
+.key--mark-target {
+  border-color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 30%, var(--key-bg)) !important;
+  animation: sym-key-pulse 1.1s ease-in-out infinite;
+}
+.key--mark-hold { border: 2px solid #4a8fe8 !important; background: color-mix(in srgb, #4a8fe8 26%, var(--key-bg)) !important; }
+.key--mark-shift { border: 2px solid #a26be0 !important; background: color-mix(in srgb, #a26be0 26%, var(--key-bg)) !important; }
+.key--mark-wrong { border: 2px solid var(--red) !important; background: color-mix(in srgb, var(--red) 28%, var(--key-bg)) !important; }
+.key[data-note]::after {
+  content: attr(data-note); position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+  white-space: nowrap; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; color: #fff; pointer-events: none;
+}
+.key--mark-hold[data-note]::after { background: #4a8fe8; }
+.key--mark-shift[data-note]::after { background: #a26be0; }
+.key--mark-wrong[data-note]::after { background: var(--red); }
+/* 第二の試練（親指）: 押す順の手順と入力欄 */
+.thumb-steps { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 6px; }
+.thumb-step { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-dim); min-width: 44px; }
+.thumb-step b { font-size: 24px; font-weight: 700; color: var(--text); }
+.thumb-step small { font-size: 12px; }
+.thumb-step--key { font-size: 14px; font-weight: 700; border-style: dashed; }
+.thumb-step--now { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+.thumb-step--done { opacity: .45; }
+.thumb-romaji { font-family: var(--font-mono); font-size: 16px !important; letter-spacing: 1px; }
+.thumb-typed { color: var(--accent); }
+.thumb-input { width: min(100%, 520px); font-size: 22px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--key-bg); color: var(--text); text-align: center; }
+.thumb-input:focus { outline: 2px solid var(--accent); }
+/* 間違えやすいキーのヒートマップ（黄→赤の4段階） */
+.key--heat-1 { --heat: #e8c547; }
+.key--heat-2 { --heat: #e8964a; }
+.key--heat-3 { --heat: #e0663f; }
+.key--heat-4 { --heat: var(--red); }
+.key--heat { border-color: var(--heat) !important; background: color-mix(in srgb, var(--heat) 32%, var(--key-bg)) !important; }
+.key--heat-4 { background: color-mix(in srgb, var(--heat) 48%, var(--key-bg)) !important; }
+.key--heat[data-note]::after { background: var(--heat); }
+.sym-heat { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.sym-heat--1 { background: #e8c547; } .sym-heat--2 { background: #e8964a; }
+.sym-heat--3 { background: #e0663f; } .sym-heat--4 { background: var(--red); }
+@keyframes sym-key-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* ===== クリスマステーマの飾り（2026-11-19〜、本人と Claude Design で詰めたデザイン） =====
+   降る雪（XmasDecor.tsx）と、タブ・ボタンをLEDに見立てた色付け */
+:root { --xmas-flake: #ffffff; }
+:root[data-theme="light"] { --xmas-flake: #9fb4c4; }
+
+/* ---- 降る雪（画面の手前に重ねるが、クリックは素通りする） ---- */
+.xmas-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.xmas-snow__fall { position: absolute; top: -24px; animation: xmas-fall linear infinite; will-change: transform; }
+.xmas-snow__flake {
+  display: block; border-radius: 50%;
+  background: var(--xmas-flake);
+  animation: xmas-sway ease-in-out infinite alternate;
+}
+.xmas-snow__flake--far  { filter: blur(.6px); }
+.xmas-snow__flake--near { filter: blur(1.6px); }
+@keyframes xmas-fall { from { transform: translateY(0); } to { transform: translateY(calc(100vh + 48px)); } }
+@keyframes xmas-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+
+/* ---- ヘッダー ---- */
+:root[data-accent="xmas"] .app-header {
+  background: var(--xmas-header);
+  background-image: none;
+  border-bottom: var(--xmas-header-line-w) solid var(--xmas-header-line);
+}
+
+/* ---- LEDの共通部品: 色は --led、光の強さは --led-glow ---- */
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab::before {
+  content: '';
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: var(--led);
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--led) calc(var(--led-glow) * 100%), transparent);
+  animation: xmas-twinkle 3.2s ease-in-out infinite;
+}
+/* タブは1つずつ違う色（赤・金・緑・青・銀・桃の順） */
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+1) { --led: var(--led-1); --led-on: var(--led-1-on); }
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+2) { --led: var(--led-2); --led-on: var(--led-2-on); }
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+3) { --led: var(--led-3); --led-on: var(--led-3-on); }
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+4) { --led: var(--led-4); --led-on: var(--led-4-on); }
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+5) { --led: var(--led-5); --led-on: var(--led-5-on); }
+:root[data-accent="xmas"] .tabs > .tab:nth-of-type(6n+6) { --led: var(--led-6); --led-on: var(--led-6-on); }
+/* キー設定の「通常」は緑・「ホールド」は金・「カスタム」は青 */
+:root[data-accent="xmas"] .modal-type-tabs > .tab:nth-of-type(1) { --led: var(--led-3); --led-on: var(--led-3-on); }
+:root[data-accent="xmas"] .modal-type-tabs > .tab:nth-of-type(2) { --led: var(--led-2); --led-on: var(--led-2-on); }
+:root[data-accent="xmas"] .modal-type-tabs > .tab:nth-of-type(3) { --led: var(--led-4); --led-on: var(--led-4-on); }
+/* またたきのタイミングを少しずつずらす */
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab:nth-of-type(2n)::before { animation-delay: -1.1s; }
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab:nth-of-type(3n)::before { animation-delay: -2.3s; }
+@keyframes xmas-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* 選んでいるタブは、そのLEDの色で光る（LEDの点は消す） */
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab--active {
+  background: var(--led);
+  color: var(--led-on);
+  border-color: var(--led);
+  font-weight: 700;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--led) calc(var(--led-glow) * 70%), transparent);
+}
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab--active::before { display: none; }
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab:not(.tab--active) { color: var(--text); }
+:root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab:hover:not(.tab--active) { border-color: var(--led); }
+
+/* 保存ボタンは赤く光る */
+:root[data-accent="xmas"] .btn--primary[data-guide="save-btn"] {
+  background: var(--led-1);
+  color: var(--led-1-on);
+  border-color: var(--led-1);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--led-1) calc(var(--led-glow) * 70%), transparent);
+}
+
+/* 接続中の表示は緑のLED（赤い枠だと緑と喧嘩するので、枠は落ち着いた色にする） */
+:root[data-accent="xmas"] .status--connected {
+  color: var(--text);
+  background: var(--bg3);
+  border-color: var(--border);
+}
+:root[data-accent="xmas"] .status__dot {
+  background: var(--led-3);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--led-3) calc(var(--led-glow) * 100%), transparent);
+}
+
+/* レイヤーの色の点を、丸く光るLEDにする（色はレイヤーごとの今の色のまま） */
+:root[data-accent="xmas"] .layer-tab__dot {
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px rgba(255,255,255,.35));
+}
+:root[data-accent="xmas"] .layer-tab--active .layer-tab__dot { width: 9px; height: 9px; }
+
+/* 選んでいるキーは、赤のLEDのようにまわりへ光を広げる */
+:root[data-accent="xmas"] .key--selected {
+  box-shadow: 0 0 0 1px var(--accent),
+              0 0 18px color-mix(in srgb, var(--accent) calc(var(--led-glow) * 90%), transparent) !important;
+}
+
+/* 動きを減らす設定の時は、雪を降らせず点滅もしない */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  :root[data-accent="xmas"] :is(.tabs, .modal-type-tabs) > .tab::before { animation: none; }
+}
